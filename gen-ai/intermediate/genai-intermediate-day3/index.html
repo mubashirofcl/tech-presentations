@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intermediate AI/LLM – Day 3: Embeddings, Vector Databases &amp; Complete RAG Implementation</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Top Presentation Header -->
+    <header class="pres-header">
+      <div class="brand-section">
+        <span class="brand-badge">Intermediate AI &bull; Day 3</span>
+        <div class="pres-title">
+          Intermediate AI/LLM <span>&bull; Embeddings, Vector Databases &amp; Complete RAG</span>
+        </div>
+      </div>
+      <div class="header-center">
+        <div class="slide-counter-badge" id="slideCounter">1 / 30</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-header" id="fullscreenBtn" title="Toggle Fullscreen (F)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+          Full
+        </button>
+        <button class="btn-header" id="tocBtn" title="Table of Contents (T)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          Index
+        </button>
+        <button class="btn-header" id="helpBtn" title="Keyboard Shortcuts (?)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          Help
+        </button>
+      </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="pres-progress-container">
+      <div class="pres-progress-bar" id="progressBar" style="width: 3.33%;"></div>
+    </div>
+
+    <!-- Main Slide Viewport -->
+    <main class="slide-viewport">
+
+      <section class="slide active" id="slide-1">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Embeddings</span>
+            <h2 class="slide-title">Introduction to Embeddings</h2>
+            <p class="slide-subtitle">Intermediate AI/LLM &ndash; Day 3: Connecting Text Chunks to Meaning-Based Retrieval</p>
+          </div>
+          <span class="slide-tag">DAY 3 &bull; EMBEDDINGS</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🎯</span> What Are We Learning Today?</div>
+              <p class="card-desc">
+                In <strong>Day 2</strong>, we learned how to prepare documents for AI: loading files, cleaning whitespace, splitting text into overlapping chunks, and tagging structured metadata.
+              </p>
+              <div class="alert-box alert-info" style="margin-top: 6px;">
+                <span class="icon">❓</span>
+                <span><strong>The Core Question:</strong> When a user asks a question, how does the application know <em>which specific chunk</em> among thousands is relevant to the user's intent?</span>
+              </div>
+              <p class="card-desc" style="margin-top: 8px;">
+                Traditional keyword search fails when users phrase questions differently. This is where <strong>Embeddings</strong> and <strong>Vector Databases</strong> come in.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">📋</span> Today's 6 Core Topics</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-content"><strong>Embeddings:</strong> Representing human language as lists of numbers.</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-content"><strong>Semantic Similarity:</strong> Comparing meaning instead of exact keywords.</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">3</span>
+                  <div class="step-content"><strong>Cosine Similarity:</strong> Mathematical formula to calculate vector angles.</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">4</span>
+                  <div class="step-content"><strong>Vector Databases:</strong> High-speed storage and indexing for millions of vectors.</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">5</span>
+                  <div class="step-content"><strong>MongoDB Atlas Vector Search:</strong> Vector queries in the MERN stack.</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">6</span>
+                  <div class="step-content"><strong>Complete RAG Implementation:</strong> End-to-end question answering with Groq.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-2">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Embeddings</span>
+            <h2 class="slide-title">What is an Embedding?</h2>
+            <p class="slide-subtitle">A Numerical Representation of Text in Multi-Dimensional Space</p>
+          </div>
+          <span class="slide-tag">CONCEPT &bull; EMBEDDINGS</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🔢</span> Definition &amp; Conceptual Example</div>
+              <p class="card-desc">
+                An <strong>embedding</strong> is a numerical representation of text. An embedding model converts words or sentences into a list of floating-point numbers called a <strong>vector</strong>.
+              </p>
+              <div style="background: var(--light-blue-bg); border: 1px solid var(--light-blue-chip); padding: 10px; border-radius: 8px; margin-top: 6px;">
+                <strong style="color: var(--primary-deep); font-size: 0.78rem;">Input Text:</strong>
+                <div style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--primary-blue); margin: 4px 0;">"I love learning JavaScript."</div>
+                <div class="wf-arrow" style="font-size: 0.85rem; margin: 2px 0;">&darr; [Embedding Model]</div>
+                <strong style="color: var(--primary-deep); font-size: 0.78rem;">Generated Vector:</strong>
+                <div class="vector-pill-box" style="margin-top: 4px;">
+                  <span>[ 0.12, -0.45, 0.78, 0.21, -0.32 ]</span>
+                </div>
+              </div>
+              <p class="card-desc" style="font-size: 0.74rem; color: var(--text-muted); margin-top: 6px;">
+                <em>Note: This is a simplified 5-dimensional example. Real production models generate hundreds or thousands of numbers!</em>
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">💡</span> Why Convert Text into Numbers?</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✓</span> <strong>Computers Speak Math:</strong> Computers cannot read emotion, intent, or nuanced English, but they can perform mathematical operations on vectors with blazing speed.</li>
+                <li><span class="icon">✓</span> <strong>Geometric Closeness:</strong> Text with similar meanings produce vectors that sit close together in geometric space.</li>
+                <li><span class="icon">✓</span> <strong>Enables Semantic Comparison:</strong> Allows applications to calculate mathematical distance between user queries and stored document chunks.</li>
+              </ul>
+              <div class="alert-box alert-success" style="margin-top: 10px;">
+                <span class="icon">📌</span>
+                <span><strong>Key Takeaway:</strong> Embeddings capture the <em>semantic meaning</em> of text, not just the literal spelling of words.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-3">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Embeddings</span>
+            <h2 class="slide-title">Text &rarr; Vector</h2>
+            <p class="slide-subtitle">How Embedding Models Map Sentences into High-Dimensional Coordinates</p>
+          </div>
+          <span class="slide-tag">PIPELINE &bull; TEXT TO VECTOR</span>
+        </div>
+        <div class="slide-body">
+          <div class="card card-accent">
+            <div class="card-title"><span class="icon">⚙️</span> How Embedding Generation Works</div>
+            <div class="wf-pipeline" style="margin-top: 8px;">
+              <div class="wf-step">
+                <span class="wf-step-badge">1. Input</span>
+                <span class="wf-step-title">Raw Text</span>
+                <span class="wf-step-desc">Sentence or paragraph</span>
+              </div>
+              <div class="wf-arrow">&rarr;</div>
+              <div class="wf-step">
+                <span class="wf-step-badge">2. Model</span>
+                <span class="wf-step-title">Embedding Model</span>
+                <span class="wf-step-desc">Transformer neural network</span>
+              </div>
+              <div class="wf-arrow">&rarr;</div>
+              <div class="wf-step">
+                <span class="wf-step-badge">3. Vector</span>
+                <span class="wf-step-title">Numerical Vector</span>
+                <span class="wf-step-desc">Array of float coordinates</span>
+              </div>
+              <div class="wf-arrow">&rarr;</div>
+              <div class="wf-step">
+                <span class="wf-step-badge">4. Storage</span>
+                <span class="wf-step-title">Vector Database</span>
+                <span class="wf-step-desc">Indexed for similarity lookup</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2col" style="margin-top: 4px;">
+            <div class="card">
+              <div class="card-title"><span class="icon">🔍</span> Concrete Example: 3 Sentences</div>
+              <div class="step-list" style="margin-top: 4px; font-size: 0.76rem;">
+                <div class="step-item">
+                  <span class="step-num" style="background: var(--primary-blue);">1</span>
+                  <div class="step-content"><strong>Text 1:</strong> "I love JavaScript." &rarr; Vector $V_1$</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num" style="background: var(--accent-green);">2</span>
+                  <div class="step-content"><strong>Text 2:</strong> "I enjoy programming in JavaScript." &rarr; Vector $V_2$</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num" style="background: var(--accent-rose);">3</span>
+                  <div class="step-content"><strong>Text 3:</strong> "The weather is very cold today." &rarr; Vector $V_3$</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">📐</span> Semantic Geometric Distance</div>
+              <p class="card-desc">
+                Because <strong>Text 1</strong> and <strong>Text 2</strong> share related meanings, their vectors ($V_1$ and $V_2$) point in nearly identical directions in vector space.
+              </p>
+              <p class="card-desc" style="margin-top: 4px;">
+                <strong>Text 3</strong> discusses weather, so its vector ($V_3$) points in a completely different direction.
+              </p>
+              <div class="alert-box alert-warning" style="margin-top: 6px;">
+                <span class="icon">⚠️</span>
+                <span><strong>Important:</strong> These numbers are generated by a trained neural network. Developers <strong>do not manually assign</strong> numbers to words!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-4">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Embeddings</span>
+            <h2 class="slide-title">Semantic Similarity</h2>
+            <p class="slide-subtitle">Measuring Conceptual Closeness vs Exact Keyword Matching</p>
+          </div>
+          <span class="slide-tag">SEMANTIC VS KEYWORD</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🔤</span> Keyword Search vs Semantic Search</div>
+              <div class="step-list" style="margin-top: 6px;">
+                <div class="step-item">
+                  <span class="step-num" style="background: var(--text-muted);">KW</span>
+                  <div class="step-content">
+                    <strong>Keyword Search (Traditional):</strong> Searches for exact string matches (e.g. SQL <code>LIKE '%leave%'</code>). Fails completely if synonyms or alternate phrasings are used.
+                  </div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num" style="background: var(--primary-blue);">SEM</span>
+                  <div class="step-content">
+                    <strong>Semantic Search (Vector Embeddings):</strong> Evaluates the underlying concept. Understands that "vacation", "holiday", and "paid time off" refer to the same idea as "leave".
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">💡</span> Real-World Semantic Matching Examples</div>
+              
+              <div style="background: var(--bg-card-subtle); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 8px 10px; margin-top: 4px;">
+                <strong style="color: var(--primary-deep); font-size: 0.76rem;">Example 1: HR Policy</strong>
+                <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;"><strong>User Question:</strong> "How many days can employees take leave?"</div>
+                <div style="font-size: 0.72rem; color: var(--accent-green); margin-top: 2px;"><strong>Document Chunk:</strong> "Employees receive 20 annual leave days."</div>
+                <span class="badge badge-agent" style="margin-top: 4px;">High Semantic Match (Related meaning)</span>
+              </div>
+
+              <div style="background: var(--bg-card-subtle); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 8px 10px; margin-top: 6px;">
+                <strong style="color: var(--primary-deep); font-size: 0.76rem;">Example 2: IT Support</strong>
+                <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;"><strong>User Question:</strong> "How can I reset my password?"</div>
+                <div style="font-size: 0.72rem; color: var(--accent-green); margin-top: 2px;"><strong>Document Chunk:</strong> "Users can change their account credentials from the security settings page."</div>
+                <span class="badge badge-agent" style="margin-top: 4px;">Zero matching keywords, yet 95% semantic similarity!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-5">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Embeddings</span>
+            <h2 class="slide-title">Embedding Dimensions</h2>
+            <p class="slide-subtitle">Understanding Vector Length and Compatibility Rules</p>
+          </div>
+          <span class="slide-tag">DIMENSIONS &bull; COMPATIBILITY</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📏</span> What Are Dimensions?</div>
+              <p class="card-desc">
+                <strong>Dimensions</strong> represent the total number of numerical values (elements) inside an embedding vector array.
+              </p>
+              <div style="font-family: var(--font-mono); font-size: 0.74rem; background: var(--bg-card-subtle); padding: 8px; border-radius: 6px; border: 1px solid var(--border-subtle); margin-top: 4px;">
+                <span class="comment">// 4 Dimensions:</span><br>
+                <span class="kw">const</span> <span class="var">emb4</span> = [<span class="num">0.12</span>, <span class="num">0.45</span>, -<span class="num">0.21</span>, <span class="num">0.67</span>];<br><br>
+                <span class="comment">// 8 Dimensions:</span><br>
+                <span class="kw">const</span> <span class="var">emb8</span> = [<span class="num">0.12</span>, <span class="num">0.45</span>, -<span class="num">0.21</span>, <span class="num">0.67</span>, <span class="num">0.31</span>, -<span class="num">0.14</span>, <span class="num">0.52</span>, <span class="num">0.88</span>];
+              </div>
+              <p class="card-desc" style="font-size: 0.74rem; color: var(--text-muted); margin-top: 6px;">
+                Each dimension captures an abstract latent feature of language learned during training.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">📊</span> Production Embedding Models</div>
+              <table class="data-table" style="margin-top: 4px;">
+                <thead>
+                  <tr>
+                    <th>Embedding Model</th>
+                    <th>Provider</th>
+                    <th>Default Dimensions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>all-MiniLM-L6-v2</strong></td>
+                    <td>Local / Transformers.js</td>
+                    <td><span class="badge badge-concept">384</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>text-embedding-3-small</strong></td>
+                    <td>OpenAI API</td>
+                    <td><span class="badge badge-tool">1536</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>text-embedding-3-large</strong></td>
+                    <td>OpenAI API</td>
+                    <td><span class="badge badge-tool">3072</span></td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="alert-box alert-danger" style="margin-top: 8px;">
+                <span class="icon">🚫</span>
+                <div>
+                  <strong>3 Golden Compatibility Rules:</strong>
+                  <ul style="margin-left: 14px; font-size: 0.72rem; line-height: 1.35;">
+                    <li>Every vector in the same database index must have identical dimensions.</li>
+                    <li>Document chunks and user queries must use the exact same embedding model!</li>
+                    <li>Higher dimensions do not automatically mean better search results.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-6">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Embeddings</span>
+            <h2 class="slide-title">Dense Vectors</h2>
+            <p class="slide-subtitle">Continuous Multi-Dimensional Coordinates vs Sparse Keyword Bags</p>
+          </div>
+          <span class="slide-tag">DENSE VS SPARSE</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🧱</span> What is a Dense Vector?</div>
+              <p class="card-desc">
+                A <strong>dense vector</strong> is an array where almost all dimensions contain non-zero numerical values:
+              </p>
+              <div class="vector-pill-box" style="margin-top: 6px;">
+                <span>[ 0.12, -0.34, 0.56, 0.08, -0.19, 0.44, 0.01, -0.27 ]</span>
+              </div>
+              <p class="card-desc" style="margin-top: 8px;">
+                Every single value contributes a subtle degree of meaning across high-dimensional semantic space.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">⚖️</span> Dense vs Sparse Vectors</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item">
+                  <span class="step-num" style="background: var(--accent-green);">D</span>
+                  <div class="step-content">
+                    <strong>Dense Vector (Neural Embeddings):</strong><br>
+                    <code>[0.12, 0.45, -0.32, 0.18, 0.76]</code><br>
+                    <span style="font-size: 0.70rem; color: var(--text-muted);">Encodes rich semantic meaning; robust against synonym changes.</span>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num" style="background: var(--text-muted);">S</span>
+                  <div class="step-content">
+                    <strong>Sparse Vector (BM25 / Keyword Frequency):</strong><br>
+                    <code>[0, 0, 0.75, 0, 0, 0, 0.21, 0]</code><br>
+                    <span style="font-size: 0.70rem; color: var(--text-muted);">Mostly zeros; only represents exact vocabulary word presence.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="alert-box alert-info" style="margin-top: 8px;">
+                <span class="icon">💡</span>
+                <span><strong>Why Dense Vectors Win in RAG:</strong> Dense embeddings allow smooth mathematical similarity comparisons even when zero exact words match!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-7">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Embeddings</span>
+            <h2 class="slide-title">Embedding Models</h2>
+            <p class="slide-subtitle">Cloud Provider APIs vs Self-Hosted Local Models</p>
+          </div>
+          <span class="slide-tag">MODEL SELECTION</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card" style="border-top: 4px solid var(--primary-blue);">
+              <div class="card-title"><span class="icon">☁️</span> Option 1: Cloud Provider Embeddings API</div>
+              <p class="card-desc"><strong>Examples:</strong> OpenAI Embeddings API, Cohere Embeddings API.</p>
+              <div class="step-list" style="margin-top: 6px;">
+                <div class="step-item">
+                  <span class="step-num" style="background: var(--accent-green);">+</span>
+                  <div class="step-content"><strong>Pros:</strong> Zero local RAM usage, managed infrastructure, rapid integration.</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num" style="background: var(--accent-rose);">&minus;</span>
+                  <div class="step-content"><strong>Cons:</strong> Requires API keys, paid token usage, network latency, data sent over internet.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="border-top: 4px solid var(--accent-green);">
+              <div class="card-title"><span class="icon">💻</span> Option 2: Local Embedding Model</div>
+              <p class="card-desc"><strong>Example:</strong> <code>@xenova/transformers</code> with <code>Xenova/all-MiniLM-L6-v2</code>.</p>
+              <div class="step-list" style="margin-top: 6px;">
+                <div class="step-item">
+                  <span class="step-num" style="background: var(--accent-green);">+</span>
+                  <div class="step-content"><strong>Pros:</strong> Runs 100% locally, $0 cost, zero API keys, complete data privacy, offline capable.</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num" style="background: var(--accent-rose);">&minus;</span>
+                  <div class="step-content"><strong>Cons:</strong> Initial model download (~90MB), utilizes local RAM and CPU.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert-box alert-success" style="margin-top: 6px;">
+            <span class="icon">🎓</span>
+            <span><strong>Why We Use @xenova/transformers Today:</strong> Students can build, run, and test production RAG pipelines entirely on their laptops without credit cards or paid embedding API keys!</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-8">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Embeddings</span>
+            <h2 class="slide-title">Practical: Provider Embeddings API</h2>
+            <p class="slide-subtitle">Generating 1536-Dimensional Vectors Using OpenAI's API in Node.js</p>
+          </div>
+          <span class="slide-tag">PRACTICAL &bull; OPENAI</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+  <div class="code-header">
+    <div class="code-lang-group">
+      <div class="code-dots"><span class="code-dot dot-red"></span><span class="code-dot dot-yellow"></span><span class="code-dot dot-green"></span></div>
+      <span class="code-filename">embeddings.js</span>
+    </div>
+    <button class="btn-copy" onclick="copyCode(this)">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy
+    </button>
+  </div>
+  <pre class="code-content"><code><span class="comment">// embeddings.js - CommonJS with OpenAI API</span>
+<span class="fn">require</span>(<span class="str">"dotenv"</span>).<span class="fn">config</span>();
+<span class="kw">const</span> <span class="var">OpenAI</span> = <span class="fn">require</span>(<span class="str">"openai"</span>);
+
+<span class="kw">const</span> <span class="var">client</span> = <span class="kw">new</span> <span class="var">OpenAI</span>({
+  <span class="obj">apiKey</span>: <span class="var">process</span>.<span class="obj">env</span>.<span class="obj">OPENAI_API_KEY</span>
+});
+
+<span class="kw">async function</span> <span class="fn">generateEmbedding</span>(<span class="var">text</span>) {
+  <span class="kw">const</span> <span class="var">response</span> = <span class="kw">await</span> <span class="var">client</span>.<span class="obj">embeddings</span>.<span class="fn">create</span>({
+    <span class="obj">model</span>: <span class="str">"text-embedding-3-small"</span>,
+    <span class="obj">input</span>: <span class="var">text</span>
+  });
+
+  <span class="comment">// Returns array of 1536 floating point numbers</span>
+  <span class="kw">return</span> <span class="var">response</span>.<span class="obj">data</span>[<span class="num">0</span>].<span class="obj">embedding</span>;
+}
+
+<span class="kw">async function</span> <span class="fn">main</span>() {
+  <span class="kw">const</span> <span class="var">vector</span> = <span class="kw">await</span> <span class="fn">generateEmbedding</span>(<span class="str">"I love learning JavaScript"</span>);
+  <span class="obj">console</span>.<span class="fn">log</span>(<span class="str">"Dimensions:"</span>, <span class="var">vector</span>.<span class="obj">length</span>); <span class="comment">// 1536</span>
+  <span class="obj">console</span>.<span class="fn">log</span>(<span class="str">"First 3 numbers:"</span>, <span class="var">vector</span>.<span class="fn">slice</span>(<span class="num">0</span>, <span class="num">3</span>));
+}
+
+<span class="fn">main</span>();</code></pre>
+</div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">📦</span> Setup &amp; Execution</div>
+              <p class="card-desc">Install dependencies in your terminal:</p>
+              <div style="font-family: var(--font-mono); font-size: 0.72rem; background: var(--code-bg); color: var(--code-text); padding: 6px 10px; border-radius: 6px; margin: 4px 0;">
+                npm install openai dotenv
+              </div>
+              <p class="card-desc" style="font-size: 0.73rem; margin-top: 4px;"><code>.env</code> file:</p>
+              <div style="font-family: var(--font-mono); font-size: 0.70rem; background: var(--bg-card-subtle); border: 1px solid var(--border-subtle); padding: 4px 8px; border-radius: 4px;">
+                OPENAI_API_KEY=sk-proj-your_key_here
+              </div>
+
+              <div class="card-title" style="margin-top: 8px;"><span class="icon">🖥️</span> Expected Terminal Output</div>
+              <div style="font-family: var(--font-mono); font-size: 0.70rem; background: var(--code-bg); color: var(--code-text); padding: 6px 10px; border-radius: 6px;">
+                Dimensions: 1536<br>
+                First 3 numbers: [ 0.0124, -0.0341, 0.0089 ]
+              </div>
+              <div class="alert-box alert-info" style="margin-top: 6px;">
+                <span class="icon">ℹ️</span>
+                <span><code>response.data[0].embedding</code> holds the exact 1536-float vector for the input.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-9">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Embeddings</span>
+            <h2 class="slide-title">Practical: Local Embeddings Using @xenova/transformers</h2>
+            <p class="slide-subtitle">Generating 384-Dimensional Vectors Locally with Zero API Keys</p>
+          </div>
+          <span class="slide-tag">PRACTICAL &bull; LOCAL EMBEDDINGS</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+  <div class="code-header">
+    <div class="code-lang-group">
+      <div class="code-dots"><span class="code-dot dot-red"></span><span class="code-dot dot-yellow"></span><span class="code-dot dot-green"></span></div>
+      <span class="code-filename">localEmbeddings.js</span>
+    </div>
+    <button class="btn-copy" onclick="copyCode(this)">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy
+    </button>
+  </div>
+  <pre class="code-content"><code><span class="comment">// localEmbeddings.js - 100% Local Inference in CommonJS</span>
+<span class="kw">const</span> { <span class="var">pipeline</span> } = <span class="fn">require</span>(<span class="str">"@xenova/transformers"</span>);
+
+<span class="comment">// Reusable singleton pipeline</span>
+<span class="kw">let</span> <span class="var">extractor</span>;
+
+<span class="kw">async function</span> <span class="fn">generateEmbedding</span>(<span class="var">text</span>) {
+  <span class="kw">if</span> (!<span class="var">extractor</span>) {
+    <span class="var">extractor</span> = <span class="kw">await</span> <span class="fn">pipeline</span>(
+      <span class="str">"feature-extraction"</span>,
+      <span class="str">"Xenova/all-MiniLM-L6-v2"</span>
+    );
+  }
+
+  <span class="kw">const</span> <span class="var">output</span> = <span class="kw">await</span> <span class="fn">extractor</span>(<span class="var">text</span>, {
+    <span class="obj">pooling</span>: <span class="str">"mean"</span>,
+    <span class="obj">normalize</span>: <span class="kw">true</span>
+  });
+
+  <span class="comment">// Convert TypedArray into plain JavaScript array</span>
+  <span class="kw">return</span> <span class="fn">Array</span>.<span class="fn">from</span>(<span class="var">output</span>.<span class="obj">data</span>);
+}
+
+<span class="kw">async function</span> <span class="fn">main</span>() {
+  <span class="kw">const</span> <span class="var">vector</span> = <span class="kw">await</span> <span class="fn">generateEmbedding</span>(<span class="str">"I love learning JavaScript"</span>);
+  <span class="obj">console</span>.<span class="fn">log</span>(<span class="str">"Dimensions:"</span>, <span class="var">vector</span>.<span class="obj">length</span>); <span class="comment">// 384</span>
+  <span class="obj">console</span>.<span class="fn">log</span>(<span class="str">"First 3 numbers:"</span>, <span class="var">vector</span>.<span class="fn">slice</span>(<span class="num">0</span>, <span class="num">3</span>));
+}
+
+<span class="fn">main</span>();</code></pre>
+</div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">📦</span> Setup &amp; Key Parameters</div>
+              <div style="font-family: var(--font-mono); font-size: 0.72rem; background: var(--code-bg); color: var(--code-text); padding: 6px 10px; border-radius: 6px; margin: 4px 0;">
+                npm install @xenova/transformers
+              </div>
+              <ul class="bullet-list" style="font-size: 0.74rem; margin-top: 4px;">
+                <li><span class="icon">&bull;</span> <code>pipeline("feature-extraction", ...)</code>: Loads the ONNX-optimized model.</li>
+                <li><span class="icon">&bull;</span> <code>pooling: "mean"</code>: Averages all word tokens into one single vector.</li>
+                <li><span class="icon">&bull;</span> <code>normalize: true</code>: Scales vector magnitude to 1 for fast cosine similarity.</li>
+                <li><span class="icon">&bull;</span> <strong>Dimensions:</strong> Exactly <strong>384 dimensions</strong>.</li>
+              </ul>
+              <div class="alert-box alert-success" style="margin-top: 6px;">
+                <span class="icon">✓</span>
+                <span><strong>Singleton Pattern:</strong> The <code>extractor</code> loads only once on server startup and stays in memory!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-10">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Embeddings</span>
+            <h2 class="slide-title">What is Cosine Similarity?</h2>
+            <p class="slide-subtitle">Measuring the Angle Between Vectors in High-Dimensional Space</p>
+          </div>
+          <span class="slide-tag">COSINE SIMILARITY</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📐</span> Direction Over Length</div>
+              <p class="card-desc">
+                Once text is converted to vectors, how do we compare two vectors? We use <strong>Cosine Similarity</strong>.
+              </p>
+              <p class="card-desc" style="margin-top: 6px;">
+                Cosine similarity measures the <strong>angle &theta;</strong> between two vectors, regardless of their magnitude or length:
+              </p>
+              <div class="formula-box" style="margin-top: 8px;">
+                <span class="formula-math">&minus;1.0 &nbsp;&le;&nbsp; Cosine Similarity &nbsp;&le;&nbsp; +1.0</span>
+              </div>
+              <p class="card-desc" style="font-size: 0.74rem; color: var(--text-muted); margin-top: 6px;">
+                Because normalized embeddings point outward on a unit hypersphere, similarity scores typically range from 0.0 to 1.0 for positive text matches.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">📊</span> General Score Interpretation</div>
+              <table class="data-table" style="margin-top: 4px;">
+                <thead>
+                  <tr>
+                    <th>Score</th>
+                    <th>Angle</th>
+                    <th>Semantic Meaning</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong style="color: #059669;">Close to 1.0</strong></td>
+                    <td>0&deg;</td>
+                    <td>Very similar direction; highly related concepts.</td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color: #D97706;">Close to 0.0</strong></td>
+                    <td>90&deg;</td>
+                    <td>Perpendicular (orthogonal); completely unrelated topics.</td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color: #DC2626;">Close to &minus;1.0</strong></td>
+                    <td>180&deg;</td>
+                    <td>Opposite direction; antonymous or opposing concepts.</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="alert-box alert-info" style="margin-top: 8px;">
+                <span class="icon">💡</span>
+                <span><strong>Example:</strong> "I love JavaScript" vs "I enjoy JavaScript programming" yields a score of <strong>~0.92</strong>.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-11">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Embeddings</span>
+            <h2 class="slide-title">Cosine Similarity Formula</h2>
+            <p class="slide-subtitle">The Dot Product Divided by the Product of Magnitudes</p>
+          </div>
+          <span class="slide-tag">MATHEMATICAL FORMULA</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🧮</span> The Mathematical Formula</div>
+              <div class="formula-box" style="margin-top: 6px; padding: 14px;">
+                <div class="formula-math" style="font-size: 1.3rem;">
+                  $$\text{Cosine Similarity}(A, B) = \frac{A \cdot B}{\|A\| \|B\|} = \frac{\sum_{i=1}^n A_i B_i}{\sqrt{\sum_{i=1}^n A_i^2} \cdot \sqrt{\sum_{i=1}^n B_i^2}}$$
+                </div>
+              </div>
+              <div class="step-list" style="margin-top: 8px;">
+                <div class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-content"><strong>Dot Product (Numerator):</strong> Multiply matching index values ($A_i \times B_i$) and sum them up.</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-content"><strong>Magnitude (Denominator):</strong> Calculate Euclidean length of vector $A$ and vector $B$.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">🔍</span> Step-by-Step 2D Example</div>
+              
+              <div style="background: var(--bg-card-subtle); border: 1px solid var(--border-subtle); padding: 8px 10px; border-radius: 8px; font-size: 0.74rem;">
+                <strong style="color: var(--primary-deep);">Example 1: Identical Direction</strong><br>
+                $A = [1, 0]$ and $B = [1, 0]$<br>
+                Dot Product = $(1 \times 1) + (0 \times 0) = 1$<br>
+                Magnitudes = $\sqrt{1} \times \sqrt{1} = 1$<br>
+                <span class="badge badge-agent" style="margin-top: 4px;">Cosine Similarity = 1 / 1 = 1.0 (Identical)</span>
+              </div>
+
+              <div style="background: var(--bg-card-subtle); border: 1px solid var(--border-subtle); padding: 8px 10px; border-radius: 8px; font-size: 0.74rem; margin-top: 6px;">
+                <strong style="color: var(--primary-deep);">Example 2: Perpendicular (90&deg;)</strong><br>
+                $A = [1, 0]$ and $B = [0, 1]$<br>
+                Dot Product = $(1 \times 0) + (0 \times 1) = 0$<br>
+                Magnitudes = $\sqrt{1} \times \sqrt{1} = 1$<br>
+                <span class="badge badge-warning" style="margin-top: 4px;">Cosine Similarity = 0 / 1 = 0.0 (Unrelated)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-12">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Embeddings</span>
+            <h2 class="slide-title">Practical: Implement Cosine Similarity in JavaScript</h2>
+            <p class="slide-subtitle">Writing Pure JavaScript Vector Math with Zero External Dependencies</p>
+          </div>
+          <span class="slide-tag">PRACTICAL &bull; VECTOR MATH</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+  <div class="code-header">
+    <div class="code-lang-group">
+      <div class="code-dots"><span class="code-dot dot-red"></span><span class="code-dot dot-yellow"></span><span class="code-dot dot-green"></span></div>
+      <span class="code-filename">cosineSimilarity.js</span>
+    </div>
+    <button class="btn-copy" onclick="copyCode(this)">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy
+    </button>
+  </div>
+  <pre class="code-content"><code><span class="comment">// cosineSimilarity.js - Pure JavaScript Implementation</span>
+<span class="kw">function</span> <span class="fn">cosineSimilarity</span>(<span class="var">a</span>, <span class="var">b</span>) {
+  <span class="comment">// 1. Check vector dimension compatibility</span>
+  <span class="kw">if</span> (<span class="var">a</span>.<span class="obj">length</span> !== <span class="var">b</span>.<span class="obj">length</span>) {
+    <span class="kw">throw new</span> <span class="fn">Error</span>(<span class="str">`Dimensions mismatch: ${a.length} vs ${b.length}`</span>);
+  }
+
+  <span class="kw">let</span> <span class="var">dotProduct</span> = <span class="num">0</span>;
+  <span class="kw">let</span> <span class="var">magnitudeA</span> = <span class="num">0</span>;
+  <span class="kw">let</span> <span class="var">magnitudeB</span> = <span class="num">0</span>;
+
+  <span class="comment">// 2. Compute dot product and squared sums in a single pass</span>
+  <span class="kw">for</span> (<span class="kw">let</span> <span class="var">i</span> = <span class="num">0</span>; <span class="var">i</span> &lt; <span class="var">a</span>.<span class="obj">length</span>; <span class="var">i</span>++) {
+    <span class="var">dotProduct</span> += <span class="var">a</span>[<span class="var">i</span>] * <span class="var">b</span>[<span class="var">i</span>];
+    <span class="var">magnitudeA</span> += <span class="var">a</span>[<span class="var">i</span>] ** <span class="num">2</span>;
+    <span class="var">magnitudeB</span> += <span class="var">b</span>[<span class="var">i</span>] ** <span class="num">2</span>;
+  }
+
+  <span class="kw">const</span> <span class="var">denominator</span> = <span class="fn">Math</span>.<span class="fn">sqrt</span>(<span class="var">magnitudeA</span>) * <span class="fn">Math</span>.<span class="fn">sqrt</span>(<span class="var">magnitudeB</span>);
+
+  <span class="comment">// 3. Handle zero-magnitude safety guard</span>
+  <span class="kw">if</span> (<span class="var">denominator</span> === <span class="num">0</span>) <span class="kw">return</span> <span class="num">0</span>;
+
+  <span class="kw">return</span> <span class="var">dotProduct</span> / <span class="var">denominator</span>;
+}
+
+<span class="comment">// Verification Tests:</span>
+<span class="obj">console</span>.<span class="fn">log</span>(<span class="fn">cosineSimilarity</span>([<span class="num">1</span>, <span class="num">0</span>], [<span class="num">1</span>, <span class="num">0</span>])); <span class="comment">// 1</span>
+<span class="obj">console</span>.<span class="fn">log</span>(<span class="fn">cosineSimilarity</span>([<span class="num">1</span>, <span class="num">0</span>], [<span class="num">0</span>, <span class="num">1</span>])); <span class="comment">// 0</span></code></pre>
+</div>
+
+            <div class="simulator-box">
+              <div class="card-title"><span class="icon">🧪</span> Live Vector Calculator Sandbox</div>
+              <p class="card-desc" style="font-size: 0.72rem;">Test cosine similarity between vectors in real time:</p>
+              
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <label style="font-size: 0.70rem; font-weight: 700; color: var(--text-heading);">Vector A (comma-separated):</label>
+                <input type="text" id="simVectorA" class="sim-input" value="1, 0, 0.5">
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <label style="font-size: 0.70rem; font-weight: 700; color: var(--text-heading);">Vector B (comma-separated):</label>
+                <input type="text" id="simVectorB" class="sim-input" value="1, 0, 0.5">
+              </div>
+
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button class="btn-header" style="font-size: 0.66rem; padding: 2px 6px;" onclick="setVectorPreset([1,0], [1,0])">Preset: Identical (1.0)</button>
+                <button class="btn-header" style="font-size: 0.66rem; padding: 2px 6px;" onclick="setVectorPreset([1,0], [0,1])">Preset: 90&deg; Orthogonal (0.0)</button>
+                <button class="btn-header" style="font-size: 0.66rem; padding: 2px 6px;" onclick="setVectorPreset([0.5, 0.8], [0.4, 0.9])">Preset: Similar (0.99)</button>
+              </div>
+
+              <div class="sim-output-box" id="simVectorOutput">
+                <strong style="color: var(--accent-green);">Cosine Similarity: 1.0000</strong>
+                <span style="font-size: 0.68rem; color: var(--text-muted);">Dot Product: 1.2500 | Magnitudes: 1.1180 &times; 1.1180</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-13">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Vector Databases</span>
+            <h2 class="slide-title">What is a Vector Database?</h2>
+            <p class="slide-subtitle">Storing and Indexing High-Dimensional Vectors Alongside Text and Metadata</p>
+          </div>
+          <span class="slide-tag">VECTOR DB BASICS</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🗄️</span> What Does a Vector Database Store?</div>
+              <p class="card-desc">
+                A <strong>Vector Database</strong> is specialized storage designed to store, manage, and perform high-speed similarity search on multi-dimensional vectors.
+              </p>
+              <p class="card-desc" style="margin-top: 4px;">
+                In a RAG application, each record typically holds three unified pieces:
+              </p>
+              <div style="font-family: var(--font-mono); font-size: 0.69rem; background: var(--code-bg); color: var(--code-text); padding: 8px 10px; border-radius: 6px; line-height: 1.45; margin-top: 4px;">
+{<br>
+&nbsp;&nbsp;<span class="obj">"chunkId"</span>: <span class="str">"hr-001"</span>,<br>
+&nbsp;&nbsp;<span class="obj">"content"</span>: <span class="str">"Employees receive 20 annual leave days."</span>,<br>
+&nbsp;&nbsp;<span class="obj">"embedding"</span>: [<span class="num">0.12</span>, -<span class="num">0.34</span>, <span class="num">0.56</span>, ... <span class="comment">/* 384 numbers */</span>],<br>
+&nbsp;&nbsp;<span class="obj">"metadata"</span>: {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="obj">"source"</span>: <span class="str">"hr-policy.pdf"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="obj">"department"</span>: <span class="str">"HR"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="obj">"page"</span>: <span class="num">5</span><br>
+&nbsp;&nbsp;}<br>
+}
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">⚡</span> Core Capabilities</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-content"><strong>Vector Storage:</strong> Efficiently persists millions of dense arrays.</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-content"><strong>Similarity Search:</strong> Finds the closest vectors to a query in milliseconds.</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">3</span>
+                  <div class="step-content"><strong>Metadata Filtering:</strong> Restricts searches by department, user, or date.</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">4</span>
+                  <div class="step-content"><strong>CRUD Operations:</strong> Insert, update (upsert), and delete chunk records.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-14">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Vector Databases</span>
+            <h2 class="slide-title">Why Do We Need Vector Databases?</h2>
+            <p class="slide-subtitle">Solving the 10,000 Chunks Problem with Approximate Nearest Neighbor (ANN)</p>
+          </div>
+          <span class="slide-tag">SCALING SIMILARITY</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🐌</span> Without a Vector Database (Linear Scan)</div>
+              <p class="card-desc">
+                Imagine your company library has <strong>10,000 document chunks</strong>.
+              </p>
+              <ul class="bullet-list" style="margin-top: 6px;">
+                <li><span class="icon">✗</span> To answer one question, you would need to calculate cosine similarity against all 10,000 vectors one by one!</li>
+                <li><span class="icon">✗</span> $10,000 \times 384$ multiplications = millions of CPU calculations per query.</li>
+                <li><span class="icon">✗</span> Slow, unscalable, and consumes 100% server CPU as your knowledge base expands.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">🚀</span> With a Vector Database (ANN Indexing)</div>
+              <p class="card-desc">
+                Vector databases use specialized graph and tree indices (e.g. <strong>HNSW</strong>: Hierarchical Navigable Small World):
+              </p>
+              <div class="wf-pipeline" style="margin-top: 8px;">
+                <div class="wf-step">
+                  <span class="wf-step-badge">Query</span>
+                  <span class="wf-step-title">Question</span>
+                  <span class="wf-step-desc">Embedded vector</span>
+                </div>
+                <div class="wf-arrow">&rarr;</div>
+                <div class="wf-step">
+                  <span class="wf-step-badge">Index</span>
+                  <span class="wf-step-title">Vector DB</span>
+                  <span class="wf-step-desc">Graph navigation</span>
+                </div>
+                <div class="wf-arrow">&rarr;</div>
+                <div class="wf-step">
+                  <span class="wf-step-badge">Result</span>
+                  <span class="wf-step-title">Top Chunks</span>
+                  <span class="wf-step-desc">Returned in &lt; 5ms</span>
+                </div>
+              </div>
+              <div class="alert-box alert-success" style="margin-top: 10px;">
+                <span class="icon">⚡</span>
+                <span><strong>Main Benefit:</strong> Efficient vector storage and approximate similarity search at enterprise scale.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-15">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Vector Databases</span>
+            <h2 class="slide-title">Vector Database Operations</h2>
+            <p class="slide-subtitle">The 5 Core Operations in the Vector Storage Lifecycle</p>
+          </div>
+          <span class="slide-tag">VECTOR CRUD</span>
+        </div>
+        <div class="slide-body">
+          <div class="card card-accent">
+            <div class="card-title"><span class="icon">🔄</span> The Vector Lifecycle Flowchart</div>
+            <div class="wf-pipeline" style="margin-top: 6px;">
+              <div class="wf-step">
+                <span class="wf-step-badge">1. Create</span>
+                <span class="wf-step-title">Collection</span>
+                <span class="wf-step-desc">e.g. hr_documents</span>
+              </div>
+              <div class="wf-arrow">&rarr;</div>
+              <div class="wf-step">
+                <span class="wf-step-badge">2. Ingest</span>
+                <span class="wf-step-title">Insert / Upsert</span>
+                <span class="wf-step-desc">Store vector + text</span>
+              </div>
+              <div class="wf-arrow">&rarr;</div>
+              <div class="wf-step">
+                <span class="wf-step-badge">3. Search</span>
+                <span class="wf-step-title">Query Similar</span>
+                <span class="wf-step-desc">Nearest neighbors</span>
+              </div>
+              <div class="wf-arrow">&rarr;</div>
+              <div class="wf-step">
+                <span class="wf-step-badge">4. Filter</span>
+                <span class="wf-step-title">Metadata Filter</span>
+                <span class="wf-step-desc">dept = "HR"</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-3col" style="margin-top: 4px;">
+            <div class="card">
+              <strong style="color: var(--primary-deep); font-size: 0.80rem;">1. Collection</strong>
+              <p class="card-desc">A logical grouping of related vector records (similar to a MongoDB collection or SQL table).</p>
+            </div>
+            <div class="card">
+              <strong style="color: var(--primary-deep); font-size: 0.80rem;">2. Upsert (Update + Insert)</strong>
+              <p class="card-desc">Inserts a chunk if it's new, or updates its embedding if the <code>chunkId</code> already exists (avoids duplicates!).</p>
+            </div>
+            <div class="card">
+              <strong style="color: var(--primary-deep); font-size: 0.80rem;">3. Metadata Filtering</strong>
+              <p class="card-desc">Restricts similarity search to specific tags (e.g., <code>department: "HR"</code> or <code>year: 2025</code>).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-16">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Vector Databases</span>
+            <h2 class="slide-title">Overview of Vector Database Technologies</h2>
+            <p class="slide-subtitle">Comparing ChromaDB, FAISS, Qdrant, Pinecone, Weaviate &amp; MongoDB Atlas</p>
+          </div>
+          <span class="slide-tag">TECHNOLOGY COMPARISON</span>
+        </div>
+        <div class="slide-body">
+          <div class="card" style="padding: 10px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Technology</th>
+                  <th>Type</th>
+                  <th>Primary Characteristics</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>FAISS</strong></td>
+                  <td>C++ Library (Meta)</td>
+                  <td>In-memory vector search library; not a hosted database (no built-in CRUD/API).</td>
+                </tr>
+                <tr>
+                  <td><strong>ChromaDB</strong></td>
+                  <td>Open-Source DB</td>
+                  <td>Lightweight, developer-friendly embedding database commonly used in Python.</td>
+                </tr>
+                <tr>
+                  <td><strong>Qdrant</strong></td>
+                  <td>Open-Source DB</td>
+                  <td>Rust-based high-performance vector search engine with rich filtering payload support.</td>
+                </tr>
+                <tr>
+                  <td><strong>Pinecone</strong></td>
+                  <td>Managed Cloud Service</td>
+                  <td>Fully hosted proprietary cloud vector DB; zero infrastructure setup required.</td>
+                </tr>
+                <tr>
+                  <td><strong>Weaviate</strong></td>
+                  <td>Open-Source DB</td>
+                  <td>Supports vector and hybrid search with built-in ML module integrations.</td>
+                </tr>
+                <tr>
+                  <td><strong>MongoDB Atlas Vector Search</strong></td>
+                  <td>Integrated Database</td>
+                  <td><strong>Stores application data, metadata, and vectors together in your existing MERN stack!</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="alert-box alert-success" style="margin-top: 4px;">
+            <span class="icon">💎</span>
+            <span><strong>Why MongoDB Atlas Wins for Us:</strong> No need to set up, secure, and pay for an extra standalone database. MongoDB Atlas handles application records and vector search in one unified database!</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-17">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Vector Databases</span>
+            <h2 class="slide-title">MongoDB Atlas Vector Search</h2>
+            <p class="slide-subtitle">Unified Document Model for Application Data, Embeddings &amp; Metadata</p>
+          </div>
+          <span class="slide-tag">MONGODB ATLAS &bull; MERN</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🍃</span> Why MongoDB Atlas for MERN Developers?</div>
+              <p class="card-desc">
+                As JavaScript/MERN developers, you already use MongoDB for users, products, and logs. Atlas Vector Search lets you store:
+              </p>
+              <ul class="bullet-list" style="margin-top: 6px;">
+                <li><span class="icon">&bull;</span> Document text content.</li>
+                <li><span class="icon">&bull;</span> Embedding vectors (384-dimensional arrays).</li>
+                <li><span class="icon">&bull;</span> Rich nested metadata (department, page, file).</li>
+                <li><span class="icon">&bull;</span> Traditional application data (auth, timestamps).</li>
+              </ul>
+              <div class="alert-box alert-info" style="margin-top: 8px;">
+                <span class="icon">✨</span>
+                <span>All stored together in normal MongoDB documents and collections!</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">📄</span> Example Stored Mongo Document</div>
+              <div style="font-family: var(--font-mono); font-size: 0.69rem; background: var(--code-bg); color: var(--code-text); padding: 8px 10px; border-radius: 6px; line-height: 1.45;">
+{<br>
+&nbsp;&nbsp;<span class="obj">"_id"</span>: <span class="fn">ObjectId</span>(<span class="str">"65a2f8b..."</span>),<br>
+&nbsp;&nbsp;<span class="obj">"chunkId"</span>: <span class="str">"hr-001"</span>,<br>
+&nbsp;&nbsp;<span class="obj">"content"</span>: <span class="str">"Employees receive 20 annual leave days."</span>,<br>
+&nbsp;&nbsp;<span class="obj">"embedding"</span>: [<span class="num">0.021</span>, -<span class="num">0.034</span>, <span class="num">0.056</span>, ... <span class="comment">/* 384 numbers */</span>],<br>
+&nbsp;&nbsp;<span class="obj">"metadata"</span>: {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="obj">"source"</span>: <span class="str">"hr-policy.pdf"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="obj">"department"</span>: <span class="str">"HR"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="obj">"page"</span>: <span class="num">5</span><br>
+&nbsp;&nbsp;}<br>
+}
+              </div>
+              <p class="card-desc" style="font-size: 0.72rem; color: var(--text-muted); margin-top: 4px;">
+                Queried natively using MongoDB's standard aggregation pipeline!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-18">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Vector Databases</span>
+            <h2 class="slide-title">MongoDB Atlas Vector Search Index</h2>
+            <p class="slide-subtitle">Configuring Index Definitions in the MongoDB Atlas Console</p>
+          </div>
+          <span class="slide-tag">ATLAS INDEX DEFINITION</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🛠️</span> Why is an Index Required?</div>
+              <p class="card-desc">
+                Before querying vectors, MongoDB Atlas requires a <strong>Vector Search Index</strong>. The index tells MongoDB:
+              </p>
+              <ul class="bullet-list" style="margin-top: 6px;">
+                <li><span class="icon">&bull;</span> <code>path</code>: Which field holds the embedding array.</li>
+                <li><span class="icon">&bull;</span> <code>numDimensions</code>: How many coordinates each vector has (384).</li>
+                <li><span class="icon">&bull;</span> <code>similarity</code>: Distance algorithm (<code>cosine</code>, <code>euclidean</code>, or <code>dotProduct</code>).</li>
+              </ul>
+              <div class="alert-box alert-warning" style="margin-top: 10px;">
+                <span class="icon">⚠️</span>
+                <span><strong>Requirement:</strong> Create the index in the MongoDB Atlas interface (under Search Indexes) <em>before</em> running vector search queries in Node.js!</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">📋</span> Exact Index JSON Definition</div>
+              <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px;">Index Name: <strong style="color: var(--primary-deep);">rag_vector_index</strong></div>
+              <div style="font-family: var(--font-mono); font-size: 0.71rem; background: var(--code-bg); color: var(--code-text); padding: 10px; border-radius: 6px; line-height: 1.45;">
+{<br>
+&nbsp;&nbsp;<span class="obj">"fields"</span>: [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="obj">"type"</span>: <span class="str">"vector"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="obj">"path"</span>: <span class="str">"embedding"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="obj">"numDimensions"</span>: <span class="num">384</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="obj">"similarity"</span>: <span class="str">"cosine"</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;]<br>
+}
+              </div>
+              <p class="card-desc" style="font-size: 0.72rem; color: var(--text-muted); margin-top: 6px;">
+                Matches the 384 dimensions output by <code>Xenova/all-MiniLM-L6-v2</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-19">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Vector Databases</span>
+            <h2 class="slide-title">Practical: Connect Node.js to MongoDB Atlas</h2>
+            <p class="slide-subtitle">Setting Up the Native MongoDB Client in CommonJS</p>
+          </div>
+          <span class="slide-tag">PRACTICAL &bull; ATLAS CONNECTION</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+  <div class="code-header">
+    <div class="code-lang-group">
+      <div class="code-dots"><span class="code-dot dot-red"></span><span class="code-dot dot-yellow"></span><span class="code-dot dot-green"></span></div>
+      <span class="code-filename">database.js</span>
+    </div>
+    <button class="btn-copy" onclick="copyCode(this)">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy
+    </button>
+  </div>
+  <pre class="code-content"><code><span class="comment">// database.js - Native MongoDB Driver in CommonJS</span>
+<span class="fn">require</span>(<span class="str">"dotenv"</span>).<span class="fn">config</span>();
+<span class="kw">const</span> { <span class="var">MongoClient</span> } = <span class="fn">require</span>(<span class="str">"mongodb"</span>);
+
+<span class="kw">const</span> <span class="var">client</span> = <span class="kw">new</span> <span class="var">MongoClient</span>(<span class="var">process</span>.<span class="obj">env</span>.<span class="obj">MONGODB_URI</span>);
+
+<span class="kw">async function</span> <span class="fn">connectDB</span>() {
+  <span class="kw">try</span> {
+    <span class="kw">await</span> <span class="var">client</span>.<span class="fn">connect</span>();
+    <span class="obj">console</span>.<span class="fn">log</span>(<span class="str">"MongoDB Atlas Connected Successfully"</span>);
+
+    <span class="kw">const</span> <span class="var">db</span> = <span class="var">client</span>.<span class="fn">db</span>(<span class="str">"rag_database"</span>);
+    <span class="kw">return</span> <span class="var">db</span>.<span class="fn">collection</span>(<span class="str">"documents"</span>);
+  } <span class="kw">catch</span> (<span class="var">err</span>) {
+    <span class="obj">console</span>.<span class="fn">error</span>(<span class="str">"MongoDB Connection Failed:"</span>, <span class="var">err</span>);
+    <span class="var">process</span>.<span class="fn">exit</span>(<span class="num">1</span>);
+  }
+}
+
+<span class="var">module</span>.<span class="obj">exports</span> = <span class="var">connectDB</span>;</code></pre>
+</div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">📦</span> Installation &amp; Environment</div>
+              <div style="font-family: var(--font-mono); font-size: 0.72rem; background: var(--code-bg); color: var(--code-text); padding: 6px 10px; border-radius: 6px; margin: 4px 0;">
+                npm install mongodb dotenv
+              </div>
+              <p class="card-desc" style="font-size: 0.73rem; margin-top: 4px;"><code>.env</code> file:</p>
+              <div style="font-family: var(--font-mono); font-size: 0.68rem; background: var(--bg-card-subtle); border: 1px solid var(--border-subtle); padding: 6px; border-radius: 4px; word-break: break-all;">
+                MONGODB_URI=mongodb+srv://admin:pass@cluster0.abcde.mongodb.net/?retryWrites=true&amp;w=majority
+              </div>
+
+              <div class="card-title" style="margin-top: 8px;"><span class="icon">🔍</span> Connection Notes</div>
+              <ul class="bullet-list" style="font-size: 0.73rem;">
+                <li><span class="icon">&bull;</span> Uses native <code>MongoClient</code> with automatic connection pooling.</li>
+                <li><span class="icon">&bull;</span> Returns the target collection: <code>rag_database.documents</code>.</li>
+                <li><span class="icon">&bull;</span> Cleanly exported as a reusable CommonJS helper.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-20">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Vector Databases</span>
+            <h2 class="slide-title">Practical: Store Embeddings Using Upsert</h2>
+            <p class="slide-subtitle">Idempotent Document Storage with updateOne() and { upsert: true }</p>
+          </div>
+          <span class="slide-tag">PRACTICAL &bull; UPSERT</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+  <div class="code-header">
+    <div class="code-lang-group">
+      <div class="code-dots"><span class="code-dot dot-red"></span><span class="code-dot dot-yellow"></span><span class="code-dot dot-green"></span></div>
+      <span class="code-filename">storeEmbedding.js</span>
+    </div>
+    <button class="btn-copy" onclick="copyCode(this)">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy
+    </button>
+  </div>
+  <pre class="code-content"><code><span class="comment">// storeEmbedding.js - Upserting Chunks into MongoDB</span>
+<span class="kw">async function</span> <span class="fn">storeChunk</span>(<span class="var">collection</span>, <span class="var">chunk</span>, <span class="var">embedding</span>) {
+  <span class="kw">await</span> <span class="var">collection</span>.<span class="fn">updateOne</span>(
+    <span class="comment">// Filter query: Match by unique chunkId</span>
+    { <span class="obj">chunkId</span>: <span class="var">chunk</span>.<span class="obj">chunkId</span> },
+
+    <span class="comment">// Update fields</span>
+    {
+      <span class="obj">$set</span>: {
+        <span class="obj">chunkId</span>: <span class="var">chunk</span>.<span class="obj">chunkId</span>,
+        <span class="obj">content</span>: <span class="var">chunk</span>.<span class="obj">content</span>,
+        <span class="obj">embedding</span>: <span class="var">embedding</span>, <span class="comment">// 384-dimensional array</span>
+        <span class="obj">metadata</span>: <span class="var">chunk</span>.<span class="obj">metadata</span>,
+        <span class="obj">updatedAt</span>: <span class="kw">new</span> <span class="fn">Date</span>()
+      }
+    },
+
+    <span class="comment">// Options: Insert if not found, update if found</span>
+    { <span class="obj">upsert</span>: <span class="kw">true</span> }
+  );
+
+  <span class="obj">console</span>.<span class="fn">log</span>(<span class="str">`Chunk ${chunk.chunkId} upserted successfully`</span>);
+}</code></pre>
+</div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">🔄</span> What Does Upsert Mean?</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item">
+                  <span class="step-num" style="background: var(--accent-green);">1</span>
+                  <div class="step-content"><strong>If chunkId exists:</strong> Updates the content, embedding, and metadata in place.</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num" style="background: var(--primary-blue);">2</span>
+                  <div class="step-content"><strong>If chunkId is new:</strong> Inserts a brand new record into the collection.</div>
+                </div>
+              </div>
+              <div class="alert-box alert-success" style="margin-top: 8px;">
+                <span class="icon">🛡️</span>
+                <span><strong>Prevents Duplicate Ingestion:</strong> If an ingestion script runs twice over the same PDF, <code>upsert: true</code> ensures you never store duplicate chunks or muddy your vector index!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-21">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Vector Databases</span>
+            <h2 class="slide-title">Practical: Query Similar Vectors</h2>
+            <p class="slide-subtitle">Executing $vectorSearch in the MongoDB Aggregation Pipeline</p>
+          </div>
+          <span class="slide-tag">PRACTICAL &bull; VECTOR SEARCH</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+  <div class="code-header">
+    <div class="code-lang-group">
+      <div class="code-dots"><span class="code-dot dot-red"></span><span class="code-dot dot-yellow"></span><span class="code-dot dot-green"></span></div>
+      <span class="code-filename">vectorSearch.js</span>
+    </div>
+    <button class="btn-copy" onclick="copyCode(this)">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy
+    </button>
+  </div>
+  <pre class="code-content"><code><span class="comment">// searchSimilarChunks.js - MongoDB $vectorSearch</span>
+<span class="kw">async function</span> <span class="fn">searchSimilarChunks</span>(<span class="var">collection</span>, <span class="var">queryVector</span>) {
+  <span class="kw">const</span> <span class="var">results</span> = <span class="kw">await</span> <span class="var">collection</span>.<span class="fn">aggregate</span>([
+    <span class="comment">// STAGE 1: MUST be the first stage in the pipeline!</span>
+    {
+      <span class="obj">$vectorSearch</span>: {
+        <span class="obj">index</span>: <span class="str">"rag_vector_index"</span>,
+        <span class="obj">path</span>: <span class="str">"embedding"</span>,
+        <span class="obj">queryVector</span>: <span class="var">queryVector</span>,
+        <span class="obj">numCandidates</span>: <span class="num">50</span>,  <span class="comment">// Search candidate pool</span>
+        <span class="obj">limit</span>: <span class="num">5</span>           <span class="comment">// Top-K results to return</span>
+      }
+    },
+    <span class="comment">// STAGE 2: Project fields and similarity score</span>
+    {
+      <span class="obj">$project</span>: {
+        <span class="obj">_id</span>: <span class="num">0</span>,
+        <span class="obj">chunkId</span>: <span class="num">1</span>,
+        <span class="obj">content</span>: <span class="num">1</span>,
+        <span class="obj">metadata</span>: <span class="num">1</span>,
+        <span class="obj">score</span>: { <span class="obj">$meta</span>: <span class="str">"vectorSearchScore"</span> }
+      }
+    }
+  ]).<span class="fn">toArray</span>();
+
+  <span class="kw">return</span> <span class="var">results</span>;
+}</code></pre>
+</div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">🔍</span> Aggregation Pipeline Rules</div>
+              <ul class="bullet-list" style="font-size: 0.74rem;">
+                <li><span class="icon">&bull;</span> <strong>Stage 1 Constraint:</strong> <code>$vectorSearch</code> <em>must be the very first stage</em> in the aggregation pipeline!</li>
+                <li><span class="icon">&bull;</span> <code>numCandidates: 50</code>: Size of the candidate pool inspected by the HNSW index before picking top results.</li>
+                <li><span class="icon">&bull;</span> <code>limit: 5</code>: Top-K count returned.</li>
+                <li><span class="icon">&bull;</span> <code>score: { $meta: "vectorSearchScore" }</code>: Projects cosine similarity score (typically 0.0 to 1.0).</li>
+              </ul>
+              <div class="alert-box alert-info" style="margin-top: 6px;">
+                <span class="icon">📌</span>
+                <span>Both <code>queryVector</code> and stored embeddings must share the exact same 384 dimensions.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-22">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Vector Databases</span>
+            <h2 class="slide-title">Retrieval: Top-K and Similarity Threshold</h2>
+            <p class="slide-subtitle">Balancing Result Quantity vs Semantic Relevance</p>
+          </div>
+          <span class="slide-tag">TOP-K &bull; THRESHOLD</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">⚖️</span> Top-K vs Similarity Threshold</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item">
+                  <span class="step-num">K</span>
+                  <div class="step-content">
+                    <strong>Top-K (e.g. limit: 5):</strong> Controls <em>quantity</em>. Requests the $K$ highest-ranked chunks regardless of whether their score is 0.95 or 0.10.
+                  </div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num" style="background: var(--accent-amber);">T</span>
+                  <div class="step-content">
+                    <strong>Similarity Threshold (e.g. score &ge; 0.65):</strong> Controls <em>quality</em>. Rejects chunks that are not relevant enough to answer the question.
+                  </div>
+                </div>
+              </div>
+
+              <div style="font-family: var(--font-mono); font-size: 0.70rem; background: var(--bg-card-subtle); padding: 8px; border-radius: 6px; border: 1px solid var(--border-subtle); margin-top: 6px;">
+                <span class="kw">const</span> <span class="var">threshold</span> = <span class="num">0.65</span>;<br>
+                <span class="kw">const</span> <span class="var">relevantChunks</span> = <span class="var">results</span>.<span class="fn">filter</span>(<br>
+                &nbsp;&nbsp;<span class="var">item</span> =&gt; <span class="var">item</span>.<span class="obj">score</span> &gt;= <span class="var">threshold</span><br>
+                );
+              </div>
+            </div>
+
+            <div class="simulator-box">
+              <div class="card-title"><span class="icon">🧪</span> Live Top-K &amp; Threshold Simulator</div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.72rem;">
+                <span>Similarity Threshold:</span>
+                <strong id="lblThresholdVal" style="color: var(--primary-blue);">0.65</strong>
+              </div>
+              <input type="range" id="simSliderThreshold" min="0.40" max="0.90" step="0.05" value="0.65" style="width: 100%;">
+
+              <div id="simRetrievedList" style="display: flex; flex-direction: column; gap: 4px; max-height: 120px; overflow-y: auto;">
+                <!-- Simulated chunk items -->
+              </div>
+              <div style="font-size: 0.68rem; color: var(--text-muted);">
+                Tuning note: 0.65 is an empirical starting point for MiniLM. Adjust per domain!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-23">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Vector Databases</span>
+            <h2 class="slide-title">Metadata Filtering</h2>
+            <p class="slide-subtitle">Combining High-Dimensional Semantics with Rigid Business Attributes</p>
+          </div>
+          <span class="slide-tag">FILTERED VECTOR SEARCH</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🏷️</span> Why Filter with Metadata?</div>
+              <p class="card-desc">
+                Imagine your database contains 50,000 document chunks from <strong>HR</strong>, <strong>Finance</strong>, and <strong>Engineering</strong>.
+              </p>
+              <ul class="bullet-list" style="margin-top: 6px;">
+                <li><span class="icon">🎯</span> When an employee asks an HR question, search <em>only</em> HR policy documents.</li>
+                <li><span class="icon">🔒</span> <strong>Role-Based Access Control (RBAC):</strong> Prevent regular employees from retrieving executive financial summaries.</li>
+                <li><span class="icon">📅</span> <strong>Time Scoping:</strong> Filter documents created in 2025, ignoring obsolete 2021 manuals.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">⚙️</span> MongoDB Atlas Vector Search Filter Syntax</div>
+              <div style="font-family: var(--font-mono); font-size: 0.69rem; background: var(--code-bg); color: var(--code-text); padding: 10px; border-radius: 6px; line-height: 1.45;">
+{<br>
+&nbsp;&nbsp;<span class="obj">$vectorSearch</span>: {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="obj">index</span>: <span class="str">"rag_vector_index"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="obj">path</span>: <span class="str">"embedding"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="obj">queryVector</span>: <span class="var">queryVector</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="obj">numCandidates</span>: <span class="num">50</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="obj">limit</span>: <span class="num">5</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// Filter field configured in Atlas index:</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="obj">filter</span>: {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"metadata.department"</span>: <span class="str">"HR"</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;}<br>
+}
+              </div>
+              <div class="alert-box alert-info" style="margin-top: 6px;">
+                <span class="icon">📌</span>
+                <span>The <code>metadata.department</code> field must be indexed as a filter field in the Atlas index definition!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-24">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Complete RAG Implementation</span>
+            <h2 class="slide-title">Complete RAG Architecture</h2>
+            <p class="slide-subtitle">The End-to-End Synergy of Ingestion and Question Answering</p>
+          </div>
+          <span class="slide-tag">END-TO-END RAG</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent" style="border-top: 4px solid var(--primary-blue);">
+              <div class="card-title"><span class="icon">📥</span> 1. Ingestion Pipeline (Offline)</div>
+              <div class="wf-pipeline" style="flex-direction: column; gap: 4px; padding: 6px;">
+                <div style="font-size: 0.72rem;">1. Raw Document (PDF/DOCX/TXT)</div>
+                <div class="wf-arrow" style="font-size: 0.8rem;">&darr;</div>
+                <div style="font-size: 0.72rem;">2. Clean &amp; Chunk Text with Overlap</div>
+                <div class="wf-arrow" style="font-size: 0.8rem;">&darr;</div>
+                <div style="font-size: 0.72rem;">3. Model Generates Embeddings (384-dim)</div>
+                <div class="wf-arrow" style="font-size: 0.8rem;">&darr;</div>
+                <div style="font-size: 0.72rem; color: #059669; font-weight: 700;">4. Upsert into MongoDB Atlas Vector Index</div>
+              </div>
+            </div>
+
+            <div class="card card-accent" style="border-top: 4px solid var(--accent-green);">
+              <div class="card-title"><span class="icon">💬</span> 2. Question Answering Pipeline (Live)</div>
+              <div class="wf-pipeline" style="flex-direction: column; gap: 4px; padding: 6px;">
+                <div style="font-size: 0.72rem;">A. User Submits Question</div>
+                <div class="wf-arrow" style="font-size: 0.8rem;">&darr;</div>
+                <div style="font-size: 0.72rem;">B. Generate Query Vector &amp; Run $vectorSearch</div>
+                <div class="wf-arrow" style="font-size: 0.8rem;">&darr;</div>
+                <div style="font-size: 0.72rem;">C. Filter Threshold &amp; Construct Context</div>
+                <div class="wf-arrow" style="font-size: 0.8rem;">&darr;</div>
+                <div style="font-size: 0.72rem; color: #059669; font-weight: 700;">D. Groq LLM Generates Answer + Real Citations</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 8px 12px; margin-top: 4px;">
+            <div style="font-size: 0.76rem; font-weight: 700; color: var(--primary-deep);">The 6 Core Components:</div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.70rem; color: var(--text-body); margin-top: 4px; flex-wrap: wrap; gap: 4px;">
+              <span>1. Document Processor</span>
+              <span>2. Embedding Model (@xenova)</span>
+              <span>3. Vector Database (Atlas)</span>
+              <span>4. Retriever</span>
+              <span>5. Context Builder</span>
+              <span>6. LLM Generator (Groq)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-25">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Complete RAG Implementation</span>
+            <h2 class="slide-title">What is a Retriever?</h2>
+            <p class="slide-subtitle">The Information Fetcher in the RAG Architecture</p>
+          </div>
+          <span class="slide-tag">RETRIEVER COMPONENT</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🎯</span> Responsibilities of the Retriever</div>
+              <p class="card-desc">
+                A <strong>Retriever</strong> is the modular software component responsible for locating and fetching relevant factual snippets from external storage:
+              </p>
+              <div class="step-list" style="margin-top: 6px;">
+                <div class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-content">Receives the raw natural language question.</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-content">Generates a query embedding with <code>@xenova/transformers</code>.</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">3</span>
+                  <div class="step-content">Queries MongoDB Atlas using <code>$vectorSearch</code>.</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">4</span>
+                  <div class="step-content">Applies similarity threshold (e.g. <code>score &ge; 0.65</code>).</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">5</span>
+                  <div class="step-content">Returns clean content chunks along with source metadata.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">⚠️</span> Crucial Architectural Distinction</div>
+              <div class="alert-box alert-warning">
+                <span class="icon">🛑</span>
+                <span><strong>The Retriever DOES NOT generate answers!</strong> It only fetches factual evidence. It has no chat completion logic.</span>
+              </div>
+              <div class="alert-box alert-success" style="margin-top: 8px;">
+                <span class="icon">✓</span>
+                <span><strong>Separation of Concerns:</strong> The Retriever finds the facts; the LLM (Groq) synthesizes the conversational English reply!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-26">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Complete RAG Implementation</span>
+            <h2 class="slide-title">Context Construction</h2>
+            <p class="slide-subtitle">Transforming Retrieved Chunks into a Structured Prompt Context</p>
+          </div>
+          <span class="slide-tag">CONTEXT ASSEMBLY</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🗂️</span> From Raw Chunks to Context Block</div>
+              <p class="card-desc">
+                After the retriever returns matching chunk records, we format them into a single coherent string:
+              </p>
+              <div style="font-family: var(--font-mono); font-size: 0.68rem; background: var(--code-bg); color: var(--code-text); padding: 8px; border-radius: 6px; line-height: 1.45; margin-top: 4px;">
+<span class="comment">// Constructing context string in Node.js</span>
+<span class="kw">const</span> <span class="var">context</span> = <span class="var">relevantChunks</span>
+  .<span class="fn">map</span>((<span class="var">item</span>, <span class="var">i</span>) =&gt; 
+    <span class="str">`[Document ${i + 1}: ${item.metadata.source}, Page ${item.metadata.page}]\n${item.content}`</span>
+  )
+  .<span class="fn">join</span>(<span class="str">"\n\n---\n\n"</span>);
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">✨</span> Why Clean Context Construction Matters</div>
+              <ul class="bullet-list" style="font-size: 0.74rem;">
+                <li><span class="icon">✓</span> <strong>Clear Chunk Separation:</strong> Separators (like <code>---</code>) prevent the LLM from merging unrelated thoughts.</li>
+                <li><span class="icon">✓</span> <strong>Embedded Citations:</strong> Labeling each chunk with <code>Document 1: hr-policy.pdf</code> gives the LLM explicit anchors to cite in its answer.</li>
+                <li><span class="icon">✓</span> <strong>Eliminates Bloat:</strong> Discards embeddings and database internal IDs before prompting, saving valuable tokens.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-27">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Complete RAG Implementation</span>
+            <h2 class="slide-title">Prompt + Context</h2>
+            <p class="slide-subtitle">Strict Grounding Instructions &amp; Augmented User Prompts</p>
+          </div>
+          <span class="slide-tag">PROMPT AUGMENTATION</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card" style="border-top: 3px solid var(--primary-blue);">
+              <div class="card-title"><span class="icon">🛡️</span> System Instructions (Grounding Rule)</div>
+              <div style="font-family: var(--font-mono); font-size: 0.68rem; background: var(--bg-card-subtle); border: 1px solid var(--border-subtle); padding: 8px; border-radius: 6px; line-height: 1.4;">
+You are a verified company policy assistant.<br><br>
+Answer the user's question using ONLY the provided context.<br>
+If the answer cannot be found in the context, respond strictly with:<br>
+"I could not find relevant information in the provided company documents."<br><br>
+Do NOT guess, extrapolate, or invent facts outside the text.
+              </div>
+            </div>
+
+            <div class="card" style="border-top: 3px solid var(--accent-green);">
+              <div class="card-title"><span class="icon">💬</span> Augmented User Prompt</div>
+              <div style="font-family: var(--font-mono); font-size: 0.68rem; background: var(--code-bg); color: var(--code-text); padding: 8px; border-radius: 6px; line-height: 1.4;">
+<span class="str">Context:</span>
+[Document 1: hr-policy.pdf, Page 5]
+Employees receive 20 annual leave days.
+Employees can apply through the HR portal.
+
+<span class="str">Question:</span>
+How many annual leave days do employees receive?
+              </div>
+              <div style="background: #ECFDF5; border: 1px solid #A7F3D0; padding: 6px 8px; border-radius: 6px; margin-top: 6px; font-size: 0.72rem; color: #064E3B;">
+                <strong>Expected Output:</strong> "Employees receive 20 annual leave days according to the company policy."
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-28">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Complete RAG Implementation</span>
+            <h2 class="slide-title">Including Sources in AI Responses</h2>
+            <p class="slide-subtitle">Building Transparency with Programmatic Metadata Citations</p>
+          </div>
+          <span class="slide-tag">SOURCE CITATIONS</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📜</span> Production API Response Schema</div>
+              <p class="card-desc">
+                In professional RAG applications, the API returns the generated answer alongside the array of verified source documents:
+              </p>
+              <div style="font-family: var(--font-mono); font-size: 0.70rem; background: var(--code-bg); color: var(--code-text); padding: 10px; border-radius: 6px; line-height: 1.45; margin-top: 4px;">
+{<br>
+&nbsp;&nbsp;<span class="obj">"answer"</span>: <span class="str">"Employees receive 20 annual leave days."</span>,<br>
+&nbsp;&nbsp;<span class="obj">"sources"</span>: [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="obj">"file"</span>: <span class="str">"hr-policy.pdf"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="obj">"page"</span>: <span class="num">5</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;]<br>
+}
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">🛡️</span> The Cardinal Source Rule</div>
+              <div class="alert-box alert-danger">
+                <span class="icon">🚫</span>
+                <span><strong>Never ask the LLM to invent or hallucinate the sources list!</strong></span>
+              </div>
+              <ul class="bullet-list" style="font-size: 0.74rem; margin-top: 6px;">
+                <li><span class="icon">✓</span> The <code>sources</code> array is generated programmatically by Node.js from the retrieved chunk metadata!</li>
+                <li><span class="icon">✓</span> Guarantees that users are always directed to the real PDF on the disk or cloud storage.</li>
+                <li><span class="icon">✓</span> Enables instant verification and compliance auditing.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-29">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Complete RAG Implementation</span>
+            <h2 class="slide-title">Practical: Complete RAG Question Answering Flow</h2>
+            <p class="slide-subtitle">End-to-End Node.js Implementation with @xenova, MongoDB Atlas &amp; Groq</p>
+          </div>
+          <span class="slide-tag">PRACTICAL &bull; FULL PIPELINE</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+  <div class="code-header">
+    <div class="code-lang-group">
+      <div class="code-dots"><span class="code-dot dot-red"></span><span class="code-dot dot-yellow"></span><span class="code-dot dot-green"></span></div>
+      <span class="code-filename">askQuestion.js</span>
+    </div>
+    <button class="btn-copy" onclick="copyCode(this)">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy
+    </button>
+  </div>
+  <pre class="code-content"><code><span class="comment">// askQuestion.js - Complete End-to-End RAG Pipeline</span>
+<span class="kw">const</span> { <span class="var">Groq</span> } = <span class="fn">require</span>(<span class="str">"groq-sdk"</span>);
+<span class="kw">const</span> <span class="var">groq</span> = <span class="kw">new</span> <span class="var">Groq</span>({ <span class="obj">apiKey</span>: <span class="var">process</span>.<span class="obj">env</span>.<span class="obj">GROQ_API_KEY</span> });
+
+<span class="kw">async function</span> <span class="fn">askQuestion</span>(<span class="var">collection</span>, <span class="var">question</span>) {
+  <span class="comment">// 1. Generate query embedding locally (384-dim)</span>
+  <span class="kw">const</span> <span class="var">queryVector</span> = <span class="kw">await</span> <span class="fn">generateEmbedding</span>(<span class="var">question</span>);
+
+  <span class="comment">// 2. Query MongoDB Atlas Vector Search</span>
+  <span class="kw">const</span> <span class="var">results</span> = <span class="kw">await</span> <span class="fn">searchSimilarChunks</span>(<span class="var">collection</span>, <span class="var">queryVector</span>);
+
+  <span class="comment">// 3. Apply similarity threshold</span>
+  <span class="kw">const</span> <span class="var">relevantChunks</span> = <span class="var">results</span>.<span class="fn">filter</span>(<span class="var">item</span> =&gt; <span class="var">item</span>.<span class="obj">score</span> &gt;= <span class="num">0.65</span>);
+  <span class="kw">if</span> (<span class="var">relevantChunks</span>.<span class="obj">length</span> === <span class="num">0</span>) {
+    <span class="kw">return</span> { <span class="obj">answer</span>: <span class="str">"I could not find relevant information in the documents."</span>, <span class="obj">sources</span>: [] };
+  }
+
+  <span class="comment">// 4. Construct context block</span>
+  <span class="kw">const</span> <span class="var">context</span> = <span class="var">relevantChunks</span>.<span class="fn">map</span>(<span class="var">c</span> =&gt; <span class="var">c</span>.<span class="obj">content</span>).<span class="fn">join</span>(<span class="str">"\n\n"</span>);
+
+  <span class="comment">// 5. Generate final answer with Groq LLM (openai/gpt-oss-120b)</span>
+  <span class="kw">const</span> <span class="var">completion</span> = <span class="kw">await</span> <span class="var">groq</span>.<span class="obj">chat</span>.<span class="obj">completions</span>.<span class="fn">create</span>({
+    <span class="obj">model</span>: <span class="str">"openai/gpt-oss-120b"</span>,
+    <span class="obj">messages</span>: [
+      { <span class="obj">role</span>: <span class="str">"system"</span>, <span class="obj">content</span>: <span class="str">"Answer ONLY using context. If unknown, say so."</span> },
+      { <span class="obj">role</span>: <span class="str">"user"</span>, <span class="obj">content</span>: <span class="str">`Context:\n${context}\n\nQuestion:\n${question}`</span> }
+    ]
+  });
+
+  <span class="comment">// 6. Return response with verified sources</span>
+  <span class="kw">return</span> {
+    <span class="obj">answer</span>: <span class="var">completion</span>.<span class="obj">choices</span>[<span class="num">0</span>].<span class="obj">message</span>.<span class="obj">content</span>,
+    <span class="obj">sources</span>: <span class="var">relevantChunks</span>.<span class="fn">map</span>(<span class="var">c</span> =&gt; ({ <span class="obj">file</span>: <span class="var">c</span>.<span class="obj">metadata</span>.<span class="obj">source</span>, <span class="obj">page</span>: <span class="var">c</span>.<span class="obj">metadata</span>.<span class="obj">page</span> }))
+  };
+}</code></pre>
+</div>
+
+            <div class="simulator-box">
+              <div class="card-title"><span class="icon">🧪</span> Live RAG Question Answering Simulator</div>
+              <p class="card-desc" style="font-size: 0.72rem;">Ask a question to see the complete RAG flow execute live:</p>
+
+              <div class="sim-input-row">
+                <input type="text" id="simRagQuestion" class="sim-input" value="How many annual leave days do employees receive?">
+                <button class="sim-btn" id="btnRunRag">Ask Assistant</button>
+              </div>
+
+              <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                <button class="btn-header" style="font-size: 0.66rem; padding: 2px 6px;" onclick="setRagSample('How many annual leave days do employees receive?')">Sample: Leave Days</button>
+                <button class="btn-header" style="font-size: 0.66rem; padding: 2px 6px;" onclick="setRagSample('How do I reset my account password?')">Sample: Password Reset</button>
+                <button class="btn-header" style="font-size: 0.66rem; padding: 2px 6px;" onclick="setRagSample('What is the company policy on flying to Mars?')">Sample: Out-of-Bounds</button>
+              </div>
+
+              <div class="sim-output-box" id="simRagOutput" style="min-height: 80px; max-height: 110px; overflow-y: auto;">
+                <span style="color: var(--text-muted);">Click "Ask Assistant" to watch query embedding, Atlas search, and Groq generation...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-30">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Complete RAG Implementation</span>
+            <h2 class="slide-title">Mini Project: Build a Document-Based RAG Assistant</h2>
+            <p class="slide-subtitle">Modular Production Project Architecture in Node.js &amp; Express</p>
+          </div>
+          <span class="slide-tag">CAPSTONE &bull; RAG ASSISTANT</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📁</span> Project Directory Structure</div>
+              <div style="font-family: var(--font-mono); font-size: 0.68rem; background: var(--code-bg); color: var(--code-text); padding: 10px; border-radius: 6px; line-height: 1.45;">
+rag-assistant/<br>
+├── <span class="obj">src/</span><br>
+│   ├── <span class="obj">config/</span><br>
+│   │   └── database.js &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// MongoClient connect</span><br>
+│   ├── <span class="obj">services/</span><br>
+│   │   ├── embeddingService.js <span class="comment">// @xenova pipeline</span><br>
+│   │   ├── documentService.js &nbsp;<span class="comment">// Day 2 loader/chunker</span><br>
+│   │   ├── retriever.js &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// $vectorSearch &amp; filter</span><br>
+│   │   └── llmService.js &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// Groq SDK generation</span><br>
+│   ├── <span class="obj">routes/</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// documentRoutes &amp; chatRoutes</span><br>
+│   ├── <span class="obj">controllers/</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// upload &amp; query handlers</span><br>
+│   └── server.js &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// Express app entrypoint</span><br>
+├── .env &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// MONGODB_URI, GROQ_API_KEY</span><br>
+└── package.json
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">🏆</span> Final Learning Outcome</div>
+              <p class="card-desc">
+                By completing Days 2 and 3, students have mastered the complete enterprise RAG lifecycle:
+              </p>
+              <div class="step-list" style="margin-top: 6px;">
+                <div class="step-item">
+                  <span class="step-num" style="background: var(--primary-blue);">1</span>
+                  <div class="step-content"><strong>Day 2 Ingestion:</strong> Document Loading &rarr; Text Cleaning &rarr; Overlapping Chunking &rarr; Metadata Tagging.</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num" style="background: var(--accent-green);">2</span>
+                  <div class="step-content"><strong>Day 3 Retrieval:</strong> 384-Dim Local Embeddings &rarr; MongoDB Atlas Vector Indexing &rarr; $vectorSearch Top-K &rarr; Groq Generation with Real Citations!</div>
+                </div>
+              </div>
+              <div class="alert-box alert-success" style="margin-top: 8px;">
+                <span class="icon">🎓</span>
+                <span><strong>Congratulations!</strong> You possess the full practical skillset to build and deploy production-grade RAG applications!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Footer -->
+    <footer class="pres-footer">
+      <div class="footer-nav">
+        <button class="btn-nav" id="prevBtn" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Previous
+        </button>
+        <select class="slide-select" id="slideSelect" aria-label="Jump to Slide"></select>
+        <button class="btn-nav" id="nextBtn">
+          Next
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+      <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">
+        Use <span style="font-family: var(--font-mono); color: var(--primary-blue);">&larr; / &rarr;</span> keys to navigate
+      </div>
+    </footer>
+
+    <!-- Table of Contents Drawer Overlay -->
+    <div class="toc-overlay" id="tocOverlay"></div>
+    <div class="toc-drawer" id="tocDrawer">
+      <div class="toc-header">
+        <h3 class="toc-title">Table of Contents (30 Slides)</h3>
+        <button class="toc-close" id="tocClose">&times;</button>
+      </div>
+      <ul class="toc-list" id="tocList"></ul>
+    </div>
+
+    <!-- Keyboard Shortcuts Help Modal -->
+    <div class="modal-overlay" id="helpModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 class="modal-title">Keyboard Shortcuts</h3>
+          <button class="toc-close" id="helpClose">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="shortcut-row">
+            <span>Next Slide</span>
+            <span class="shortcut-key">&rarr; or Space</span>
+          </div>
+          <div class="shortcut-row">
+            <span>Previous Slide</span>
+            <span class="shortcut-key">&larr;</span>
+          </div>
+          <div class="shortcut-row">
+            <span>First Slide</span>
+            <span class="shortcut-key">Home</span>
+          </div>
+          <div class="shortcut-row">
+            <span>Last Slide</span>
+            <span class="shortcut-key">End</span>
+          </div>
+          <div class="shortcut-row">
+            <span>Toggle Fullscreen</span>
+            <span class="shortcut-key">F</span>
+          </div>
+          <div class="shortcut-row">
+            <span>Table of Contents</span>
+            <span class="shortcut-key">T</span>
+          </div>
+          <div class="shortcut-row">
+            <span>Help Shortcuts</span>
+            <span class="shortcut-key">?</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notice -->
+    <div class="toast-notice" id="toastNotice">Code copied to clipboard!</div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
