@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Node.js GenAI – Day 4: RAG-Powered Chatbot with ChromaDB</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Top Presentation Header -->
+    <header class="pres-header">
+      <div class="brand-section">
+        <span class="brand-badge">Node.js GenAI &bull; Day 4</span>
+        <div class="pres-title">
+          RAG-Powered Chatbot with ChromaDB <span>&bull; Project 2: Company Knowledge Assistant</span>
+        </div>
+      </div>
+      <div class="header-center">
+        <div class="slide-counter-badge" id="slideCounter">1 / 25</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-header" id="fullscreenBtn" title="Toggle Fullscreen (F)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+          Full
+        </button>
+        <button class="btn-header" id="tocBtn" title="Table of Contents (T)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          Index
+        </button>
+        <button class="btn-header" id="helpBtn" title="Keyboard Shortcuts (?)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          Help
+        </button>
+      </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="pres-progress-container">
+      <div class="pres-progress-bar" id="progressBar" style="width: 4%;"></div>
+    </div>
+
+    <!-- Main Slide Viewport -->
+    <main class="slide-viewport">
+
+      <section class="slide active" id="slide-1">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Day 4 Overview</span> Project 2 &bull; Company Knowledge Assistant</span>
+            <h2 class="slide-title">Today's Learning Objectives</h2>
+            <p class="slide-subtitle">Node.js GenAI &ndash; Day 4: RAG-Powered Chatbot with ChromaDB</p>
+          </div>
+          <span class="slide-tag">DAY 4 &bull; SLIDE 1/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🎯</span> By the End of This Session, You Will Understand:</div>
+              <div class="grid-2col" style="gap: 8px; margin-top: 4px;">
+                <ul class="bullet-list">
+                  <li><span class="icon">✓</span> <div>What <strong>ChromaDB</strong> is and how to install and run it locally.</div></li>
+                  <li><span class="icon">✓</span> <div>What <strong>document ingestion</strong> means and why it matters.</div></li>
+                  <li><span class="icon">✓</span> <div>How to split large documents into <strong>overlapping chunks</strong>.</div></li>
+                  <li><span class="icon">✓</span> <div>How <strong>embeddings</strong> are generated and stored automatically.</div></li>
+                  <li><span class="icon">✓</span> <div>How <strong>semantic document search</strong> finds relevant context.</div></li>
+                </ul>
+                <ul class="bullet-list">
+                  <li><span class="icon">✓</span> <div>How to connect <strong>ChromaDB</strong> with a <strong>Node.js + Express</strong> server.</div></li>
+                  <li><span class="icon">✓</span> <div>How to generate accurate answers using the <strong>Groq LLM API</strong>.</div></li>
+                  <li><span class="icon">✓</span> <div>How to maintain <strong>chat history</strong> across follow-up questions.</div></li>
+                  <li><span class="icon">✓</span> <div>How to extract and display real <strong>source references</strong>.</div></li>
+                  <li><span class="icon">✓</span> <div>How <strong>React and Express</strong> connect in a full RAG chatbot.</div></li>
+                </ul>
+              </div>
+              <div class="alert-box alert-success" style="margin-top: 8px;">
+                <span class="icon">🚀</span>
+                <span><strong>Main Goal:</strong> Build a complete, beginner-friendly <strong>Company Knowledge Assistant</strong> using React, Express, ChromaDB, and Groq!</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">🛠️</span> Project 2 Technology Stack</div>
+              <table class="data-table" style="margin-top: 4px;">
+                <thead>
+                  <tr><th>Layer</th><th>Technology Used</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Frontend</strong></td><td>React (Fetch API &amp; State)</td></tr>
+                  <tr><td><strong>Backend</strong></td><td>Node.js + Express (ES Modules)</td></tr>
+                  <tr><td><strong>Vector Database</strong></td><td>ChromaDB (Local Server :8000)</td></tr>
+                  <tr><td><strong>Embeddings</strong></td><td>ChromaDB Default Embedding Function</td></tr>
+                  <tr><td><strong>LLM Generation</strong></td><td>Groq API (<code>openai/gpt-oss-120b</code>)</td></tr>
+                  <tr><td><strong>Communication</strong></td><td>REST API (JSON &amp; Multipart TXT)</td></tr>
+                </tbody>
+              </table>
+              <div class="alert-box alert-info" style="margin-top: 6px;">
+                <span class="icon">💡</span>
+                <span><strong>Why Chroma Default Embed + .txt?</strong> Keeps ingestion simple so we focus on how every RAG piece fits together!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-2">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Problem Statement</span> Use Case</span>
+            <h2 class="slide-title">What Are We Building? &ndash; Company Knowledge Assistant</h2>
+            <p class="slide-subtitle">Turning Static Internal Company Documents into an Interactive AI Assistant</p>
+          </div>
+          <span class="slide-tag">PROJECT 2 &bull; SLIDE 2/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📁</span> Typical Company Documents</div>
+              <p class="card-desc">Every organization stores critical rules and guides across dozens of internal text files:</p>
+              <div class="grid-2col" style="gap: 8px; margin-top: 4px;">
+                <div class="step-item"><span class="step-num">1</span><div class="step-content"><strong>Company Policies</strong><br>General workplace rules</div></div>
+                <div class="step-item"><span class="step-num">2</span><div class="step-content"><strong>Leave Policies</strong><br>Annual &amp; sick leave counts</div></div>
+                <div class="step-item"><span class="step-num">3</span><div class="step-content"><strong>HR Guidelines</strong><br>Onboarding &amp; appraisals</div></div>
+                <div class="step-item"><span class="step-num">4</span><div class="step-content"><strong>Project Docs</strong><br>Coding &amp; Git workflows</div></div>
+                <div class="step-item"><span class="step-num">5</span><div class="step-content"><strong>Technical Specs</strong><br>API &amp; server conventions</div></div>
+                <div class="step-item"><span class="step-num">6</span><div class="step-content"><strong>Security Rules</strong><br>Access &amp; data safety</div></div>
+              </div>
+              <p class="card-desc" style="margin-top: 6px; color: var(--text-muted);">
+                Normally, employees must manually open folders, Ctrl+F files, and read long documents just to find one rule.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">💬</span> Employee Questions Our Chatbot Answers</div>
+              <div class="chat-mockup" style="margin-top: 4px;">
+                <div class="chat-msg user">How many annual leave days are available?</div>
+                <div class="chat-msg user">What is the company's work-from-home policy?</div>
+                <div class="chat-msg user">How can I apply for leave?</div>
+                <div class="chat-msg user">What are the project development guidelines?</div>
+                <div class="chat-msg assistant">
+                  <strong>Assistant:</strong> Searches uploaded company documents, extracts the exact matching section, and answers using only verified company facts &mdash; plus shows the source file!
+                </div>
+              </div>
+              <div class="alert-box alert-warning" style="margin-top: 6px;">
+                <span class="icon">⚠️</span>
+                <span><strong>Important Rule:</strong> The chatbot must answer using <em>actual company documents</em>, never simply guess answers from general internet training data.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-3">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Core Concept</span> Retrieval-Augmented Generation</span>
+            <h2 class="slide-title">What Is RAG?</h2>
+            <p class="slide-subtitle">Combining Document Search (Retrieval) with LLM Text Generation</p>
+          </div>
+          <span class="slide-tag">CONCEPT &bull; SLIDE 3/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="card card-blue">
+            <div class="card-title"><span class="icon">🧠</span> RAG = Retrieval-Augmented Generation</div>
+            <div class="grid-2col" style="margin-top: 4px;">
+              <div class="step-item" style="background: #FFFFFF;">
+                <span class="step-num">1</span>
+                <div class="step-content"><strong>Retrieval:</strong> Search our vector database (ChromaDB) to find the most relevant paragraphs from stored company documents.</div>
+              </div>
+              <div class="step-item" style="background: #FFFFFF;">
+                <span class="step-num" style="background: var(--accent-green);">2</span>
+                <div class="step-content"><strong>Generation:</strong> Pass those retrieved paragraphs + the user's question to an LLM (Groq) to compose a clear, grounded answer.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2col">
+            <div class="card">
+              <div class="card-title"><span class="badge badge-danger">Without RAG</span> Standard LLM Flow</div>
+              <div class="wf-pipeline" style="background: #FEF2F2; border-color: #FECACA; margin-top: 4px;">
+                <div class="wf-step"><span class="wf-step-title">User Question</span></div>
+                <div class="wf-arrow" style="color: #DC2626;">&rarr;</div>
+                <div class="wf-step"><span class="wf-step-title">LLM Only</span></div>
+                <div class="wf-arrow" style="color: #DC2626;">&rarr;</div>
+                <div class="wf-step"><span class="wf-step-title">Generic Answer</span></div>
+              </div>
+              <p class="card-desc" style="margin-top: 6px;">The LLM relies solely on its pre-trained public memory. It has <strong>zero access</strong> to your private company leave policy or internal documentation.</p>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-agent">With RAG</span> Knowledge-Grounded Flow</div>
+              <div class="wf-pipeline" style="margin-top: 4px;">
+                <div class="wf-step"><span class="wf-step-title">User</span></div>
+                <div class="wf-arrow">&rarr;</div>
+                <div class="wf-step"><span class="wf-step-title">Doc Search</span></div>
+                <div class="wf-arrow">&rarr;</div>
+                <div class="wf-step"><span class="wf-step-title">Context</span></div>
+                <div class="wf-arrow">&rarr;</div>
+                <div class="wf-step"><span class="wf-step-title">LLM &rarr; Answer</span></div>
+              </div>
+              <ul class="bullet-list" style="margin-top: 6px;">
+                <li><span class="icon">✓</span> <div>Answer questions about <strong>private company documents</strong>.</div></li>
+                <li><span class="icon">✓</span> <div>Use <strong>updated information</strong> without retraining the LLM.</div></li>
+                <li><span class="icon">✓</span> <div>Provide <strong>verifiable source references</strong> &amp; reduce hallucinations.</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-4">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">System Design</span> Diagram A</span>
+            <h2 class="slide-title">RAG Application Architecture</h2>
+            <p class="slide-subtitle">How React, Express, ChromaDB and Groq Communicate Together</p>
+          </div>
+          <span class="slide-tag">ARCHITECTURE &bull; SLIDE 4/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-40-60">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🔀</span> Diagram A &ndash; End-to-End Request Flow</div>
+              <div class="arch-vertical" style="margin-top: 4px;">
+                <div class="arch-node"><strong>1. User &amp; React App</strong><span>Sends question via Fetch API</span></div>
+                <div class="arch-v-arrow">&darr; POST /api/chat</div>
+                <div class="arch-node"><strong>2. Express Server</strong><span>Validates request &amp; routes</span></div>
+                <div class="arch-v-arrow">&darr; chatWithDocuments()</div>
+                <div class="arch-node"><strong>3. RAG Service</strong><span>Coordinates search + LLM</span></div>
+                <div class="arch-v-arrow">&darr; queryTexts: [question]</div>
+                <div class="arch-node" style="border-left-color: var(--accent-purple);"><strong>4. ChromaDB Search</strong><span>Returns relevant chunks</span></div>
+                <div class="arch-v-arrow">&darr; Context + Question + History</div>
+                <div class="arch-node" style="border-left-color: var(--accent-green);"><strong>5. LLM / Groq API</strong><span>Generates grounded answer</span></div>
+                <div class="arch-v-arrow">&darr; Answer + Sources JSON</div>
+                <div class="arch-node"><strong>6. React UI &rarr; User</strong><span>Displays reply &amp; citations</span></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">🧩</span> Component Responsibilities</div>
+              <table class="data-table" style="margin-top: 4px;">
+                <thead>
+                  <tr><th>Component</th><th>Core Responsibility</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><span class="badge badge-concept">React</span></td><td>User interface, file upload form, displaying chat messages &amp; history</td></tr>
+                  <tr><td><span class="badge badge-agent">Express</span></td><td>REST API handling (<code>/upload</code>, <code>/chat</code>), request validation &amp; errors</td></tr>
+                  <tr><td><span class="badge badge-tool">RAG Service</span></td><td>Coordinates ChromaDB retrieval and Groq LLM prompt construction</td></tr>
+                  <tr><td><span class="badge badge-warning">ChromaDB</span></td><td>Stores document chunks, generates embeddings &amp; performs vector search</td></tr>
+                  <tr><td><span class="badge badge-section">LLM (Groq)</span></td><td>Reads retrieved context + history and generates the final answer</td></tr>
+                </tbody>
+              </table>
+              <div class="alert-box alert-danger" style="margin-top: 10px;">
+                <span class="icon">🔒</span>
+                <span><strong>Security Boundary:</strong> React <strong>never</strong> connects directly to ChromaDB or the Groq API. The Express backend securely holds API keys and controls database access.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-5">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Vector Database</span> ChromaDB</span>
+            <h2 class="slide-title">What Is ChromaDB?</h2>
+            <p class="slide-subtitle">Open-Source Vector Database for Semantic Storage and Similarity Search</p>
+          </div>
+          <span class="slide-tag">CHROMADB &bull; SLIDE 5/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🗄️</span> What Does ChromaDB Store?</div>
+              <p class="card-desc">ChromaDB is an open-source vector database designed specifically for AI apps. Every stored record contains 4 parts:</p>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">1.</span> <div><strong>ID:</strong> Unique identifier for the chunk (e.g. <code>"doc-001"</code>).</div></li>
+                <li><span class="icon">2.</span> <div><strong>Document:</strong> The actual human-readable text chunk content.</div></li>
+                <li><span class="icon">3.</span> <div><strong>Embedding:</strong> Numerical vector array representing the text meaning.</div></li>
+                <li><span class="icon">4.</span> <div><strong>Metadata:</strong> Extra details like filename, department, or chunk index.</div></li>
+              </ul>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Chroma Record Example</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>{
+  id: &quot;doc-001&quot;,
+  document: &quot;Employees receive 20 annual leave days.&quot;,
+  metadata: { source: &quot;leave-policy.txt&quot;, department: &quot;HR&quot; }
+}</code></pre>
+            </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">📘</span> Important ChromaDB Concepts</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num">C</span><div class="step-content"><strong>Client:</strong> Connects our Node.js application to the ChromaDB server (<code>ChromaClient</code>).</div></div>
+                <div class="step-item"><span class="step-num">L</span><div class="step-content"><strong>Collection:</strong> A named group of related vector records (similar to a table in SQL, e.g. <code>company_knowledge</code>).</div></div>
+                <div class="step-item"><span class="step-num">D</span><div class="step-content"><strong>Documents:</strong> The raw text strings stored inside a collection.</div></div>
+                <div class="step-item"><span class="step-num">E</span><div class="step-content"><strong>Embeddings:</strong> Numerical vectors automatically calculated for each document.</div></div>
+                <div class="step-item"><span class="step-num">M</span><div class="step-content"><strong>Metadata:</strong> Key-value attributes attached to documents for citations and filtering.</div></div>
+                <div class="step-item"><span class="step-num">Q</span><div class="step-content"><strong>Query:</strong> Semantic search returning the nearest matching records for a user question.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-6">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Environment Setup</span> Local Vector Server</span>
+            <h2 class="slide-title">ChromaDB Installation and Setup</h2>
+            <p class="slide-subtitle">Running ChromaDB Locally as a Dedicated Database Service</p>
+          </div>
+          <span class="slide-tag">SETUP &bull; SLIDE 6/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">⚙️</span> Prerequisites &amp; Server Commands</div>
+              <p class="card-desc">Before starting, verify <strong>Python</strong>, <strong>Node.js</strong>, and <strong>npm</strong> are installed. We run ChromaDB as a separate local server.</p>
+              <div style="font-weight: 700; font-size: 0.78rem; color: var(--primary-deep); margin-top: 4px;">Step 1 &ndash; Install ChromaDB (via Python pip)</div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Terminal – Install</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>pip install chromadb</code></pre>
+            </div>
+              <div style="font-weight: 700; font-size: 0.78rem; color: var(--primary-deep); margin-top: 6px;">Step 2 &ndash; Start Local ChromaDB Server</div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Terminal – Run Server</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>chroma run --host localhost --port 8000 --path ./chroma_data</code></pre>
+            </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">🖥️</span> What Happens When You Run This?</div>
+              <ul class="bullet-list" style="margin-top: 6px;">
+                <li><span class="icon">✓</span> <div>ChromaDB launches an HTTP vector database server on <code>http://localhost:8000</code>.</div></li>
+                <li><span class="icon">✓</span> <div>All embeddings and document chunks are persisted inside the <code>./chroma_data</code> folder on disk.</div></li>
+                <li><span class="icon">✓</span> <div>Our Node.js Express backend connects to port 8000 over HTTP using the JavaScript client.</div></li>
+                <li><span class="icon">✓</span> <div><strong>Keep this terminal open!</strong> Closing it shuts down the database.</div></li>
+              </ul>
+              <div class="alert-box alert-warning" style="margin-top: 10px;">
+                <span class="icon">⚠️</span>
+                <span><strong>Important Architecture Note:</strong> ChromaDB is an independent service (just like MongoDB or PostgreSQL). Starting Express with <code>node server.js</code> does <em>not</em> automatically start ChromaDB.</span>
+              </div>
+              <div class="alert-box alert-info" style="margin-top: 6px;">
+                <span class="icon">ℹ️</span>
+                <span><strong>Version Note:</strong> Chroma JS Client v3 connects cleanly to Chroma Server v1.0.6+ installed via <code>pip install chromadb</code>.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-7">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Practical Setup</span> Backend Connection</span>
+            <h2 class="slide-title">Connect Node.js with ChromaDB</h2>
+            <p class="slide-subtitle">Configuring <code>ChromaClient</code> and <code>DefaultEmbeddingFunction</code> in ES Modules</p>
+          </div>
+          <span class="slide-tag">config/chroma.js &bull; SLIDE 7/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-40-60">
+            <div class="card">
+              <div class="card-title"><span class="icon">📦</span> Step 1: Install Client Packages</div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Terminal</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>npm install chromadb @chroma-core/default-embed</code></pre>
+            </div>
+              <ul class="bullet-list" style="margin-top: 6px;">
+                <li><span class="icon">&bull;</span> <div><code>chromadb</code>: Official JavaScript client connecting to port 8000.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>@chroma-core/default-embed</code>: Built-in local embedding generator (installed separately in v3).</div></li>
+              </ul>
+              <div class="card-title" style="margin-top: 8px;"><span class="icon">🔍</span> How Code Works</div>
+              <ul class="bullet-list">
+                <li><span class="icon">✓</span> <div><code>ChromaClient</code> targets <code>http://localhost:8000</code>.</div></li>
+                <li><span class="icon">✓</span> <div><code>getOrCreateCollection()</code> opens <code>company_knowledge</code> safely without throwing duplicate errors.</div></li>
+              </ul>
+              <div class="alert-box alert-success" style="margin-top: 4px;">
+                <span class="icon">🔗</span>
+                <span><strong>Next Step:</strong> <code>documentService.js</code> and <code>retrievalService.js</code> both import <code>getCollection()</code> from here!</span>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">server/src/config/chroma.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>import { ChromaClient } from &quot;chromadb&quot;;
+import { DefaultEmbeddingFunction } from &quot;@chroma-core/default-embed&quot;;
+
+const client = new ChromaClient({
+  path: &quot;http://localhost:8000&quot;
+});
+
+const embeddingFunction = new DefaultEmbeddingFunction();
+
+export async function getCollection() {
+  return await client.getOrCreateCollection({
+    name: &quot;company_knowledge&quot;,
+    embeddingFunction
+  });
+}</code></pre>
+            </div>
+              <div class="alert-box alert-info">
+                <span class="icon">📌</span>
+                <span><strong>ES Modules Reminder:</strong> Set <code>"type": "module"</code> in <code>server/package.json</code> so <code>import</code>/<code>export</code> work seamlessly across all files.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-8">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Ingestion Pipeline</span> Diagram B</span>
+            <h2 class="slide-title">What Is Document Ingestion?</h2>
+            <p class="slide-subtitle">Preparing Company Files and Storing Them in Our Vector Database</p>
+          </div>
+          <span class="slide-tag">INGESTION &bull; SLIDE 8/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="card card-accent">
+            <div class="card-title"><span class="icon">🔄</span> Diagram B &ndash; Document Ingestion Flow</div>
+            <div class="wf-pipeline" style="margin-top: 6px;">
+              <div class="wf-step"><span class="wf-step-badge">Step 1</span><span class="wf-step-title">Upload Document</span><span class="wf-step-desc">React sends .txt file</span></div>
+              <div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-badge">Step 2</span><span class="wf-step-title">Extract Text</span><span class="wf-step-desc">Read UTF-8 buffer</span></div>
+              <div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-badge">Step 3</span><span class="wf-step-title">Split Into Chunks</span><span class="wf-step-desc">Manageable pieces</span></div>
+              <div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-badge">Step 4</span><span class="wf-step-title">Generate Embeddings</span><span class="wf-step-desc">Text &rarr; Vector array</span></div>
+              <div class="wf-arrow">&rarr;</div>
+              <div class="wf-step" style="border-color: var(--accent-green);"><span class="wf-step-badge" style="color: var(--accent-green);">Step 5</span><span class="wf-step-title">Store in ChromaDB</span><span class="wf-step-desc">With metadata tags</span></div>
+            </div>
+          </div>
+
+          <div class="grid-2col">
+            <div class="card">
+              <div class="card-title"><span class="icon">📄</span> Example Transformation</div>
+              <p class="card-desc"><strong>Original Document Text:</strong></p>
+              <div style="background: var(--bg-card-subtle); border: 1px solid var(--border-subtle); padding: 10px; border-radius: 8px; font-size: 0.78rem; color: var(--text-main);">
+                "Employees receive 20 annual leave days. Employees can apply for leave through the HR portal."
+              </div>
+              <p class="card-desc" style="margin-top: 6px;">
+                Instead of storing an entire 50-page handbook as one massive record, we split it into smaller, focused pieces called <strong>chunks</strong>.
+              </p>
+            </div>
+
+            <div class="card card-blue">
+              <div class="card-title"><span class="icon">💡</span> Why Ingestion Happens First</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✓</span> <div><strong>Pre-indexed Knowledge:</strong> Documents only need to be ingested once when uploaded or updated.</div></li>
+                <li><span class="icon">✓</span> <div><strong>Fast Queries Later:</strong> When an employee asks a question, ChromaDB searches pre-computed vectors in milliseconds!</div></li>
+                <li><span class="icon">✓</span> <div><strong>Simple Version 1:</strong> Supporting <code>.txt</code> files lets us inspect text extraction clearly without complex PDF parsers.</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-9">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Ingestion Concept</span> Text Splitting</span>
+            <h2 class="slide-title">What Is Document Chunking?</h2>
+            <p class="slide-subtitle">Splitting Large Documents into Focused, Searchable Text Sections</p>
+          </div>
+          <span class="slide-tag">CHUNKING &bull; SLIDE 9/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card">
+              <div class="card-title"><span class="icon">✂️</span> Why Do We Need Chunking?</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✓</span> <div>Large documents cover many unrelated topics (leave, dress code, Wi-Fi, salaries).</div></li>
+                <li><span class="icon">✓</span> <div>Searching smaller sections yields much sharper embedding matches.</div></li>
+                <li><span class="icon">✓</span> <div>Relevant facts can be retrieved independently without noise.</div></li>
+                <li><span class="icon">✓</span> <div>Saves LLM tokens and money: we send <em>only</em> relevant paragraphs to Groq, not the entire 100-page manual!</div></li>
+              </ul>
+
+              <div class="card-title" style="margin-top: 10px;"><span class="icon">📏</span> Important Terms</div>
+              <div class="step-item"><span class="step-num">S</span><div class="step-content"><strong>Chunk Size:</strong> Maximum number of words or characters allowed in one chunk (e.g. 500 words).</div></div>
+              <div class="step-item"><span class="step-num">O</span><div class="step-content"><strong>Chunk Overlap:</strong> Shared words repeated between neighbouring chunks (e.g. 80 words) so sentences aren't cut in half at boundaries!</div></div>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🔎</span> Visual Chunking Example</div>
+              <p class="card-desc"><strong>Original Document:</strong></p>
+              <div style="background: #FFFFFF; border: 1px solid var(--border-card); padding: 9px 12px; border-radius: 8px; font-size: 0.76rem;">
+                "Employees receive 20 annual leave days. Employees can apply for leave through the HR portal. Leave requests must be approved by the manager."
+              </div>
+              <div style="text-align: center; font-weight: 800; color: var(--primary-blue); margin: 4px 0;">&darr; Split Into Chunks &darr;</div>
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <div style="background: var(--light-blue-bg); border-left: 4px solid var(--primary-blue); padding: 7px 10px; border-radius: 6px; font-size: 0.76rem;">
+                  <strong>Chunk 1:</strong> Employees receive 20 annual leave days.
+                </div>
+                <div style="background: var(--light-blue-bg); border-left: 4px solid var(--accent-cyan); padding: 7px 10px; border-radius: 6px; font-size: 0.76rem;">
+                  <strong>Chunk 2:</strong> Employees can apply for leave through the HR portal.
+                </div>
+                <div style="background: var(--light-blue-bg); border-left: 4px solid var(--accent-purple); padding: 7px 10px; border-radius: 6px; font-size: 0.76rem;">
+                  <strong>Chunk 3:</strong> Leave requests must be approved by the manager.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-10">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Practical Implementation</span> Text Splitting</span>
+            <h2 class="slide-title">Practical &ndash; Create a Chunking Function</h2>
+            <p class="slide-subtitle">Implementing Word-Based Overlapping Chunking in <code>services/chunkService.js</code></p>
+          </div>
+          <span class="slide-tag">chunkService.js &bull; SLIDE 10/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">server/src/services/chunkService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>export function splitIntoChunks(text, size = 500, overlap = 80) {
+  const words = text.split(/\s+/);
+  const chunks = [];
+
+  for (let i = 0; i &lt; words.length; i += size - overlap) {
+    const chunk = words.slice(i, i + size).join(&quot; &quot;);
+    if (chunk.trim()) {
+      chunks.push(chunk);
+    }
+  }
+
+  return chunks;
+}</code></pre>
+            </div>
+              <div class="simulator-box">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <strong style="font-size: 0.76rem; color: var(--primary-deep);">⚡ Live Chunking Sandbox (size=5 words, overlap=2 words)</strong>
+                  <button class="sim-btn" id="btnTestChunker">Run Chunking</button>
+                </div>
+                <div class="sim-input-row">
+                  <input type="text" id="chunkTestInput" class="sim-input" value="Employees receive 20 annual leave days every year and apply via HR portal.">
+                </div>
+                <div class="sim-output-box" id="chunkTestOutput">Click "Run Chunking" to see overlapping chunks!</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">📝</span> Line-by-Line Explanation</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">&bull;</span> <div><code>text.split(/\s+/)</code> breaks the raw string into an array of words across spaces and newlines.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>size = 500</code> limits each chunk to a maximum of 500 words.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>i += size - overlap</code> steps forward by 420 words so 80 words overlap with the previous chunk!</div></li>
+                <li><span class="icon">&bull;</span> <div><code>words.slice(i, i + size).join(" ")</code> extracts a word slice and reassembles it into text.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>if (chunk.trim())</code> skips blank chunks.</div></li>
+              </ul>
+              <div class="alert-box alert-info" style="margin-top: 6px;">
+                <span class="icon">🔗</span>
+                <span><strong>Connects Next:</strong> <code>documentService.js</code> imports <code>splitIntoChunks()</code> right before saving into ChromaDB.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-11">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Semantic Representation</span> Vector Math</span>
+            <h2 class="slide-title">What Are Embeddings?</h2>
+            <p class="slide-subtitle">Converting Human Language into Numerical Vectors for Meaning-Based Search</p>
+          </div>
+          <span class="slide-tag">EMBEDDINGS &bull; SLIDE 11/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🔢</span> Text &rarr; Numerical Vector</div>
+              <p class="card-desc">Embeddings convert words and sentences into lists of numbers called <strong>embedding vectors</strong> so computers can compare meaning mathematically.</p>
+              <div style="background: var(--light-blue-bg); border: 1px solid var(--light-blue-chip); padding: 10px; border-radius: 8px; margin-top: 4px;">
+                <div style="font-size: 0.74rem; font-weight: 700; color: var(--primary-deep);">Question Text:</div>
+                <div style="font-family: var(--font-mono); font-size: 0.80rem; color: var(--primary-blue); margin: 3px 0;">"How can I apply for leave?"</div>
+                <div style="font-size: 0.74rem; font-weight: 700; color: var(--primary-deep); margin-top: 6px;">Embedding Vector Output:</div>
+                <div class="vector-pill-box" style="margin-top: 3px;">[0.21, -0.45, 0.87, 0.32, ...]</div>
+              </div>
+              <div class="alert-box alert-warning" style="margin-top: 6px;">
+                <span class="icon">📌</span>
+                <span><strong>Important Facts:</strong> Embeddings are <em>not</em> answers and <em>not</em> the original text &mdash; they are numerical coordinate representations of meaning.</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">💡</span> Why Are Embeddings So Useful?</div>
+              <p class="card-desc">Consider these two differently worded employee questions:</p>
+              <div class="step-item" style="margin-top: 4px;">
+                <span class="step-num">A</span>
+                <div class="step-content">"How can I <strong>apply for leave</strong>?"</div>
+              </div>
+              <div class="step-item">
+                <span class="step-num">B</span>
+                <div class="step-content">"What is the procedure for <strong>requesting vacation</strong>?"</div>
+              </div>
+              <p class="card-desc" style="margin-top: 6px;">
+                They share almost <em>no exact keywords</em>, yet their meanings are nearly identical. Embeddings place both vectors close together, letting semantic search match them!
+              </p>
+              <div class="alert-box alert-success" style="margin-top: 6px;">
+                <span class="icon">⚡</span>
+                <span><strong>In Project 2:</strong> ChromaDB's configured <code>DefaultEmbeddingFunction</code> generates these vectors automatically for both uploaded chunks and user queries.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-12">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Practical Implementation</span> Vector Storage</span>
+            <h2 class="slide-title">Practical &ndash; Store Documents in ChromaDB</h2>
+            <p class="slide-subtitle">Chunking Text, Tagging Metadata and Inserting Records via <code>services/documentService.js</code></p>
+          </div>
+          <span class="slide-tag">documentService.js &bull; SLIDE 12/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">server/src/services/documentService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>import crypto from &quot;node:crypto&quot;;
+import { getCollection } from &quot;../config/chroma.js&quot;;
+import { splitIntoChunks } from &quot;./chunkService.js&quot;;
+
+export async function saveDocument(text, filename) {
+  const chunks = splitIntoChunks(text);
+  const collection = await getCollection();
+  const documentId = crypto.randomUUID();
+
+  await collection.add({
+    ids: chunks.map((_, i) =&gt; `${documentId}-${i}`),
+    documents: chunks,
+    metadatas: chunks.map((_, i) =&gt; ({
+      source: filename,
+      chunkIndex: i
+    }))
+  });
+
+  return {
+    message: &quot;Document stored successfully&quot;,
+    totalChunks: chunks.length
+  };
+}</code></pre>
+            </div>
+            <div class="card">
+              <div class="card-title"><span class="icon">⚙️</span> What Happens Here?</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num">1</span><div class="step-content">Receive extracted text &amp; original filename.</div></div>
+                <div class="step-item"><span class="step-num">2</span><div class="step-content">Split text into overlapping chunks via <code>splitIntoChunks()</code>.</div></div>
+                <div class="step-item"><span class="step-num">3</span><div class="step-content">Connect to Chroma collection via <code>getCollection()</code>.</div></div>
+                <div class="step-item"><span class="step-num">4</span><div class="step-content">Generate unique IDs (<code>uuid-0</code>, <code>uuid-1</code>) and tag each chunk with <code>source</code> and <code>chunkIndex</code>.</div></div>
+              </div>
+              <div class="alert-box alert-success" style="margin-top: 6px;">
+                <span class="icon">✨</span>
+                <span><strong>Auto-Embedding Magic:</strong> Because we pass <code>documents</code> without manual vectors, ChromaDB automatically runs <code>DefaultEmbeddingFunction</code> during <code>collection.add()</code>!</span>
+              </div>
+              <div class="alert-box alert-info" style="margin-top: 4px;">
+                <span class="icon">🔗</span>
+                <span><strong>Connects Next:</strong> Express route <code>documentRoutes.js</code> calls <code>saveDocument()</code> on upload.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-13">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Practical API</span> Express + Multer</span>
+            <h2 class="slide-title">Document Upload Using Express</h2>
+            <p class="slide-subtitle">Accepting <code>.txt</code> File Uploads via <code>POST /api/documents/upload</code></p>
+          </div>
+          <span class="slide-tag">documentRoutes.js &bull; SLIDE 13/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">server/src/routes/documentRoutes.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>import express from &quot;express&quot;;
+import multer from &quot;multer&quot;;
+import { saveDocument } from &quot;../services/documentService.js&quot;;
+
+const router = express.Router();
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 2 * 1024 * 1024 } // 2 MB limit
+});
+
+router.post(&quot;/upload&quot;, upload.single(&quot;document&quot;), async (req, res, next) =&gt; {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ message: &quot;Please upload a document&quot; });
+    }
+    if (!req.file.originalname.toLowerCase().endsWith(&quot;.txt&quot;)) {
+      return res.status(400).json({ message: &quot;Only TXT files are supported&quot; });
+    }
+
+    const text = req.file.buffer.toString(&quot;utf8&quot;);
+    const result = await saveDocument(text, req.file.originalname);
+    res.status(201).json(result);
+  } catch (error) {
+    next(error);
+  }
+});
+
+export default router;</code></pre>
+            </div>
+            <div class="card">
+              <div class="card-title"><span class="icon">📦</span> Install &amp; Understand Multer</div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Terminal</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>npm install multer</code></pre>
+            </div>
+              <ul class="bullet-list" style="margin-top: 6px;">
+                <li><span class="icon">&bull;</span> <div><strong>Multer:</strong> Express middleware that parses <code>multipart/form-data</code> file uploads.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>multer.memoryStorage()</code> keeps the uploaded file in RAM (<code>req.file.buffer</code>) instead of cluttering disk folders.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>upload.single("document")</code> accepts one file under field name <code>document</code>.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>buffer.toString("utf8")</code> converts raw bytes into plain readable text.</div></li>
+              </ul>
+              <div class="alert-box alert-info" style="margin-top: 6px;">
+                <span class="icon">🌐</span>
+                <span><strong>Endpoint:</strong> <code>POST http://localhost:5000/api/documents/upload</code> &rarr; returns HTTP 201 with <code>totalChunks</code>.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-14">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Semantic Retrieval</span> Vector Similarity</span>
+            <h2 class="slide-title">What Is Document Search?</h2>
+            <p class="slide-subtitle">Finding Relevant Knowledge Chunks Using Semantic Vector Similarity</p>
+          </div>
+          <span class="slide-tag">RETRIEVAL &bull; SLIDE 14/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🔍</span> How Semantic Search Works</div>
+              <p class="card-desc">Once documents are stored in ChromaDB, employees can ask questions in plain natural language.</p>
+              <div class="step-item" style="margin-top: 6px;">
+                <span class="step-num">1</span>
+                <div class="step-content"><strong>Stored Document Chunk:</strong><br>"Employees receive 20 annual leave days."</div>
+              </div>
+              <div class="step-item">
+                <span class="step-num" style="background: var(--accent-purple);">2</span>
+                <div class="step-content"><strong>User Question:</strong><br>"How many vacation days do employees get?"</div>
+              </div>
+              <p class="card-desc" style="margin-top: 6px;">
+                ChromaDB embeds the question into a vector and compares it against all stored chunk vectors. Even though <em>"vacation"</em> &ne; <em>"leave"</em>, ChromaDB recognizes their similar meaning!
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">🎯</span> Top-K Retrieval</div>
+              <p class="card-desc">Vector search does not return a random match; it ranks every chunk by similarity distance and returns the <strong>Top-K</strong> closest results.</p>
+              <div style="background: #0F172A; color: #F8FAFC; font-family: var(--font-mono); font-size: 0.78rem; padding: 10px 14px; border-radius: 8px; margin-top: 6px;">
+                nResults: <span class="num">3</span>
+              </div>
+              <ul class="bullet-list" style="margin-top: 8px;">
+                <li><span class="icon">✓</span> <div><code>nResults: 3</code> instructs ChromaDB to return the <strong>3 nearest matching chunks</strong>.</div></li>
+                <li><span class="icon">✓</span> <div>Returning Top-K chunks ensures the LLM gets sufficient surrounding context without exceeding token limits.</div></li>
+              </ul>
+              <div class="alert-box alert-warning" style="margin-top: 8px;">
+                <span class="icon">💡</span>
+                <span><strong>Good to Know:</strong> Top-K always returns the closest chunks available, even if the question is completely unrelated &mdash; so we instruct the LLM to refuse answering if context doesn't contain the answer!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-15">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Practical Implementation</span> Querying Vectors</span>
+            <h2 class="slide-title">Practical &ndash; Search Documents in ChromaDB</h2>
+            <p class="slide-subtitle">Implementing Semantic Top-K Search in <code>services/retrievalService.js</code></p>
+          </div>
+          <span class="slide-tag">retrievalService.js &bull; SLIDE 15/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">server/src/services/retrievalService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>import { getCollection } from &quot;../config/chroma.js&quot;;
+
+export async function searchDocuments(question) {
+  const collection = await getCollection();
+
+  const results = await collection.query({
+    queryTexts: [question],
+    nResults: 3
+  });
+
+  const documents = results.documents?.[0] || [];
+  const metadatas = results.metadatas?.[0] || [];
+
+  return documents.map((content, index) =&gt; ({
+    content,
+    source: metadatas[index]?.source,
+    chunkIndex: metadatas[index]?.chunkIndex
+  }));
+}</code></pre>
+            </div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Example Returned Array</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>[
+  {
+    content: &quot;Employees receive 20 annual leave days.&quot;,
+    source: &quot;leave-policy.txt&quot;,
+    chunkIndex: 0
+  }
+]</code></pre>
+            </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">📝</span> Line-by-Line Explanation</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">&bull;</span> <div><code>queryTexts: [question]</code> passes the user's question string. ChromaDB automatically embeds it using <code>DefaultEmbeddingFunction</code>.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>nResults: 3</code> requests the 3 closest matching chunks.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>results.documents[0]</code> &amp; <code>results.metadatas[0]</code> hold arrays of text &amp; metadata for our single query string.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>documents.map(...)</code> formats clean objects pairing each chunk's <code>content</code> with its <code>source</code> filename and <code>chunkIndex</code>.</div></li>
+              </ul>
+              <div class="alert-box alert-info" style="margin-top: 8px;">
+                <span class="icon">🔗</span>
+                <span><strong>Connects Next:</strong> <code>ragService.js</code> calls <code>searchDocuments(question)</code> before calling the Groq LLM!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-16">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Prompt Engineering</span> Diagram C</span>
+            <h2 class="slide-title">What Happens After Retrieval?</h2>
+            <p class="slide-subtitle">Context Construction: Turning Retrieved Chunks into Grounded LLM Instructions</p>
+          </div>
+          <span class="slide-tag">CONTEXT &bull; SLIDE 16/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="card card-accent">
+            <div class="card-title"><span class="icon">🔄</span> Diagram C &ndash; Question Answering Flow</div>
+            <div class="wf-pipeline" style="margin-top: 4px;">
+              <div class="wf-step"><span class="wf-step-badge">1</span><span class="wf-step-title">Question</span><span class="wf-step-desc">User query</span></div>
+              <div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-badge">2</span><span class="wf-step-title">Embedding</span><span class="wf-step-desc">Query vector</span></div>
+              <div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-badge">3</span><span class="wf-step-title">Vector Search</span><span class="wf-step-desc">Relevant chunks</span></div>
+              <div class="wf-arrow">&rarr;</div>
+              <div class="wf-step" style="border-color: var(--primary-blue);"><span class="wf-step-badge">4</span><span class="wf-step-title">Context Build</span><span class="wf-step-desc">Merge chunks</span></div>
+              <div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-badge">5</span><span class="wf-step-title">LLM</span><span class="wf-step-desc">Answer + Sources</span></div>
+            </div>
+          </div>
+
+          <div class="grid-2col">
+            <div class="card">
+              <div class="card-title"><span class="icon">🧱</span> What Is Context Construction?</div>
+              <p class="card-desc">Retrieval gives us raw document pieces, not a conversational reply. We assemble a structured prompt containing 3 parts:</p>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">1.</span> <div><strong>System Instructions:</strong> Tell the LLM to act as a Company Knowledge Assistant and strictly stick to provided facts.</div></li>
+                <li><span class="icon">2.</span> <div><strong>Retrieved Context:</strong> The exact chunks returned by ChromaDB.</div></li>
+                <li><span class="icon">3.</span> <div><strong>User Question:</strong> What the employee asked.</div></li>
+              </ul>
+              <div class="alert-box alert-warning" style="margin-top: 6px;">
+                <span class="icon">🛡️</span>
+                <span><strong>Crucial Rule:</strong> Never ask the LLM to answer company-specific questions from its general memory. Always inject retrieved chunks as the source of truth!</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">📄</span> Example Constructed Context Block</div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Constructed Prompt Context</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>Source 1: leave-policy.txt
+Employees receive 20 annual leave days.
+Employees can apply through the HR portal.
+
+Source 2: employee-handbook.txt
+Leave requests require manager approval 5 days ahead.</code></pre>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-17">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Practical Implementation</span> LLM Generation</span>
+            <h2 class="slide-title">Practical &ndash; Generate an Answer Using Groq</h2>
+            <p class="slide-subtitle">Connecting <code>groq-sdk</code> with Retrieved Context and History in <code>services/llmService.js</code></p>
+          </div>
+          <span class="slide-tag">llmService.js &bull; SLIDE 17/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">server/src/services/llmService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>import Groq from &quot;groq-sdk&quot;;
+
+const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+
+export async function generateAnswer(question, context, history = []) {
+  const messages = [
+    {
+      role: &quot;system&quot;,
+      content: `
+        You are a Company Knowledge Assistant.
+        Answer using only the provided context.
+        If the answer is not available in the context,
+        say that you could not find the information.
+        Do not invent company policies.
+
+        Context:
+        ${context}
+      `
+    },
+    ...history.slice(-6),
+    { role: &quot;user&quot;, content: question }
+  ];
+
+  const response = await groq.chat.completions.create({
+    model: &quot;openai/gpt-oss-120b&quot;,
+    messages,
+    temperature: 0.2
+  });
+
+  return response.choices[0].message.content;
+}</code></pre>
+            </div>
+            <div class="card">
+              <div class="card-title"><span class="icon">📦</span> Install &amp; Key Details</div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Terminal</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>npm install groq-sdk dotenv</code></pre>
+            </div>
+              <ul class="bullet-list" style="margin-top: 6px;">
+                <li><span class="icon">&bull;</span> <div><code>model: "openai/gpt-oss-120b"</code> runs fast inference via Groq.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>temperature: 0.2</code> keeps answers factual and focused with minimal creativity/hallucination.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>...history.slice(-6)</code> appends up to the last 6 conversation messages for continuity.</div></li>
+              </ul>
+              <div class="alert-box alert-warning" style="margin-top: 6px;">
+                <span class="icon">📌</span>
+                <span><strong>Role Separation:</strong> ChromaDB <em>only retrieves chunks</em>. Groq LLM <em>only generates the answer</em> from those chunks.</span>
+              </div>
+              <div class="alert-box alert-info" style="margin-top: 4px;">
+                <span class="icon">🔗</span>
+                <span><strong>Connects Next:</strong> Called inside <code>ragService.js</code> after search succeeds.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-18">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Conversation Memory</span> Diagram D</span>
+            <h2 class="slide-title">What Is Chat History?</h2>
+            <p class="slide-subtitle">Maintaining Conversational Context Across Follow-Up Questions</p>
+          </div>
+          <span class="slide-tag">HISTORY &bull; SLIDE 18/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="card card-accent">
+            <div class="card-title"><span class="icon">🔄</span> Diagram D &ndash; Chat History + RAG Context Flow</div>
+            <div class="wf-pipeline" style="margin-top: 4px;">
+              <div class="wf-step"><span class="wf-step-badge">Input 1</span><span class="wf-step-title">Previous Messages</span><span class="wf-step-desc">history.slice(-6)</span></div>
+              <div class="wf-arrow">+</div>
+              <div class="wf-step"><span class="wf-step-badge">Input 2</span><span class="wf-step-title">Current Question</span><span class="wf-step-desc">"How can I apply for it?"</span></div>
+              <div class="wf-arrow">+</div>
+              <div class="wf-step"><span class="wf-step-badge">Input 3</span><span class="wf-step-title">Retrieved Context</span><span class="wf-step-desc">ChromaDB chunks</span></div>
+              <div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-badge">Groq</span><span class="wf-step-title">LLM</span><span class="wf-step-desc">Resolves "it" &amp; replies</span></div>
+              <div class="wf-arrow">&rarr;</div>
+              <div class="wf-step" style="border-color: var(--accent-green);"><span class="wf-step-badge" style="color: var(--accent-green);">Output</span><span class="wf-step-title">New Answer</span></div>
+            </div>
+          </div>
+
+          <div class="grid-2col">
+            <div class="card">
+              <div class="card-title"><span class="icon">💬</span> Why Follow-Ups Need History</div>
+              <div class="chat-mockup" style="margin-top: 4px;">
+                <div class="chat-msg user">How many annual leave days are available?</div>
+                <div class="chat-msg assistant">Employees receive 20 annual leave days.</div>
+                <div class="chat-msg user">How can I apply for <strong>it</strong>?</div>
+              </div>
+              <p class="card-desc" style="margin-top: 6px;">Without earlier messages, the LLM would not know what <strong>"it"</strong> refers to! Sending history solves pronouns and follow-up references.</p>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">📦</span> Simple Message Structure &amp; State</div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">history array</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>const history = [
+  { role: &quot;user&quot;, content: &quot;How many annual leave days are available?&quot; },
+  { role: &quot;assistant&quot;, content: &quot;Employees receive 20 annual leave days.&quot; }
+];</code></pre>
+            </div>
+              <ul class="bullet-list" style="margin-top: 6px;">
+                <li><span class="icon">✓</span> <div>React stores messages in component state and sends recent messages with every POST request.</div></li>
+                <li><span class="icon">✓</span> <div>For this beginner version, history stays in React state and resets when the browser refreshes.</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-19">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Conversation Lifecycle</span> Multi-Turn RAG</span>
+            <h2 class="slide-title">Multiple Questions in One Conversation</h2>
+            <p class="slide-subtitle">How Retrieval and Chat History Work Together on Every New Turn</p>
+          </div>
+          <span class="slide-tag">MULTI-TURN &bull; SLIDE 19/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🗣️</span> Multi-Turn Example Conversation</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num">Q1</span><div class="step-content">"How many annual leave days are available?"</div></div>
+                <div class="step-item"><span class="step-num">Q2</span><div class="step-content">"How do I apply for it?"</div></div>
+                <div class="step-item"><span class="step-num">Q3</span><div class="step-content">"Who needs to approve the request?"</div></div>
+              </div>
+              <div class="alert-box alert-warning" style="margin-top: 10px;">
+                <span class="icon">⚖️</span>
+                <span><strong>Important Distinction:</strong><br>&bull; <strong>Chat History</strong> helps the LLM understand conversation continuity.<br>&bull; <strong>ChromaDB Retrieval</strong> provides fresh company facts.<br>Chat history is <em>never</em> a replacement for document retrieval!</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">⚙️</span> Step-by-Step Cycle for Every New Question</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num">1</span><div class="step-content">Express receives the <strong>current question</strong> + <strong>previous history</strong>.</div></div>
+                <div class="step-item"><span class="step-num">2</span><div class="step-content">Search <strong>ChromaDB</strong> using the current question to find matching chunks.</div></div>
+                <div class="step-item"><span class="step-num">3</span><div class="step-content">Retrieve the Top-K relevant chunks + source metadata.</div></div>
+                <div class="step-item"><span class="step-num">4</span><div class="step-content">Combine retrieved <strong>context</strong> with recent <strong>history</strong> and the new question.</div></div>
+                <div class="step-item"><span class="step-num">5</span><div class="step-content">Send everything to <strong>Groq LLM</strong>.</div></div>
+                <div class="step-item"><span class="step-num">6</span><div class="step-content">Return both the generated <strong>answer</strong> and real <strong>sources</strong> to React.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-20">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Trust &amp; Citations</span> Grounded AI</span>
+            <h2 class="slide-title">What Are Source References?</h2>
+            <p class="slide-subtitle">Proving Where Answers Came From Using ChromaDB Metadata</p>
+          </div>
+          <span class="slide-tag">CITATIONS &bull; SLIDE 20/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📑</span> Example Answer with Citations</div>
+              <div class="chat-mockup" style="margin-top: 4px;">
+                <div class="chat-msg assistant" style="max-width: 100%;">
+                  <strong>Assistant:</strong> "Employees receive 20 annual leave days."
+                  <div class="source-chip-row">
+                    <span class="source-chip">📄 leave-policy.txt (chunk 0)</span>
+                    <span class="source-chip">📄 employee-handbook.txt (chunk 2)</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-title" style="margin-top: 10px;"><span class="icon">🔎</span> Where Do Sources Come From?</div>
+              <p class="card-desc">Remember the metadata we stored during ingestion in <code>documentService.js</code>?</p>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Stored Chroma Metadata</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>{ source: &quot;leave-policy.txt&quot;, chunkIndex: 0 }</code></pre>
+            </div>
+              <p class="card-desc" style="margin-top: 4px;">ChromaDB returns this exact metadata alongside every retrieved chunk, and Express forwards it directly to React.</p>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">✅</span> Why Are Source References Essential?</div>
+              <ul class="bullet-list" style="margin-top: 6px;">
+                <li><span class="icon">✓</span> <div><strong>Verification:</strong> Employees can open the original policy document and confirm the details.</div></li>
+                <li><span class="icon">✓</span> <div><strong>Transparency:</strong> Builds user trust in internal AI assistants.</div></li>
+                <li><span class="icon">✓</span> <div><strong>Traceability:</strong> Immediately identifies outdated documents when policies change.</div></li>
+                <li><span class="icon">✓</span> <div><strong>Zero Confusion:</strong> Clearly separates verified document facts from guesswork.</div></li>
+              </ul>
+              <div class="alert-box alert-danger" style="margin-top: 12px;">
+                <span class="icon">🚨</span>
+                <span><strong>Golden Citation Rule:</strong> Always build source lists programmatically from retrieved <strong>ChromaDB metadata</strong>. Never ask or allow the LLM to invent or guess filenames!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-21">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Practical Implementation</span> RAG Orchestrator</span>
+            <h2 class="slide-title">Practical &ndash; Complete RAG Chat Service</h2>
+            <p class="slide-subtitle">Combining Retrieval, Context Construction, Generation &amp; Citations in <code>services/ragService.js</code></p>
+          </div>
+          <span class="slide-tag">ragService.js &bull; SLIDE 21/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">server/src/services/ragService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>import { searchDocuments } from &quot;./retrievalService.js&quot;;
+import { generateAnswer } from &quot;./llmService.js&quot;;
+
+export async function chatWithDocuments(question, history = []) {
+  const documents = await searchDocuments(question);
+
+  if (documents.length === 0) {
+    return {
+      answer: &quot;I could not find relevant information in the company documents.&quot;,
+      sources: []
+    };
+  }
+
+  const context = documents
+    .map((doc, index) =&gt; `
+      Source ${index + 1}: ${doc.source}
+      ${doc.content}
+    `)
+    .join(&quot;\n\n&quot;);
+
+  const answer = await generateAnswer(question, context, history);
+
+  const sources = documents.map(doc =&gt; ({
+    filename: doc.source,
+    chunkIndex: doc.chunkIndex
+  }));
+
+  return { answer, sources };
+}</code></pre>
+            </div>
+            <div class="card">
+              <div class="card-title"><span class="icon">⚙️</span> The 6-Step Main RAG Service</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num">1</span><div class="step-content">Call <code>searchDocuments(question)</code> to query ChromaDB.</div></div>
+                <div class="step-item"><span class="step-num">2</span><div class="step-content">Check if results are empty; return polite fallback early if no docs exist.</div></div>
+                <div class="step-item"><span class="step-num">3</span><div class="step-content">Format retrieved chunks into a readable <code>context</code> string.</div></div>
+                <div class="step-item"><span class="step-num">4</span><div class="step-content">Call <code>generateAnswer(question, context, history)</code> via Groq.</div></div>
+                <div class="step-item"><span class="step-num">5</span><div class="step-content">Extract real <code>sources</code> directly from Chroma metadata.</div></div>
+                <div class="step-item"><span class="step-num">6</span><div class="step-content">Return <code>{ answer, sources }</code> back to the Express route.</div></div>
+              </div>
+              <div class="alert-box alert-info" style="margin-top: 4px;">
+                <span class="icon">🔗</span>
+                <span><strong>Connects Next:</strong> <code>chatRoutes.js</code> exposes this service over HTTP!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-22">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Practical API</span> Chat Endpoint</span>
+            <h2 class="slide-title">Create the Chat API Using Express</h2>
+            <p class="slide-subtitle">Exposing <code>POST /api/chat</code> in <code>routes/chatRoutes.js</code></p>
+          </div>
+          <span class="slide-tag">chatRoutes.js &bull; SLIDE 22/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">server/src/routes/chatRoutes.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>import express from &quot;express&quot;;
+import { chatWithDocuments } from &quot;../services/ragService.js&quot;;
+
+const router = express.Router();
+
+router.post(&quot;/&quot;, async (req, res, next) =&gt; {
+  try {
+    const { question, history = [] } = req.body;
+
+    if (!question || !question.trim()) {
+      return res.status(400).json({ message: &quot;Question is required&quot; });
+    }
+
+    const result = await chatWithDocuments(question, history);
+    res.json(result);
+  } catch (error) {
+    next(error);
+  }
+});
+
+export default router;</code></pre>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="card card-accent">
+                <div class="card-title"><span class="icon">📥</span> API Request (<code>POST /api/chat</code>)</div>
+                <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Request JSON Body</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>{
+  &quot;question&quot;: &quot;How many annual leave days are available?&quot;,
+  &quot;history&quot;: []
+}</code></pre>
+            </div>
+              </div>
+              <div class="card">
+                <div class="card-title"><span class="icon">📤</span> Expected API Response</div>
+                <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Response JSON Body</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>{
+  &quot;answer&quot;: &quot;Employees receive 20 annual leave days.&quot;,
+  &quot;sources&quot;: [
+    { &quot;filename&quot;: &quot;leave-policy.txt&quot;, &quot;chunkIndex&quot;: 0 }
+  ]
+}</code></pre>
+            </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-23">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Frontend Integration</span> React + Fetch</span>
+            <h2 class="slide-title">React Frontend &ndash; Connecting the Chat API</h2>
+            <p class="slide-subtitle">Sending Questions and Chat History from React to Express</p>
+          </div>
+          <span class="slide-tag">React Client &bull; SLIDE 23/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">client/src/components/ChatWindow.jsx</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>async function sendQuestion(question) {
+  const response = await fetch(&quot;http://localhost:5000/api/chat&quot;, {
+    method: &quot;POST&quot;,
+    headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+    body: JSON.stringify({
+      question,
+      history: messages.map(({ role, content }) =&gt; ({ role, content }))
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error(&quot;Failed to get an answer&quot;);
+  }
+
+  const data = await response.json();
+
+  setMessages(prev =&gt; [
+    ...prev,
+    { role: &quot;user&quot;, content: question },
+    { role: &quot;assistant&quot;, content: data.answer, sources: data.sources }
+  ]);
+}</code></pre>
+            </div>
+            <div class="card">
+              <div class="card-title"><span class="icon">⚛️</span> What Does React Handle?</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✓</span> <div>Collects user questions from the chat input box.</div></li>
+                <li><span class="icon">✓</span> <div>Sends <code>POST</code> requests with <code>question</code> and trimmed <code>history</code> (only <code>role</code> &amp; <code>content</code>) to Express.</div></li>
+                <li><span class="icon">✓</span> <div>Appends both user message and assistant reply into React state.</div></li>
+                <li><span class="icon">✓</span> <div>Renders clickable/readable <strong>source reference badges</strong> beneath each assistant message.</div></li>
+              </ul>
+              <div class="alert-box alert-info" style="margin-top: 8px;">
+                <span class="icon">⚙️</span>
+                <span><strong>Backend Heavy Lifting:</strong> React stays lightweight; all vector search, chunking, and Groq LLM calls run safely on Express!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-24">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Reliability</span> Error Handling</span>
+            <h2 class="slide-title">Error Handling in a RAG Application</h2>
+            <p class="slide-subtitle">Gracefully Handling Validation, Vector DB Outages and LLM Failures</p>
+          </div>
+          <span class="slide-tag">RESILIENCE &bull; SLIDE 24/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="card">
+              <div class="card-title"><span class="icon">🛡️</span> Common Failure Modes &amp; Expected Handling</div>
+              <table class="data-table" style="margin-top: 4px;">
+                <thead>
+                  <tr><th>Failure / Problem</th><th>Expected Application Handling</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Empty document</strong></td><td>Reject upload cleanly (400 status)</td></tr>
+                  <tr><td><strong>Unsupported file</strong></td><td>Enforce <code>.txt</code> check &rarr; return 400 error</td></tr>
+                  <tr><td><strong>Large document</strong></td><td>Enforce Multer 2 MB upload size limit</td></tr>
+                  <tr><td><strong>ChromaDB unavailable</strong></td><td>Catch connection failure &rarr; return service error</td></tr>
+                  <tr><td><strong>No relevant documents</strong></td><td>Return friendly "could not find information" reply</td></tr>
+                  <tr><td><strong>LLM API failure</strong></td><td>Catch Groq SDK error &rarr; clear message</td></tr>
+                  <tr><td><strong>Empty question</strong></td><td>Reject blank prompt with 400 validation error</td></tr>
+                  <tr><td><strong>Network failure</strong></td><td>Show clear error banner in React UI</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="card card-accent">
+                <div class="card-title"><span class="icon">⚙️</span> Express Global Error Middleware</div>
+                <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">server/src/middleware/errorHandler.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>app.use((err, req, res, next) =&gt; {
+  console.error(err);
+  res.status(500).json({
+    message: &quot;Something went wrong&quot;
+  });
+});</code></pre>
+            </div>
+              </div>
+              <div class="alert-box alert-danger">
+                <span class="icon">🔐</span>
+                <span><strong>Security Rule:</strong> Log full stack traces on the Express server, but <strong>never</strong> expose API keys, database URLs, or internal stack traces to the React frontend!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-25">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Capstone Blueprint</span> Full Architecture</span>
+            <h2 class="slide-title">Complete Project Structure and Final Flow</h2>
+            <p class="slide-subtitle">Full Folder Blueprint for <code>company-knowledge-assistant/</code> &amp; End-to-End Flows</p>
+          </div>
+          <span class="slide-tag">FINAL BLUEPRINT &bull; SLIDE 25/25</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-40-60">
+            <div class="tree-panel">company-knowledge-assistant/
+├── client/ <span class="tree-tag tag-fe">Frontend</span>
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── ChatWindow.jsx
+│   │   │   ├── MessageList.jsx
+│   │   │   ├── UploadPanel.jsx
+│   │   │   └── SourceList.jsx
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   └── package.json
+├── server/ <span class="tree-tag tag-be">Backend</span>
+│   ├── src/
+│   │   ├── config/ <span class="tree-tag tag-cfg">Config</span>
+│   │   │   └── chroma.js
+│   │   ├── controllers/
+│   │   │   ├── documentController.js
+│   │   │   └── chatController.js
+│   │   ├── services/ <span class="tree-tag tag-svc">Services</span>
+│   │   │   ├── chunkService.js
+│   │   │   ├── documentService.js
+│   │   │   ├── retrievalService.js
+│   │   │   ├── llmService.js
+│   │   │   └── ragService.js
+│   │   ├── routes/ <span class="tree-tag tag-rte">Routes</span>
+│   │   │   ├── documentRoutes.js
+│   │   │   └── chatRoutes.js
+│   │   ├── middleware/
+│   │   │   └── errorHandler.js
+│   │   ├── app.js
+│   │   └── server.js
+│   ├── .env
+│   └── package.json
+└── README.md</div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="card card-accent">
+                <div class="card-title"><span class="icon">1️⃣</span> Document Upload Flow</div>
+                <div class="wf-pipeline" style="padding: 8px;">
+                  <div class="wf-step"><span class="wf-step-title">React</span></div><div class="wf-arrow">&rarr;</div>
+                  <div class="wf-step"><span class="wf-step-title">Express</span></div><div class="wf-arrow">&rarr;</div>
+                  <div class="wf-step"><span class="wf-step-title">Text Extract</span></div><div class="wf-arrow">&rarr;</div>
+                  <div class="wf-step"><span class="wf-step-title">Chunking</span></div><div class="wf-arrow">&rarr;</div>
+                  <div class="wf-step"><span class="wf-step-title">Embeddings</span></div><div class="wf-arrow">&rarr;</div>
+                  <div class="wf-step" style="border-color: var(--accent-green);"><span class="wf-step-title">ChromaDB</span></div>
+                </div>
+              </div>
+
+              <div class="card card-accent">
+                <div class="card-title"><span class="icon">2️⃣</span> Question Answering Flow</div>
+                <div class="wf-pipeline" style="padding: 8px;">
+                  <div class="wf-step"><span class="wf-step-title">React</span></div><div class="wf-arrow">&rarr;</div>
+                  <div class="wf-step"><span class="wf-step-title">Express</span></div><div class="wf-arrow">&rarr;</div>
+                  <div class="wf-step"><span class="wf-step-title">RAG Service</span></div><div class="wf-arrow">&rarr;</div>
+                  <div class="wf-step"><span class="wf-step-title">Chroma Search</span></div><div class="wf-arrow">&rarr;</div>
+                  <div class="wf-step"><span class="wf-step-title">Context + Groq</span></div><div class="wf-arrow">&rarr;</div>
+                  <div class="wf-step" style="border-color: var(--accent-green);"><span class="wf-step-title">Answer + Sources</span></div>
+                </div>
+              </div>
+
+              <div class="alert-box alert-success" style="margin-top: 2px;">
+                <span class="icon">🎓</span>
+                <span><strong>Final Learning Outcome:</strong> Students now understand how to build a complete, working RAG-powered Company Knowledge Assistant using React, Node.js, Express, ChromaDB, and Groq!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+    </main>
+
+    <!-- Bottom Navigation Footer -->
+    <footer class="pres-footer">
+      <div class="footer-nav">
+        <button class="btn-nav" id="prevBtn" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Previous
+        </button>
+        <select class="slide-select" id="slideSelect" aria-label="Jump to Slide"></select>
+        <button class="btn-nav" id="nextBtn">
+          Next
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+      <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">
+        Use <span style="font-family: var(--font-mono); color: var(--primary-blue);">&larr; / &rarr;</span> keys &bull; Press <span style="font-family: var(--font-mono); color: var(--primary-blue);">T</span> for Index
+      </div>
+    </footer>
+
+    <!-- Table of Contents Drawer Overlay -->
+    <div class="toc-overlay" id="tocOverlay"></div>
+    <div class="toc-drawer" id="tocDrawer">
+      <div class="toc-header">
+        <h3 class="toc-title">Table of Contents (25 Slides)</h3>
+        <button class="toc-close" id="tocClose">&times;</button>
+      </div>
+      <ul class="toc-list" id="tocList"></ul>
+    </div>
+
+    <!-- Keyboard Shortcuts Help Modal -->
+    <div class="modal-overlay" id="helpModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 class="modal-title">Keyboard Shortcuts</h3>
+          <button class="toc-close" id="helpClose">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="shortcut-row"><span>Next Slide</span><span class="shortcut-key">&rarr; or Space</span></div>
+          <div class="shortcut-row"><span>Previous Slide</span><span class="shortcut-key">&larr;</span></div>
+          <div class="shortcut-row"><span>First Slide</span><span class="shortcut-key">Home</span></div>
+          <div class="shortcut-row"><span>Last Slide</span><span class="shortcut-key">End</span></div>
+          <div class="shortcut-row"><span>Toggle Fullscreen</span><span class="shortcut-key">F</span></div>
+          <div class="shortcut-row"><span>Table of Contents</span><span class="shortcut-key">T</span></div>
+          <div class="shortcut-row"><span>Help Shortcuts</span><span class="shortcut-key">?</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notice -->
+    <div class="toast-notice" id="toastNotice">Code copied to clipboard!</div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
