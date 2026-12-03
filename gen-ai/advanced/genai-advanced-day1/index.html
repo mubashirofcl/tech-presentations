@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced AI/LLM – Day 1: Advanced RAG &amp; Agentic RAG</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Top Presentation Header -->
+    <header class="pres-header">
+      <div class="brand-section">
+        <span class="brand-badge">Advanced AI/LLM &bull; Day 1</span>
+        <div class="pres-title">
+          Advanced RAG &amp; Agentic RAG <span>&bull; Company Knowledge Assistant Upgrade</span>
+        </div>
+      </div>
+      <div class="header-center">
+        <div class="slide-counter-badge" id="slideCounter">1 / 30</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-header" id="fullscreenBtn" title="Toggle Fullscreen (F)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+          Full
+        </button>
+        <button class="btn-header" id="tocBtn" title="Table of Contents (T)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          Index
+        </button>
+        <button class="btn-header" id="helpBtn" title="Keyboard Shortcuts (?)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          Help
+        </button>
+      </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="pres-progress-container">
+      <div class="pres-progress-bar" id="progressBar" style="width: 3.33%;"></div>
+    </div>
+
+    <!-- Main Slide Viewport -->
+    <main class="slide-viewport">
+
+      <section class="slide active" id="slide-1">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Advanced RAG &amp; Agentic RAG</span>
+            <h2 class="slide-title">Learning Objectives</h2>
+            <p class="slide-subtitle">Advanced AI/LLM &ndash; Day 1: Upgrading the Company Knowledge Assistant</p>
+          </div>
+          <span class="slide-tag">DAY 1 &bull; SLIDE 1/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🎯</span> By the End of This Session, You Will Understand:</div>
+              <div class="grid-2col" style="gap: 8px; margin-top: 4px;">
+                <ul class="bullet-list">
+                  <li><span class="icon">1.</span> <div>What <strong>Advanced RAG</strong> means and why basic RAG falls short.</div></li>
+                  <li><span class="icon">2.</span> <div><strong>Metadata filtering</strong> in ChromaDB.</div></li>
+                  <li><span class="icon">3.</span> <div><strong>Query rewriting</strong> to fix unclear questions.</div></li>
+                  <li><span class="icon">4.</span> <div><strong>Multi-query retrieval</strong> &amp; deduplication.</div></li>
+                  <li><span class="icon">5.</span> <div><strong>Hybrid search</strong> (Vector + Keyword).</div></li>
+                  <li><span class="icon">6.</span> <div><strong>Reranking</strong> retrieved results by relevance.</div></li>
+                </ul>
+                <ul class="bullet-list">
+                  <li><span class="icon">7.</span> <div><strong>Context compression</strong> to strip unnecessary noise.</div></li>
+                  <li><span class="icon">8.</span> <div><strong>Conversational RAG</strong> with follow-up rewriting.</div></li>
+                  <li><span class="icon">9.</span> <div>Handling <strong>common retrieval failures</strong> safely.</div></li>
+                  <li><span class="icon">10.</span> <div><strong>Traditional RAG vs Agentic RAG</strong>.</div></li>
+                  <li><span class="icon">11.</span> <div>How an <strong>AI agent router</strong> selects actions &amp; calls backend tools.</div></li>
+                </ul>
+              </div>
+              <div class="alert-box alert-success" style="margin-top: 6px;">
+                <span class="icon">🚀</span>
+                <span><strong>Main Project Goal:</strong> Upgrade our Company Knowledge Assistant with smarter retrieval and agent-based action routing.</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">🛠️</span> Technology Stack</div>
+              <table class="data-table" style="margin-top: 4px;">
+                <thead><tr><th>Layer</th><th>Technology</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Runtime</strong></td><td>Node.js (ES Modules)</td></tr>
+                  <tr><td><strong>Backend API</strong></td><td>Express.js</td></tr>
+                  <tr><td><strong>Vector Database</strong></td><td>ChromaDB</td></tr>
+                  <tr><td><strong>LLM Provider</strong></td><td>Groq LLM (<code>groq-sdk</code>)</td></tr>
+                  <tr><td><strong>Frontend</strong></td><td>React Chat Interface</td></tr>
+                </tbody>
+              </table>
+              <div class="alert-box alert-info" style="margin-top: 6px;">
+                <span class="icon">💡</span>
+                <span><strong>Approach:</strong> Beginner-friendly, modular ES6 JavaScript steps built directly onto our previous RAG project.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-2">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Advanced RAG</span>
+            <h2 class="slide-title">What Is Advanced RAG?</h2>
+            <p class="slide-subtitle">Improving Retrieval Accuracy Before the LLM Generates an Answer</p>
+          </div>
+          <span class="slide-tag">CONCEPT &bull; SLIDE 2/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="card card-blue">
+            <div class="card-title"><span class="icon">🔄</span> Traditional (Basic) RAG Pipeline</div>
+            <div class="wf-pipeline" style="margin-top: 4px;">
+              <div class="wf-step"><span class="wf-step-title">User Question</span></div>
+              <div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-title">Search Documents</span></div>
+              <div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-title">Relevant Content</span></div>
+              <div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-title">LLM &rarr; Answer</span></div>
+            </div>
+          </div>
+
+          <div class="grid-2col">
+            <div class="card">
+              <div class="card-title"><span class="badge badge-danger">Limitations</span> Problems with Basic RAG</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✗</span> <div>It may retrieve <strong>irrelevant documents</strong>.</div></li>
+                <li><span class="icon">✗</span> <div>The user's question may be <strong>vague or unclear</strong>.</div></li>
+                <li><span class="icon">✗</span> <div>Important information may be <strong>missed</strong> completely.</div></li>
+                <li><span class="icon">✗</span> <div><strong>Too much context</strong> wastes tokens and confuses the LLM.</div></li>
+                <li><span class="icon">✗</span> <div><strong>Previous conversation</strong> context may be ignored.</div></li>
+              </ul>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-agent">Solution</span> How Advanced RAG Helps</div>
+              <p class="card-desc">
+                <strong>Advanced RAG</strong> upgrades the retrieval and context preparation stages around the vector database.
+              </p>
+              <p class="card-desc">
+                By rewriting unclear questions, filtering metadata, combining search strategies, reranking results, and compressing noise, the LLM receives <strong>cleaner, higher-signal context</strong> &mdash; producing far better answers!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-3">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Comparison</span>
+            <h2 class="slide-title">Traditional RAG vs Advanced RAG</h2>
+            <p class="slide-subtitle">Comparing Basic Retrieval Pipelines with Enhanced Retrieval Techniques</p>
+          </div>
+          <span class="slide-tag">COMPARISON &bull; SLIDE 3/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="card card-accent">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">Stage</th>
+                  <th style="width: 38%;">Traditional RAG</th>
+                  <th style="width: 38%;">Advanced RAG</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1. Query Prep</strong></td><td>Direct raw question search</td><td><strong>Query rewriting</strong> (clarity &amp; expansion)</td></tr>
+                <tr><td><strong>2. Search Strategy</strong></td><td>Single basic vector search</td><td><strong>Multi-query</strong> &amp; <strong>hybrid search</strong></td></tr>
+                <tr><td><strong>3. Scope Control</strong></td><td>Limited or no filtering</td><td><strong>Metadata filtering</strong> (<code>where</code> clauses)</td></tr>
+                <tr><td><strong>4. Result Ordering</strong></td><td>Raw vector distance results</td><td><strong>Reranking</strong> by relevance</td></tr>
+                <tr><td><strong>5. Prompt Context</strong></td><td>Sends full raw chunks</td><td><strong>Context compression</strong> (facts only)</td></tr>
+                <tr><td><strong>6. Follow-Ups</strong></td><td>Limited conversation support</td><td><strong>Conversational retrieval</strong> (history rewrite)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="alert-box alert-info">
+            <span class="icon">📌</span>
+            <span><strong>Important:</strong> Advanced RAG is not a single library or tool &mdash; it is a <strong>collection of practical techniques</strong> used together to improve RAG accuracy.</span>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-4">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Technique 1</span>
+            <h2 class="slide-title">Metadata Filtering</h2>
+            <p class="slide-subtitle">Narrowing ChromaDB Vector Searches Using Stored Document Attributes</p>
+          </div>
+          <span class="slide-tag">CHROMADB &bull; SLIDE 4/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🏷️</span> What &amp; Why Metadata Filtering?</div>
+              <p class="card-desc"><strong>Metadata</strong> is structured extra information stored alongside each document chunk:</p>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Chunk Metadata Object</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>{
+  source: &quot;leave-policy.txt&quot;,
+  department: &quot;HR&quot;,
+  category: &quot;Leave Policy&quot;,
+  year: 2026
+}</code></pre>
+            </div>
+              <p class="card-desc" style="margin-top: 4px;">
+                If a company has HR, Finance, and Engineering files and a user asks <em>"Show me the HR leave policy"</em>, searching Finance docs wastes time and risks wrong matches.
+              </p>
+              <div class="alert-box alert-success">
+                <span class="icon">✓</span>
+                <span><strong>When Useful:</strong> Multi-department knowledge bases, date/year filtering, or user role permissions.</span>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">ChromaDB Query with where Filter</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>const results = await collection.query({
+  queryTexts: [&quot;What is the leave policy?&quot;],
+  nResults: 3,
+  where: {
+    department: &quot;HR&quot;
+  }
+});</code></pre>
+            </div>
+              <div class="card">
+                <div class="card-title"><span class="icon">📝</span> Line Explanations</div>
+                <ul class="bullet-list">
+                  <li><span class="icon">&bull;</span> <div><code>queryTexts</code>: The search question sent for vector similarity.</div></li>
+                  <li><span class="icon">&bull;</span> <div><code>nResults: 3</code>: Maximum number of matching chunks requested.</div></li>
+                  <li><span class="icon">&bull;</span> <div><code>where: { department: "HR" }</code>: Filters chunks using stored metadata before ranking!</div></li>
+                </ul>
+              </div>
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Expected Result</div>
+              <div class="output-content">Only document chunks tagged with metadata { department: &#x27;HR&#x27; } are searched and returned.</div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-5">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Technique 2</span>
+            <h2 class="slide-title">Query Rewriting</h2>
+            <p class="slide-subtitle">Converting Vague User Questions into Explicit Search Queries Using an LLM</p>
+          </div>
+          <span class="slide-tag">queryService.js &bull; SLIDE 5/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">services/queryService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>export async function rewriteQuery(question) {
+  const response = await groq.chat.completions.create({
+    model: process.env.GROQ_MODEL,
+    messages: [
+      {
+        role: &quot;system&quot;,
+        content: &quot;Rewrite the question as a clear document search query. Return only the rewritten query.&quot;
+      },
+      {
+        role: &quot;user&quot;,
+        content: question
+      }
+    ]
+  });
+
+  return response.choices[0].message.content.trim();
+}</code></pre>
+            </div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Usage</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>const searchQuery = await rewriteQuery(&quot;How many days can I take?&quot;);
+console.log(searchQuery);</code></pre>
+            </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="card card-accent">
+                <div class="card-title"><span class="icon">✍️</span> What It Does &amp; Why Useful</div>
+                <p class="card-desc">Users often ask short or ambiguous questions (<em>"How many days can I take?"</em>). Query rewriting asks the LLM to clarify the search intent before hitting ChromaDB.</p>
+                <ul class="bullet-list">
+                  <li><span class="icon">✓</span> <div>Fixes incomplete or slang-heavy user phrasing.</div></li>
+                  <li><span class="icon">✓</span> <div>Aligns query wording with formal policy documents.</div></li>
+                  <li><span class="icon">✓</span> <div><code>.trim()</code> cleans trailing whitespace before querying.</div></li>
+                </ul>
+              </div>
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Expected Output</div>
+              <div class="output-content">How many annual leave days are available to employees?</div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-6">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Technique 3</span>
+            <h2 class="slide-title">Multi-Query Retrieval</h2>
+            <p class="slide-subtitle">Searching ChromaDB with Multiple Phrasings of the Same Question</p>
+          </div>
+          <span class="slide-tag">MULTI-QUERY &bull; SLIDE 6/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">services/retrievalService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>const queries = [
+  &quot;What benefits are provided to employees?&quot;,
+  &quot;What allowances do employees receive?&quot;,
+  &quot;What employee welfare policies are available?&quot;
+];
+
+const results = await Promise.all(
+  queries.map(query =&gt;
+    collection.query({
+      queryTexts: [query],
+      nResults: 3
+    })
+  )
+);
+
+console.log(results);</code></pre>
+            </div>
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Expected Result</div>
+              <div class="output-content">Returns an array of 3 ChromaDB query result sets searched concurrently in parallel.</div>
+            </div>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🔍</span> How Multi-Query Works</div>
+              <p class="card-desc">One question phrasing might miss relevant chunks if documents use different terminology (e.g. <em>"benefits"</em> vs <em>"allowances"</em> vs <em>"welfare"</em>).</p>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">&bull;</span> <div><code>Promise.all()</code> executes all 3 ChromaDB searches simultaneously for speed.</div></li>
+                <li><span class="icon">&bull;</span> <div>Increases recall when users don't know exact document phrasing.</div></li>
+                <li><span class="icon">&bull;</span> <div>Duplicate chunks across queries must be removed next!</div></li>
+              </ul>
+              <div class="alert-box alert-info" style="margin-top: 6px;">
+                <span class="icon">💡</span>
+                <span><strong>Classroom Note:</strong> Queries are written manually here for clarity; in production, an LLM generates 3&ndash;5 variations automatically.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-7">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Deduplication</span>
+            <h2 class="slide-title">Combining Multi-Query Results</h2>
+            <p class="slide-subtitle">Removing Duplicate Document Chunks Using JavaScript <code>Map</code></p>
+          </div>
+          <span class="slide-tag">DEDUPLICATION &bull; SLIDE 7/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">services/retrievalService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>function removeDuplicates(documents) {
+  const uniqueDocuments = new Map();
+
+  for (const doc of documents) {
+    uniqueDocuments.set(doc.id, doc);
+  }
+
+  return [...uniqueDocuments.values()];
+}</code></pre>
+            </div>
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Expected Result</div>
+              <div class="output-content">A clean array of unique document objects with duplicate chunk IDs eliminated.</div>
+            </div>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🧹</span> Line-by-Line Explanation</div>
+              <p class="card-desc">Multiple queries often retrieve the exact same high-matching chunk several times. Sending duplicates wastes prompt space.</p>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">1.</span> <div><code>new Map()</code> creates a key-value collection keyed by unique <code>doc.id</code>.</div></li>
+                <li><span class="icon">2.</span> <div><code>uniqueDocuments.set(doc.id, doc)</code> stores each chunk; repeated IDs simply overwrite the existing key instead of duplicating!</div></li>
+                <li><span class="icon">3.</span> <div><code>[...uniqueDocuments.values()]</code> spreads the unique values back into a standard array.</div></li>
+              </ul>
+              <div class="alert-box alert-success" style="margin-top: 6px;">
+                <span class="icon">✓</span>
+                <span><strong>When Useful:</strong> Always run deduplication right after multi-query or hybrid retrieval!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-8">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Technique 4</span>
+            <h2 class="slide-title">Hybrid Search</h2>
+            <p class="slide-subtitle">Combining Semantic Vector Search with Exact Keyword Matching</p>
+          </div>
+          <span class="slide-tag">HYBRID SEARCH &bull; SLIDE 8/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-concept">Method 1</span> Vector Search (Meaning)</div>
+              <p class="card-desc">Finds documents based on <strong>semantic meaning</strong> and embedding similarity.</p>
+              <div class="step-item" style="margin-top: 4px;">
+                <span class="step-num">Q</span>
+                <div class="step-content"><strong>Search:</strong> "How much time can employees take off?"<br><strong>Finds:</strong> Chunk containing <em>"annual leave policy"</em>.</div>
+              </div>
+              <p class="card-desc" style="margin-top: 4px;">Great for synonyms and natural phrasing, but can miss exact product codes, IDs, or specific legal terms.</p>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-tool">Method 2</span> Keyword Search (Exact Words)</div>
+              <p class="card-desc">Finds documents containing <strong>exact matching terms</strong> or substrings.</p>
+              <div class="step-item" style="margin-top: 4px;">
+                <span class="step-num">K</span>
+                <div class="step-content"><strong>Search:</strong> "annual leave" or "ERR-409"<br><strong>Finds:</strong> Documents containing those exact characters.</div>
+              </div>
+              <p class="card-desc" style="margin-top: 4px;">Great for names, codes, and exact phrases, but fails on synonyms.</p>
+            </div>
+          </div>
+
+          <div class="card card-blue">
+            <div class="card-title"><span class="icon">⚡</span> Hybrid Search = Vector Search + Keyword Search</div>
+            <ul class="bullet-list" style="margin-top: 4px;">
+              <li><span class="icon">✓</span> <div><strong>Best of Both Worlds:</strong> Captures both conceptual questions <em>and</em> exact keywords/names/acronyms.</div></li>
+              <li><span class="icon">✓</span> <div>Essential when semantic similarity alone ranks generic paragraphs above exact technical identifiers.</div></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-9">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Practical Example</span>
+            <h2 class="slide-title">Practical: Simple Hybrid Search</h2>
+            <p class="slide-subtitle">Running Vector Query + Document Substring Search in ChromaDB</p>
+          </div>
+          <span class="slide-tag">HYBRID CODE &bull; SLIDE 9/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">services/retrievalService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>// Step 1 - Vector Search
+const vectorResults = await collection.query({
+  queryTexts: [question],
+  nResults: 5
+});
+
+// Step 2 - Keyword Search
+const keywordResults = await collection.get({
+  whereDocument: {
+    $contains: &quot;annual leave&quot;
+  },
+  limit: 5
+});
+
+// Step 3 - Combine Results
+const combinedResults = [
+  ...vectorResults.documents[0],
+  ...keywordResults.documents
+];
+
+console.log(combinedResults);</code></pre>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="card">
+                <div class="card-title"><span class="icon">📝</span> What the Code Does</div>
+                <ul class="bullet-list">
+                  <li><span class="icon">1.</span> <div><code>collection.query()</code> performs semantic vector similarity search.</div></li>
+                  <li><span class="icon">2.</span> <div><code>collection.get({ whereDocument: { $contains } })</code> performs exact keyword matching inside document text.</div></li>
+                  <li><span class="icon">3.</span> <div>Spread syntax merges both candidate lists for downstream processing.</div></li>
+                </ul>
+              </div>
+              <div class="alert-box alert-warning">
+                <span class="icon">⚠️</span>
+                <span><strong>Important Teaching Note:</strong> This is a simplified demonstration, not full production hybrid search! Production systems normalize formats, deduplicate by ID, and merge rankings using <strong>Reciprocal Rank Fusion (RRF)</strong> or weighted scoring.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-10">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Technique 5</span>
+            <h2 class="slide-title">Reranking</h2>
+            <p class="slide-subtitle">Reordering Retrieved Chunks So the Most Useful Evidence Appears First</p>
+          </div>
+          <span class="slide-tag">RERANKING &bull; SLIDE 10/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="card card-blue">
+            <div class="card-title"><span class="icon">❓</span> Question: "What is the annual leave policy?"</div>
+            <p class="card-desc">Initial vector retrieval may return related chunks, but not always in the best order for answering the exact question.</p>
+          </div>
+
+          <div class="grid-2col">
+            <div class="card">
+              <div class="card-title"><span class="badge badge-warning">Before</span> Initial Search Results</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num" style="background: var(--text-muted);">1</span><div class="step-content">Company holiday calendar.</div></div>
+                <div class="step-item"><span class="step-num" style="background: var(--text-muted);">2</span><div class="step-content"><strong>Annual leave policy.</strong></div></div>
+                <div class="step-item"><span class="step-num" style="background: var(--text-muted);">3</span><div class="step-content">Employee salary policy.</div></div>
+                <div class="step-item"><span class="step-num" style="background: var(--text-muted);">4</span><div class="step-content">Sick leave policy.</div></div>
+              </div>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-agent">After</span> Reranked Results</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num" style="background: var(--accent-green);">1</span><div class="step-content"><strong>Annual leave policy.</strong> (Promoted to #1!)</div></div>
+                <div class="step-item"><span class="step-num">2</span><div class="step-content">Sick leave policy.</div></div>
+                <div class="step-item"><span class="step-num">3</span><div class="step-content">Company holiday calendar.</div></div>
+                <div class="step-item"><span class="step-num">4</span><div class="step-content">Employee salary policy.</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert-box alert-info">
+            <span class="icon">💡</span>
+            <span><strong>Why Need Reranking?</strong> When passing only top-2 or top-3 chunks to the LLM, putting the exact right chunk at rank #1 drastically improves final answer quality.</span>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-11">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Practical Example</span>
+            <h2 class="slide-title">Practical: Simple Reranking</h2>
+            <p class="slide-subtitle">Classroom Keyword-Overlap Scoring vs Production Cross-Encoder Models</p>
+          </div>
+          <span class="slide-tag">rerankService.js &bull; SLIDE 11/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">services/rerankService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>function rerankDocuments(question, documents) {
+  const keywords = question.toLowerCase().split(/\s+/);
+
+  return documents
+    .map(doc =&gt; {
+      const content = doc.content.toLowerCase();
+      const score = keywords.filter(word =&gt; content.includes(word)).length;
+      return { ...doc, score };
+    })
+    .sort((a, b) =&gt; b.score - a.score);
+}
+
+const rankedDocuments = rerankDocuments(&quot;annual leave policy&quot;, documents);
+console.log(rankedDocuments);</code></pre>
+            </div>
+              <div class="simulator-box">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <strong style="font-size: 0.75rem; color: var(--primary-deep);">⚡ Live Reranker Sandbox (Try: "annual leave policy")</strong>
+                  <button class="sim-btn" id="btnTestRerank">Rerank Chunks</button>
+                </div>
+                <div class="sim-input-row">
+                  <input type="text" id="rerankInput" class="sim-input" value="annual leave policy">
+                </div>
+                <div class="sim-output-box" id="rerankOutput">Click "Rerank Chunks" to score &amp; sort sample company chunks!</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">📝</span> Explanation &amp; Production Note</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">&bull;</span> <div>Splits question into lowercase words and counts how many appear in each document.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>.sort((a, b) => b.score - a.score)</code> sorts highest score first.</div></li>
+              </ul>
+              <div class="alert-box alert-warning" style="margin-top: 8px;">
+                <span class="icon">⚠️</span>
+                <span><strong>Important Technical Correction:</strong> Keyword overlap is only a <strong>basic classroom demonstration</strong>, not a real semantic reranker! Production RAG systems use <strong>Cross-Encoder models</strong> or dedicated reranking APIs (e.g. Cohere Rerank, BGE Reranker) that score deep query-document relevance.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-12">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Technique 6</span>
+            <h2 class="slide-title">Context Compression</h2>
+            <p class="slide-subtitle">Removing Unnecessary Sentences Before Sending Retrieved Context to the LLM</p>
+          </div>
+          <span class="slide-tag">COMPRESSION &bull; SLIDE 12/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card">
+              <div class="card-title"><span class="badge badge-warning">Before Compression</span> Retrieved Document</div>
+              <div style="background: var(--bg-card-subtle); border: 1px solid var(--border-subtle); padding: 10px; border-radius: 8px; font-size: 0.78rem; line-height: 1.5;">
+                "ABC Company was established in 2015. <strong style="background: #FEF08A; color: #172554;">The company provides 20 annual leave days to full-time employees.</strong> Employees must request leave through the HR portal. The company also organizes annual events."
+              </div>
+              <div style="font-size: 0.78rem; margin-top: 6px;">
+                <strong>User Question:</strong> <em>"How many annual leave days are available?"</em>
+              </div>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-agent">After Compression</span> Useful Context Only</div>
+              <div style="background: var(--accent-green-bg); border: 1px solid var(--accent-green-border); padding: 10px; border-radius: 8px; font-size: 0.80rem; font-weight: 600; color: #064E3B;">
+                "Full-time employees receive 20 annual leave days."
+              </div>
+              <div class="card-title" style="margin-top: 6px;"><span class="icon">💡</span> Why Is Compression Useful?</div>
+              <ul class="bullet-list">
+                <li><span class="icon">✓</span> <div>Reduces unnecessary tokens &amp; lowers API costs.</div></li>
+                <li><span class="icon">✓</span> <div>Saves limited context window space for more documents.</div></li>
+                <li><span class="icon">✓</span> <div>Helps the LLM focus strictly on relevant facts without distraction.</div></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="alert-box alert-warning">
+            <span class="icon">📌</span>
+            <span><strong>Caution:</strong> Context compression must preserve critical conditions (e.g., <em>"full-time employees"</em>) and source citations. Never assume a shorter context is automatically better!</span>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-13">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Practical Example</span>
+            <h2 class="slide-title">Practical: Context Compression Using an LLM</h2>
+            <p class="slide-subtitle">Distilling Retrieved Chunks via <code>services/compressionService.js</code></p>
+          </div>
+          <span class="slide-tag">compressionService.js &bull; SLIDE 13/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">services/compressionService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>export async function compressContext(question, context) {
+  const response = await groq.chat.completions.create({
+    model: process.env.GROQ_MODEL,
+    messages: [
+      {
+        role: &quot;system&quot;,
+        content: &quot;Keep only the information relevant to the question. Do not add new facts.&quot;
+      },
+      {
+        role: &quot;user&quot;,
+        content: `Question: ${question}\nContext: ${context}`
+      }
+    ]
+  });
+
+  return response.choices[0].message.content;
+}</code></pre>
+            </div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Usage</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>const shortContext = await compressContext(question, retrievedContext);</code></pre>
+            </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="card card-accent">
+                <div class="card-title"><span class="icon">📝</span> How It Works</div>
+                <ul class="bullet-list">
+                  <li><span class="icon">&bull;</span> <div>System prompt explicitly forbids inventing new facts.</div></li>
+                  <li><span class="icon">&bull;</span> <div>Filters out irrelevant company history or unrelated sentences.</div></li>
+                  <li><span class="icon">&bull;</span> <div><strong>When Useful:</strong> When retrieved chunks are very long (500+ words) and only 1&ndash;2 sentences answer the prompt.</div></li>
+                </ul>
+              </div>
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Expected Result</div>
+              <div class="output-content">Full-time employees receive 20 annual leave days.</div>
+            </div>
+              <div class="alert-box alert-warning">
+                <span class="icon">⚠️</span>
+                <span><strong>Important:</strong> Preserve original source metadata alongside compressed text so citations remain accurate!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-14">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Technique 7</span>
+            <h2 class="slide-title">Conversational RAG</h2>
+            <p class="slide-subtitle">Using Previous Chat History to Resolve Follow-Up Questions Before Searching</p>
+          </div>
+          <span class="slide-tag">CONVERSATION &bull; SLIDE 14/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">💬</span> The Follow-Up Problem</div>
+              <div class="chat-mockup" style="margin-top: 4px;">
+                <div class="chat-msg user">What is the annual leave policy?</div>
+                <div class="chat-msg assistant">Employees receive 20 annual leave days.</div>
+                <div class="chat-msg user">Can I carry <strong>them</strong> forward?</div>
+              </div>
+              <p class="card-desc" style="margin-top: 6px;">
+                If we search ChromaDB directly with <em>"Can I carry them forward?"</em>, vector search does not know what <strong>"them"</strong> means! Conversational RAG rewrites the query first using history.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">🔄</span> Conversational RAG Flow</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num">1</span><div class="step-content">Receive current follow-up question.</div></div>
+                <div class="step-item"><span class="step-num">2</span><div class="step-content">Read recent conversation history.</div></div>
+                <div class="step-item"><span class="step-num">3</span><div class="step-content"><strong>Rewrite question</strong> into a standalone search query with missing context.</div></div>
+                <div class="step-item"><span class="step-num">4</span><div class="step-content">Search ChromaDB documents using the clear query.</div></div>
+                <div class="step-item"><span class="step-num">5</span><div class="step-content">Generate grounded answer &amp; return sources.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-15">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Practical Example</span>
+            <h2 class="slide-title">Practical: Conversational Query Rewriting</h2>
+            <p class="slide-subtitle">Resolving Pronouns &amp; Context Using <code>history.slice(-6)</code></p>
+          </div>
+          <span class="slide-tag">rewriteWithHistory() &bull; SLIDE 15/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">services/queryService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>export async function rewriteWithHistory(question, history) {
+  const messages = [
+    {
+      role: &quot;system&quot;,
+      content: &quot;Rewrite the latest question as a standalone document search query using the conversation history. Return only the query.&quot;
+    },
+    ...history.slice(-6),
+    { role: &quot;user&quot;, content: question }
+  ];
+
+  const response = await groq.chat.completions.create({
+    model: process.env.GROQ_MODEL,
+    messages
+  });
+
+  return response.choices[0].message.content.trim();
+}</code></pre>
+            </div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Example Input</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>const history = [
+  { role: &quot;user&quot;, content: &quot;What is the annual leave policy?&quot; },
+  { role: &quot;assistant&quot;, content: &quot;Employees receive 20 annual leave days.&quot; }
+];
+const query = await rewriteWithHistory(&quot;Can I carry them forward?&quot;, history);</code></pre>
+            </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Possible Rewritten Query</div>
+              <div class="output-content">Can employees carry forward unused annual leave days?</div>
+            </div>
+              <div class="card">
+                <div class="card-title"><span class="icon">🔐</span> Security &amp; Validation Note</div>
+                <ul class="bullet-list">
+                  <li><span class="icon">✓</span> <div><code>history.slice(-6)</code> caps memory sent to the LLM to control tokens.</div></li>
+                  <li><span class="icon">✓</span> <div>Always <strong>validate</strong> conversation history from React: limit array length and allow only expected roles (<code>user</code> / <code>assistant</code>) and string formats.</div></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-16">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Reliability</span>
+            <h2 class="slide-title">Retrieval Failures</h2>
+            <p class="slide-subtitle">Understanding Why Vector Search Fails &amp; Preventing Hallucinations</p>
+          </div>
+          <span class="slide-tag">RELIABILITY &bull; SLIDE 16/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card">
+              <div class="card-title"><span class="icon">⚠️</span> 6 Common Causes of Retrieval Failure</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num">1</span><div class="step-content">The required document was <strong>never uploaded</strong>.</div></div>
+                <div class="step-item"><span class="step-num">2</span><div class="step-content">Document extraction or ingestion failed.</div></div>
+                <div class="step-item"><span class="step-num">3</span><div class="step-content">Bad chunking split key facts across separate chunks.</div></div>
+                <div class="step-item"><span class="step-num">4</span><div class="step-content">User search query was too vague.</div></div>
+                <div class="step-item"><span class="step-num">5</span><div class="step-content">Retrieved chunks belong to unrelated policies.</div></div>
+                <div class="step-item"><span class="step-num">6</span><div class="step-content">Wrong or missing <code>where</code> metadata filter.</div></div>
+              </div>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🔎</span> Example Retrieval Failure</div>
+              <div class="chat-mockup" style="margin-top: 4px;">
+                <div class="chat-msg user">What is the maternity leave policy?</div>
+              </div>
+              <p class="card-desc" style="margin-top: 6px;"><strong>Top-3 Retrieved Chunks from ChromaDB:</strong></p>
+              <ul class="bullet-list">
+                <li><span class="icon">&bull;</span> <div>Employee salary policy.</div></li>
+                <li><span class="icon">&bull;</span> <div>Office working hours.</div></li>
+                <li><span class="icon">&bull;</span> <div>Company holiday calendar.</div></li>
+              </ul>
+              <div class="alert-box alert-danger" style="margin-top: 8px;">
+                <span class="icon">🚨</span>
+                <span><strong>Critical Rule:</strong> None of these answer maternity leave! The system must say <em>"I could not find relevant information"</em> &mdash; never invent a policy!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-17">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Defensive Coding</span>
+            <h2 class="slide-title">Handling Retrieval Failures</h2>
+            <p class="slide-subtitle">Empty Checks, Distance Thresholds and Error Boundaries</p>
+          </div>
+          <span class="slide-tag">ERROR CHECKS &bull; SLIDE 17/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">services/retrievalService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>const results = await collection.query({
+  queryTexts: [question],
+  nResults: 3
+});
+
+const documents = results.documents?.[0] || [];
+
+if (documents.length === 0) {
+  return {
+    answer: &quot;I could not find relevant information.&quot;,
+    sources: []
+  };
+}</code></pre>
+            </div>
+              <div class="alert-box alert-warning">
+                <span class="icon">⚠️</span>
+                <span><strong>Important Limitation:</strong> Getting 3 results back from ChromaDB does <strong>not</strong> guarantee they are relevant! Top-K returns the nearest 3 items even if nothing matches well. Production systems check <strong>distance/similarity thresholds</strong> or run a reranker.</span>
+              </div>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🛡️</span> Production Reliability Checklist</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✓</span> <div>Validate the incoming question (non-empty string).</div></li>
+                <li><span class="icon">✓</span> <div>Verify the ChromaDB collection is online &amp; reachable.</div></li>
+                <li><span class="icon">✓</span> <div>Handle ChromaDB network errors gracefully.</div></li>
+                <li><span class="icon">✓</span> <div>Handle Groq LLM API rate limits or timeouts.</div></li>
+                <li><span class="icon">✓</span> <div>Always attach real metadata <code>sources</code>.</div></li>
+                <li><span class="icon">✓</span> <div>Refuse to generate answers when context is missing.</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-18">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Agentic RAG</span>
+            <h2 class="slide-title">What Is Agentic RAG?</h2>
+            <p class="slide-subtitle">Moving from Fixed Retrieval Pipelines to Dynamic Agent Decision-Making</p>
+          </div>
+          <span class="slide-tag">SECTION 2 &bull; SLIDE 18/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card">
+              <div class="card-title"><span class="badge badge-concept">Traditional RAG</span> Fixed Flow Every Time</div>
+              <div class="wf-pipeline" style="margin-top: 4px;">
+                <div class="wf-step"><span class="wf-step-title">Question</span></div><div class="wf-arrow">&rarr;</div>
+                <div class="wf-step"><span class="wf-step-title">Search</span></div><div class="wf-arrow">&rarr;</div>
+                <div class="wf-step"><span class="wf-step-title">Context</span></div><div class="wf-arrow">&rarr;</div>
+                <div class="wf-step"><span class="wf-step-title">Answer</span></div>
+              </div>
+              <p class="card-desc" style="margin-top: 6px;">Even if a user asks <em>"What is 2500 * 4?"</em> or <em>"What is RAG?"</em>, Traditional RAG needlessly hits ChromaDB every single time.</p>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-agent">Agentic RAG</span> Smart Action Selection</div>
+              <p class="card-desc">An AI agent analyzes the request first and decides what action is needed:</p>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num">1</span><div class="step-content"><strong>"What is RAG?"</strong> &rarr; <em>Answer Directly</em> (No DB search needed)</div></div>
+                <div class="step-item"><span class="step-num">2</span><div class="step-content"><strong>"What is our company leave policy?"</strong> &rarr; <em>Search Company Documents</em></div></div>
+                <div class="step-item"><span class="step-num">3</span><div class="step-content"><strong>"What is 2500 multiplied by 4?"</strong> &rarr; <em>Call Calculator Tool</em></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-19">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Comparison</span>
+            <h2 class="slide-title">Traditional RAG vs Agentic RAG</h2>
+            <p class="slide-subtitle">Understanding Trade-offs Between Simplicity and Dynamic Flexibility</p>
+          </div>
+          <span class="slide-tag">COMPARISON &bull; SLIDE 19/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="card card-accent">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">Dimension</th>
+                  <th style="width: 38%;">Traditional RAG</th>
+                  <th style="width: 38%;">Agentic RAG</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Control Flow</strong></td><td>Fixed predefined pipeline</td><td><strong>Dynamic decision-making</strong></td></tr>
+                <tr><td><strong>Document Search</strong></td><td>Searches on almost every query</td><td><strong>Searches only when needed</strong></td></tr>
+                <tr><td><strong>Capabilities</strong></td><td>Limited to text Q&amp;A</td><td>Can <strong>call external/internal tools</strong></td></tr>
+                <tr><td><strong>Workflow Flexibility</strong></td><td>Simple linear sequence</td><td>Flexible multi-path routing</td></tr>
+                <tr><td><strong>Engineering Trade-off</strong></td><td>Easier, faster, fewer failure points</td><td>More complex, higher latency, requires validation</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="alert-box alert-warning">
+            <span class="icon">⚖️</span>
+            <span><strong>Important Teaching Note:</strong> Agentic RAG is not automatically better than Traditional RAG! It introduces extra LLM calls, latency, and possible failure points. Use it when your app genuinely needs multiple distinct actions.</span>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-20">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Routing Logic</span>
+            <h2 class="slide-title">Agent Decision Process</h2>
+            <p class="slide-subtitle">Routing User Queries Across 3 Distinct Capabilities</p>
+          </div>
+          <span class="slide-tag">DECISION FLOW &bull; SLIDE 20/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-concept">Action 1</span> Direct Answer</div>
+              <p class="card-desc">Use when general knowledge answers the question without company documents or calculations.</p>
+              <div class="step-item" style="margin-top: auto;">
+                <span class="step-num">Ex</span>
+                <div class="step-content">"What does JavaScript mean?"</div>
+              </div>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-tool">Action 2</span> Search Documents</div>
+              <p class="card-desc">Use when the answer depends on private company policies, HR manuals, or internal docs.</p>
+              <div class="step-item" style="margin-top: auto;">
+                <span class="step-num">Ex</span>
+                <div class="step-content">"What is the company's work-from-home policy?"</div>
+              </div>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-agent">Action 3</span> Call a Tool</div>
+              <p class="card-desc">Use when the user needs an exact mathematical operation, live lookup, or backend function.</p>
+              <div class="step-item" style="margin-top: auto;">
+                <span class="step-num">Ex</span>
+                <div class="step-content">"Calculate my total monthly expenses."</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-blue">
+            <div class="card-title"><span class="icon">🔄</span> Agent Execution Pipeline</div>
+            <div class="wf-pipeline" style="background: #FFFFFF; margin-top: 4px;">
+              <div class="wf-step"><span class="wf-step-title">User Question</span></div><div class="wf-arrow">&rarr;</div>
+              <div class="wf-step" style="border-color: var(--primary-blue);"><span class="wf-step-title">Agent Decision</span></div><div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-title">Direct / Search / Tool</span></div><div class="wf-arrow">&rarr;</div>
+              <div class="wf-step" style="border-color: var(--accent-green);"><span class="wf-step-title">Final Answer</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-21">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Practical Router</span>
+            <h2 class="slide-title">Practical: Create an Agent Router</h2>
+            <p class="slide-subtitle">Understanding Routing Mechanics with a Simple Rule-Based Function</p>
+          </div>
+          <span class="slide-tag">chooseAction() &bull; SLIDE 21/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">services/agentService.js (Rule-Based Demo)</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>export function chooseAction(question) {
+  const text = question.toLowerCase();
+
+  if (
+    text.includes(&quot;company&quot;) ||
+    text.includes(&quot;policy&quot;) ||
+    text.includes(&quot;leave&quot;)
+  ) {
+    return &quot;search_documents&quot;;
+  }
+
+  if (
+    text.includes(&quot;calculate&quot;) ||
+    text.includes(&quot;multiply&quot;)
+  ) {
+    return &quot;calculator&quot;;
+  }
+
+  return &quot;direct_answer&quot;;
+}
+
+console.log(chooseAction(&quot;What is our company leave policy?&quot;));</code></pre>
+            </div>
+              <div class="simulator-box">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <strong style="font-size: 0.75rem; color: var(--primary-deep);">⚡ Live Agent Router Sandbox</strong>
+                  <button class="sim-btn" id="btnTestRouter">Test Route</button>
+                </div>
+                <div class="sim-input-row">
+                  <input type="text" id="routerInput" class="sim-input" value="What is our company leave policy?">
+                </div>
+                <div class="sim-output-box" id="routerOutput">Selected Action: <strong>search_documents</strong></div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Expected Output</div>
+              <div class="output-content">search_documents</div>
+            </div>
+              <div class="card card-accent">
+                <div class="card-title"><span class="icon">📝</span> Explanation</div>
+                <ul class="bullet-list">
+                  <li><span class="icon">&bull;</span> <div>Normalizes question to lowercase and checks domain keywords.</div></li>
+                  <li><span class="icon">&bull;</span> <div>Returns one of three clean string action names.</div></li>
+                </ul>
+              </div>
+              <div class="alert-box alert-warning">
+                <span class="icon">📌</span>
+                <span><strong>Important:</strong> This is a deterministic rule-based demo to teach routing structure &mdash; not an intelligent LLM agent yet! Next slide adds AI decision-making.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-22">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> LLM Router</span>
+            <h2 class="slide-title">Practical: AI-Based Agent Decision</h2>
+            <p class="slide-subtitle">Using Groq LLM to Classify Intent &amp; Validating Against an Allowlist</p>
+          </div>
+          <span class="slide-tag">decideAction() &bull; SLIDE 22/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">services/agentService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>export async function decideAction(question) {
+  const response = await groq.chat.completions.create({
+    model: process.env.GROQ_MODEL,
+    messages: [
+      {
+        role: &quot;system&quot;,
+        content: `
+Choose one action:
+- direct_answer
+- search_documents
+- calculator
+
+Return only the action name.
+`
+      },
+      { role: &quot;user&quot;, content: question }
+    ]
+  });
+
+  const action = response.choices[0].message.content.trim();
+  const allowedActions = [&quot;direct_answer&quot;, &quot;search_documents&quot;, &quot;calculator&quot;];
+
+  return allowedActions.includes(action) ? action : &quot;direct_answer&quot;;
+}</code></pre>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Example Output for 'What is our company leave policy?'</div>
+              <div class="output-content">search_documents</div>
+            </div>
+              <div class="card">
+                <div class="card-title"><span class="icon">🔍</span> How It Works</div>
+                <ul class="bullet-list">
+                  <li><span class="icon">1.</span> <div>Prompts Groq LLM to classify the question into one of 3 exact labels.</div></li>
+                  <li><span class="icon">2.</span> <div>Checks the returned label against <code>allowedActions</code> before trusting it.</div></li>
+                </ul>
+              </div>
+              <div class="alert-box alert-danger">
+                <span class="icon">🔒</span>
+                <span><strong>Security Rule:</strong> An LLM's output is <strong>untrusted input</strong>! Always validate against an explicit allowlist. Never use <code>eval()</code> or dynamically execute raw model text.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-23">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Backend Tools</span>
+            <h2 class="slide-title">Practical: Create a Calculator Tool</h2>
+            <p class="slide-subtitle">Defining Approved Backend JavaScript Functions in <code>services/toolService.js</code></p>
+          </div>
+          <span class="slide-tag">toolService.js &bull; SLIDE 23/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">services/toolService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>export function calculateTotal(a, b) {
+  return a * b;
+}
+
+const result = calculateTotal(2500, 4);
+console.log(result);</code></pre>
+            </div>
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Expected Output</div>
+              <div class="output-content">10000</div>
+            </div>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🔧</span> Who Runs the Tool?</div>
+              <p class="card-desc">A <strong>tool</strong> is simply a normal, safe JavaScript function residing on your Express backend.</p>
+              <div class="alert-box alert-danger" style="margin-top: 6px;">
+                <span class="icon">🛑</span>
+                <span><strong>Crucial Concept:</strong> The LLM <strong>does NOT execute</strong> JavaScript functions itself! The LLM only decides <em>which</em> action is needed; your Node.js backend runs the approved function safely.</span>
+              </div>
+              <ul class="bullet-list" style="margin-top: 6px;">
+                <li><span class="icon">✓</span> <div>LLMs often hallucinate math on large numbers; calculator tools guarantee 100% accuracy.</div></li>
+                <li><span class="icon">✓</span> <div>Tools can also query HR leave balances, weather APIs, or internal databases.</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-24">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Execution Controller</span>
+            <h2 class="slide-title">Practical: Execute the Agent's Decision</h2>
+            <p class="slide-subtitle">Wiring <code>decideAction()</code> to RAG Search, Tools, and Direct Answers</p>
+          </div>
+          <span class="slide-tag">runAgent() &bull; SLIDE 24/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">services/agentService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>export async function runAgent(question) {
+  const action = await decideAction(question);
+
+  if (action === &quot;search_documents&quot;) {
+    return await chatWithDocuments(question);
+  }
+
+  if (action === &quot;calculator&quot;) {
+    return calculateTotal(2500, 4);
+  }
+
+  return await generateDirectAnswer(question);
+}</code></pre>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="card card-accent">
+                <div class="card-title"><span class="icon">⚙️</span> What Happens Step-by-Step?</div>
+                <div class="step-list" style="margin-top: 4px;">
+                  <div class="step-item"><span class="step-num">1</span><div class="step-content">Agent calls <code>decideAction(question)</code> to pick an allowlisted route.</div></div>
+                  <div class="step-item"><span class="step-num">2</span><div class="step-content">If <code>search_documents</code> &rarr; executes full <code>chatWithDocuments()</code> RAG flow.</div></div>
+                  <div class="step-item"><span class="step-num">3</span><div class="step-content">If <code>calculator</code> &rarr; runs approved backend function <code>calculateTotal()</code>.</div></div>
+                  <div class="step-item"><span class="step-num">4</span><div class="step-content">Otherwise &rarr; sends straight to <code>generateDirectAnswer()</code>.</div></div>
+                </div>
+              </div>
+              <div class="alert-box alert-warning">
+                <span class="icon">💡</span>
+                <span><strong>Note:</strong> Calculator arguments (2500, 4) are fixed here for beginner clarity. In production, extract &amp; validate typed arguments before invoking any tool.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-25">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> System Diagram</span>
+            <h2 class="slide-title">Complete Agentic RAG Architecture</h2>
+            <p class="slide-subtitle">Visualizing Multi-Path Routing Across Direct Answer, ChromaDB RAG, and Tools</p>
+          </div>
+          <span class="slide-tag">ARCHITECTURE &bull; SLIDE 25/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="agent-diagram">
+            <div class="agent-hub">User Question (via React &rarr; Express)</div>
+            <div class="arch-v-arrow">&darr;</div>
+            <div class="agent-router-box">Agent Router (<code>decideAction()</code> + Allowlist)</div>
+            <div class="arch-v-arrow">&darr; Routes to Selected Branch &darr;</div>
+
+            <div class="agent-branches">
+              <div class="agent-branch-col">
+                <span class="badge badge-concept">Branch 1: Direct</span>
+                <div class="branch-step">Direct Answer</div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="branch-step">Groq LLM Reply</div>
+              </div>
+
+              <div class="agent-branch-col" style="border-color: var(--primary-blue);">
+                <span class="badge badge-tool">Branch 2: Knowledge RAG</span>
+                <div class="branch-step">Search Documents</div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="branch-step">ChromaDB Vector Search</div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="branch-step">Retrieved Context + Groq LLM</div>
+              </div>
+
+              <div class="agent-branch-col">
+                <span class="badge badge-agent">Branch 3: Backend Tool</span>
+                <div class="branch-step">Call Approved Tool</div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="branch-step">Calculator / Backend Fn</div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="branch-step">Tool Result</div>
+              </div>
+            </div>
+
+            <div class="arch-v-arrow">&darr;</div>
+            <div class="agent-hub" style="background: var(--accent-green);">Final Answer (+ Sources if RAG used) &rarr; React UI</div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-26">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Synthesis</span>
+            <h2 class="slide-title">Advanced RAG vs Agentic RAG</h2>
+            <p class="slide-subtitle">How Retrieval Quality Improvements Complement Dynamic Agent Routing</p>
+          </div>
+          <span class="slide-tag">SYNTHESIS &bull; SLIDE 26/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="card card-accent">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">Aspect</th>
+                  <th style="width: 38%;">Advanced RAG</th>
+                  <th style="width: 38%;">Agentic RAG</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Core Focus</strong></td><td>Improves <strong>retrieval quality</strong></td><td>Decides <strong>what action to take</strong></td></tr>
+                <tr><td><strong>Routing Mechanism</strong></td><td>Enhances search step directly</td><td>Uses an <strong>agent router</strong></td></tr>
+                <tr><td><strong>Query Processing</strong></td><td>Query rewriting &amp; multi-query</td><td>Chooses document search when needed</td></tr>
+                <tr><td><strong>Search &amp; Filtering</strong></td><td>Metadata filtering &amp; hybrid search</td><td>Can combine tools &amp; retrieval</td></tr>
+                <tr><td><strong>Context Refinement</strong></td><td>Reranking &amp; context compression</td><td>Decides whether retrieval is even needed</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="alert-box alert-success">
+            <span class="icon">🤝</span>
+            <span><strong>Better Together:</strong> Advanced RAG improves <em>how we retrieve information</em>. Agentic RAG improves <em>how the system decides what to do</em>. When combined, the agent routes company questions straight into an Advanced RAG pipeline!</span>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-27">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Capstone Project</span>
+            <h2 class="slide-title">Practical Project: Advanced Company Knowledge Assistant</h2>
+            <p class="slide-subtitle">All 13 Upgraded Capabilities Working Inside One Unified Application</p>
+          </div>
+          <span class="slide-tag">PROJECT SPEC &bull; SLIDE 27/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="card card-blue">
+            <div class="card-title"><span class="icon">🚀</span> Project Goal: Upgrade the Existing Company Knowledge Assistant</div>
+            <p class="card-desc">Combine React, Express, ChromaDB, and Groq to deliver both Advanced RAG accuracy and Agentic RAG routing:</p>
+          </div>
+
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-concept">Part A</span> Advanced Retrieval Features (1&ndash;10)</div>
+              <ul class="bullet-list">
+                <li><span class="icon">1.</span> <div>Upload company <code>.txt</code> documents.</div></li>
+                <li><span class="icon">2.</span> <div>Store chunks with structured metadata.</div></li>
+                <li><span class="icon">3.</span> <div>Filter documents by <code>department</code>.</div></li>
+                <li><span class="icon">4.</span> <div>Rewrite unclear questions via LLM.</div></li>
+                <li><span class="icon">5.</span> <div>Search concurrently using multi-query retrieval.</div></li>
+                <li><span class="icon">6.</span> <div>Combine vector + keyword hybrid results.</div></li>
+                <li><span class="icon">7.</span> <div>Rerank retrieved document chunks.</div></li>
+                <li><span class="icon">8.</span> <div>Compress unnecessary context noise.</div></li>
+                <li><span class="icon">9.</span> <div>Use validated conversation history.</div></li>
+                <li><span class="icon">10.</span> <div>Handle retrieval failures safely without guessing.</div></li>
+              </ul>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-agent">Part B</span> Agentic Decision Features (11&ndash;13)</div>
+              <ul class="bullet-list">
+                <li><span class="icon">11.</span> <div><strong>Direct Answers:</strong> Reply immediately to general non-company questions.</div></li>
+                <li><span class="icon">12.</span> <div><strong>Document Search:</strong> Trigger Advanced RAG automatically for company policy queries.</div></li>
+                <li><span class="icon">13.</span> <div><strong>Approved Tool Execution:</strong> Validate &amp; run safe backend tools (e.g. calculator).</div></li>
+              </ul>
+              <div class="alert-box alert-info" style="margin-top: auto;">
+                <span class="icon">📌</span>
+                <span><strong>Scope Discipline:</strong> Keeps architecture focused on RAG &amp; Agents &mdash; no MongoDB, auth, or payment boilerplate added.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-28">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Code Organization</span>
+            <h2 class="slide-title">Project Folder Structure</h2>
+            <p class="slide-subtitle">Modular Backend Services and React Client Architecture</p>
+          </div>
+          <span class="slide-tag">STRUCTURE &bull; SLIDE 28/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="tree-panel">company-knowledge-assistant/
+├── client/ <span class="tree-tag tag-fe">React Frontend</span>
+│   └── src/
+│       ├── components/
+│       │   ├── ChatWindow.jsx
+│       │   ├── MessageList.jsx
+│       │   └── SourceList.jsx
+│       ├── App.jsx
+│       └── main.jsx
+│
+├── server/ <span class="tree-tag tag-be">Express Backend</span>
+│   └── src/
+│       ├── config/ <span class="tree-tag tag-cfg">Config</span>
+│       │   └── chroma.js
+│       ├── routes/ <span class="tree-tag tag-rte">Routes</span>
+│       │   └── chatRoutes.js
+│       ├── services/ <span class="tree-tag tag-svc">Services</span>
+│       │   ├── llmService.js
+│       │   ├── queryService.js
+│       │   ├── retrievalService.js
+│       │   ├── rerankService.js
+│       │   ├── compressionService.js
+│       │   ├── ragService.js
+│       │   ├── agentService.js
+│       │   └── toolService.js
+│       ├── middleware/ <span class="tree-tag tag-mw">Middleware</span>
+│       │   └── errorHandler.js
+│       ├── app.js
+│       └── server.js
+└── README.md</div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📁</span> Folder Responsibilities</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num">C</span><div class="step-content"><strong><code>client/</code>:</strong> React chat interface, message list, and citation source badges.</div></div>
+                <div class="step-item"><span class="step-num">G</span><div class="step-content"><strong><code>config/</code>:</strong> ChromaDB HTTP client &amp; collection setup (<code>chroma.js</code>).</div></div>
+                <div class="step-item"><span class="step-num">R</span><div class="step-content"><strong><code>routes/</code>:</strong> Express API endpoints (<code>chatRoutes.js</code>).</div></div>
+                <div class="step-item"><span class="step-num">S</span><div class="step-content"><strong><code>services/</code>:</strong> Modular files for query rewriting, retrieval, reranking, compression, RAG, agent routing &amp; tools.</div></div>
+                <div class="step-item"><span class="step-num">M</span><div class="step-content"><strong><code>middleware/</code>:</strong> Global Express error handler preventing internal error leaks.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-29">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> End-to-End Pipeline</span>
+            <h2 class="slide-title">How Everything Works Together</h2>
+            <p class="slide-subtitle">Visualizing the Complete Advanced RAG &amp; Agentic RAG Workflows</p>
+          </div>
+          <span class="slide-tag">WORKFLOWS &bull; SLIDE 29/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-concept">Workflow 1</span> Advanced RAG Pipeline</div>
+              <div class="arch-vertical" style="margin-top: 4px;">
+                <div class="arch-node"><strong>1. User Question</strong><span>Sent from React UI</span></div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="arch-node"><strong>2. Query Rewriting</strong><span>Clarify &amp; include history</span></div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="arch-node"><strong>3. Metadata Filtering</strong><span>Filter by department</span></div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="arch-node"><strong>4. Multi-Query / Hybrid Search</strong><span>Vector + Keyword + Dedupe</span></div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="arch-node"><strong>5. Reranking</strong><span>Sort best chunks first</span></div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="arch-node"><strong>6. Context Compression</strong><span>Strip unneeded noise</span></div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="arch-node" style="border-left-color: var(--accent-green);"><strong>7. Groq LLM &rarr; Answer + Sources</strong><span>Grounded output</span></div>
+              </div>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-agent">Workflow 2</span> Agentic RAG Flow</div>
+              <div class="arch-vertical" style="margin-top: 4px;">
+                <div class="arch-node"><strong>1. User Sends Question</strong><span>To POST /api/chat</span></div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="arch-node"><strong>2. Agent Router</strong><span><code>decideAction()</code> + Allowlist</span></div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="arch-node"><strong>3A. Direct Answer</strong><span>General Groq LLM reply</span></div>
+                <div class="arch-node" style="border-left-color: var(--accent-purple);"><strong>3B. Search Documents</strong><span>Runs Advanced RAG + ChromaDB</span></div>
+                <div class="arch-node" style="border-left-color: var(--accent-green);"><strong>3C. Call Approved Tool</strong><span>Runs backend JS function</span></div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="arch-node" style="border-left-color: var(--accent-green);"><strong>4. Final Answer Returned</strong><span>Sent safely back to React</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-30">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Review</span> Classroom Discussion</span>
+            <h2 class="slide-title">Recap and Discussion</h2>
+            <p class="slide-subtitle">Reviewing Key Concepts and Architectural Decisions</p>
+          </div>
+          <span class="slide-tag">RECAP &bull; SLIDE 30/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">💬</span> 12 Discussion Questions for Students</div>
+              <div class="grid-2col" style="gap: 8px; margin-top: 4px;">
+                <ul class="bullet-list">
+                  <li><span class="icon">1.</span> <div>What is metadata filtering?</div></li>
+                  <li><span class="icon">2.</span> <div>Why do we rewrite user questions?</div></li>
+                  <li><span class="icon">3.</span> <div>What is multi-query retrieval?</div></li>
+                  <li><span class="icon">4.</span> <div>Difference between vector search and keyword search?</div></li>
+                  <li><span class="icon">5.</span> <div>What is hybrid search?</div></li>
+                  <li><span class="icon">6.</span> <div>Why do we rerank documents?</div></li>
+                </ul>
+                <ul class="bullet-list">
+                  <li><span class="icon">7.</span> <div>What is context compression?</div></li>
+                  <li><span class="icon">8.</span> <div>How does conversational RAG work?</div></li>
+                  <li><span class="icon">9.</span> <div>What happens when retrieval fails?</div></li>
+                  <li><span class="icon">10.</span> <div>Difference between Traditional RAG and Agentic RAG?</div></li>
+                  <li><span class="icon">11.</span> <div>Who executes a tool call: the LLM or the backend?</div></li>
+                  <li><span class="icon">12.</span> <div>Why should we validate an agent's selected action?</div></li>
+                </ul>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="card card-blue">
+                <div class="card-title"><span class="icon">🎓</span> Final Takeaway</div>
+                <p class="card-desc"><strong>Advanced RAG</strong> helps an application <em>find better, cleaner information</em>.</p>
+                <p class="card-desc"><strong>Agentic RAG</strong> helps an application <em>decide what action to take</em>.</p>
+                <p class="card-desc">Together, they power accurate, flexible, and reliable real-world AI assistants.</p>
+              </div>
+              <div class="alert-box alert-success">
+                <span class="icon">✓</span>
+                <span><strong>Congratulations!</strong> You are ready to implement Advanced &amp; Agentic RAG inside Node.js!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+    </main>
+
+    <!-- Bottom Navigation Footer -->
+    <footer class="pres-footer">
+      <div class="footer-nav">
+        <button class="btn-nav" id="prevBtn" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Previous
+        </button>
+        <select class="slide-select" id="slideSelect" aria-label="Jump to Slide"></select>
+        <button class="btn-nav" id="nextBtn">
+          Next
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+      <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">
+        Use <span style="font-family: var(--font-mono); color: var(--primary-blue);">&larr; / &rarr;</span> keys &bull; Press <span style="font-family: var(--font-mono); color: var(--primary-blue);">T</span> for Index
+      </div>
+    </footer>
+
+    <!-- Table of Contents Drawer Overlay -->
+    <div class="toc-overlay" id="tocOverlay"></div>
+    <div class="toc-drawer" id="tocDrawer">
+      <div class="toc-header">
+        <h3 class="toc-title">Table of Contents (30 Slides)</h3>
+        <button class="toc-close" id="tocClose">&times;</button>
+      </div>
+      <ul class="toc-list" id="tocList"></ul>
+    </div>
+
+    <!-- Keyboard Shortcuts Help Modal -->
+    <div class="modal-overlay" id="helpModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 class="modal-title">Keyboard Shortcuts</h3>
+          <button class="toc-close" id="helpClose">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="shortcut-row"><span>Next Slide</span><span class="shortcut-key">&rarr; or Space</span></div>
+          <div class="shortcut-row"><span>Previous Slide</span><span class="shortcut-key">&larr;</span></div>
+          <div class="shortcut-row"><span>First Slide</span><span class="shortcut-key">Home</span></div>
+          <div class="shortcut-row"><span>Last Slide</span><span class="shortcut-key">End</span></div>
+          <div class="shortcut-row"><span>Toggle Fullscreen</span><span class="shortcut-key">F</span></div>
+          <div class="shortcut-row"><span>Table of Contents</span><span class="shortcut-key">T</span></div>
+          <div class="shortcut-row"><span>Help Shortcuts</span><span class="shortcut-key">?</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notice -->
+    <div class="toast-notice" id="toastNotice">Code copied to clipboard!</div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
