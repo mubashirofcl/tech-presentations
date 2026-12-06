@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced AI/LLM – Day 2: MCP Fundamentals &amp; Company MCP Server</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Top Presentation Header -->
+    <header class="pres-header">
+      <div class="brand-section">
+        <span class="brand-badge">Advanced AI/LLM &bull; Day 2</span>
+        <div class="pres-title">
+          MCP Fundamentals &amp; Practical Development <span>&bull; Company MCP Server</span>
+        </div>
+      </div>
+      <div class="header-center">
+        <div class="slide-counter-badge" id="slideCounter">1 / 30</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-header" id="fullscreenBtn" title="Toggle Fullscreen (F)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+          Full
+        </button>
+        <button class="btn-header" id="tocBtn" title="Table of Contents (T)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          Index
+        </button>
+        <button class="btn-header" id="helpBtn" title="Keyboard Shortcuts (?)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          Help
+        </button>
+      </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="pres-progress-container">
+      <div class="pres-progress-bar" id="progressBar" style="width: 3.33%;"></div>
+    </div>
+
+    <!-- Main Slide Viewport -->
+    <main class="slide-viewport">
+
+      <section class="slide active" id="slide-1">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> MCP Fundamentals</span>
+            <h2 class="slide-title">Learning Objectives</h2>
+            <p class="slide-subtitle">Advanced AI/LLM &ndash; Day 2: MCP Fundamentals &amp; Practical Development</p>
+          </div>
+          <span class="slide-tag">DAY 2 &bull; SLIDE 1/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🎯</span> By the End of This Session, You Will Understand:</div>
+              <div class="grid-2col" style="gap: 8px; margin-top: 4px;">
+                <ul class="bullet-list">
+                  <li><span class="icon">1.</span> <div>What <strong>MCP</strong> is and why AI apps need it.</div></li>
+                  <li><span class="icon">2.</span> <div><strong>MCP architecture</strong> (Host, Client &amp; Server).</div></li>
+                  <li><span class="icon">3.</span> <div><strong>Tools, Resources &amp; Prompts</strong> primitives.</div></li>
+                  <li><span class="icon">4.</span> <div><strong>MCP vs APIs</strong>, Function Calling &amp; RAG.</div></li>
+                  <li><span class="icon">5.</span> <div><strong>STDIO vs Streamable HTTP</strong> transport.</div></li>
+                </ul>
+                <ul class="bullet-list">
+                  <li><span class="icon">6.</span> <div>Official <strong>MCP TypeScript SDK v2</strong> setup.</div></li>
+                  <li><span class="icon">7.</span> <div>How to build a <strong>Company MCP Server</strong>.</div></li>
+                  <li><span class="icon">8.</span> <div>Zod schema validation for tool arguments.</div></li>
+                  <li><span class="icon">9.</span> <div>Testing servers using <strong>MCP Inspector</strong>.</div></li>
+                  <li><span class="icon">10.</span> <div>How an <strong>AI Agent</strong> discovers &amp; invokes MCP capabilities.</div></li>
+                </ul>
+              </div>
+              <div class="alert-box alert-success" style="margin-top: 6px;">
+                <span class="icon">🚀</span>
+                <span><strong>Main Project:</strong> Build a <strong>Company MCP Server</strong> for HR operations using Node.js, ES Modules, and the v2 MCP SDK!</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">🛠️</span> Technology Stack</div>
+              <table class="data-table" style="margin-top: 4px;">
+                <thead><tr><th>Layer</th><th>Technology Used</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Runtime</strong></td><td>Node.js 20+ (ES Modules)</td></tr>
+                  <tr><td><strong>Protocol</strong></td><td>Model Context Protocol (MCP)</td></tr>
+                  <tr><td><strong>SDK (v2)</strong></td><td><code>@modelcontextprotocol/server</code></td></tr>
+                  <tr><td><strong>Validation</strong></td><td>Zod (<code>zod/v4</code>)</td></tr>
+                  <tr><td><strong>Data Layer</strong></td><td>Sample Company HR Data (In-Memory)</td></tr>
+                  <tr><td><strong>Testing</strong></td><td>MCP Inspector CLI</td></tr>
+                </tbody>
+              </table>
+              <div class="alert-box alert-info" style="margin-top: 6px;">
+                <span class="icon">ℹ️</span>
+                <span><strong>SDK Update:</strong> Uses current <strong>v2</strong> separate server/client packages (not legacy v1 <code>@modelcontextprotocol/sdk</code>).</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-2">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Core Concept</span>
+            <h2 class="slide-title">What Is MCP?</h2>
+            <p class="slide-subtitle">Model Context Protocol: A Universal Standard for Connecting AI Apps to External Systems</p>
+          </div>
+          <span class="slide-tag">CONCEPT &bull; SLIDE 2/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="card card-blue">
+            <div class="card-title"><span class="icon">🔌</span> MCP = Model Context Protocol</div>
+            <p class="card-desc">
+              <strong>MCP</strong> is an open protocol that allows AI applications to connect with external tools, data, and services in a <strong>standard, reusable way</strong> &mdash; like USB-C for AI integrations.
+            </p>
+          </div>
+
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🏢</span> What External Data Might an AI Need?</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✓</span> <div><strong>Employee information</strong> (names, IDs, roles).</div></li>
+                <li><span class="icon">✓</span> <div><strong>Company policies</strong> (leave, WFH rules).</div></li>
+                <li><span class="icon">✓</span> <div><strong>Leave balances</strong> for HR requests.</div></li>
+                <li><span class="icon">✓</span> <div><strong>Department details</strong> &amp; managers.</div></li>
+                <li><span class="icon">✓</span> <div><strong>Internal company databases</strong> &amp; APIs.</div></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">💬</span> Simple Practical Scenario</div>
+              <div class="chat-mockup" style="margin-top: 4px;">
+                <div class="chat-msg user">"How many leave days does employee EMP101 have?"</div>
+                <div class="chat-msg assistant">
+                  Without MCP, developers write custom glue code for every AI client.<br><br>
+                  With <strong>MCP</strong>, the AI app automatically discovers and calls the company's employee leave tool through one standard protocol!
+                </div>
+              </div>
+              <div class="alert-box alert-warning" style="margin-top: 6px;">
+                <span class="icon">📌</span>
+                <span><strong>Important:</strong> MCP is a <em>communication protocol</em>, not an AI model or agent itself.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-3">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Motivation</span>
+            <h2 class="slide-title">Why Do We Need MCP?</h2>
+            <p class="slide-subtitle">Solving the Fragmented Custom-Integration Problem</p>
+          </div>
+          <span class="slide-tag">WHY MCP &bull; SLIDE 3/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card">
+              <div class="card-title"><span class="badge badge-danger">Without MCP</span> Custom Integration Mess</div>
+              <p class="card-desc">Imagine connecting an AI assistant to 5 internal systems (HR, Finance, CRM, Project Management, Company DB) across multiple AI clients:</p>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✗</span> <div><strong>Repeated integration code</strong> written for every app.</div></li>
+                <li><span class="icon">✗</span> <div><strong>Different communication formats</strong> per system.</div></li>
+                <li><span class="icon">✗</span> <div><strong>Difficult maintenance</strong> when schemas change.</div></li>
+                <li><span class="icon">✗</span> <div><strong>Poor tool sharing</strong> across Claude Desktop, VS Code, or custom apps.</div></li>
+                <li><span class="icon">✗</span> <div><strong>Vendor lock-in</strong> via custom integration wrappers.</div></li>
+              </ul>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-agent">With MCP</span> Standardized Interoperability</div>
+              <p class="card-desc">Build an <strong>MCP Server</strong> once that exposes company capabilities in a standard protocol format:</p>
+              <div class="step-list" style="margin-top: 6px;">
+                <div class="step-item"><span class="step-num">1</span><div class="step-content">Build your HR integration <strong>once</strong> as an MCP Server.</div></div>
+                <div class="step-item"><span class="step-num">2</span><div class="step-content">Any MCP-compatible AI host (VS Code, Claude, custom Node AI agent) discovers and connects immediately!</div></div>
+              </div>
+              <div class="alert-box alert-success" style="margin-top: auto;">
+                <span class="icon">💡</span>
+                <span><strong>Key Takeaway:</strong> Build the integration once and share it seamlessly across compatible MCP clients.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-4">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Architecture</span>
+            <h2 class="slide-title">MCP Architecture</h2>
+            <p class="slide-subtitle">Host / AI Application, MCP Client, and MCP Server Responsibilities</p>
+          </div>
+          <span class="slide-tag">ARCHITECTURE &bull; SLIDE 4/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-40-60">
+            <div class="agent-diagram">
+              <div class="agent-hub">AI Application / Host (VS Code, Custom App)</div>
+              <div class="arch-v-arrow">&darr;</div>
+              <div class="agent-router-box">MCP Client</div>
+              <div class="arch-v-arrow">&darr; MCP Communication (JSON-RPC)</div>
+              <div class="agent-router-box" style="border-color: var(--accent-green);">MCP Server</div>
+              <div class="arch-v-arrow">&darr; Exposes 3 Primitives</div>
+              <div class="agent-branches">
+                <div class="agent-branch-col"><span class="badge badge-concept">Tools</span><div class="branch-step">Actions</div></div>
+                <div class="agent-branch-col"><span class="badge badge-tool">Resources</span><div class="branch-step">Data</div></div>
+                <div class="agent-branch-col"><span class="badge badge-agent">Prompts</span><div class="branch-step">Templates</div></div>
+              </div>
+              <div class="arch-v-arrow">&darr;</div>
+              <div class="agent-hub" style="background: var(--primary-blue);">Company Systems &amp; Data</div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">🧩</span> Three Core Components</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-content"><strong>Host / AI Application:</strong> Where the user interacts with the AI assistant (e.g., Claude Desktop, VS Code, or custom Node.js + React app).</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-content"><strong>MCP Client:</strong> Runs inside the host app. Connects to MCP servers, discovers capabilities, sends tool requests, and receives results.</div>
+                </div>
+                <div class="step-item">
+                  <span class="step-num">3</span>
+                  <div class="step-content"><strong>MCP Server:</strong> External service exposing <strong>Tools</strong>, <strong>Resources</strong>, and <strong>Prompts</strong> backed by databases or internal APIs.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-5">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Server Role</span>
+            <h2 class="slide-title">What Is an MCP Server?</h2>
+            <p class="slide-subtitle">Exposing Structured Company Capabilities to Compatible AI Clients</p>
+          </div>
+          <span class="slide-tag">MCP SERVER &bull; SLIDE 5/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🏢</span> Our Project: Company MCP Server</div>
+              <p class="card-desc">An <strong>MCP server</strong> is a focused program that exposes capabilities to an MCP client. Today, we will build a Company MCP Server exposing:</p>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">🔧</span> <div><code>search_policy()</code> &ndash; Search company policy rules</div></li>
+                <li><span class="icon">🔧</span> <div><code>get_employee()</code> &ndash; Lookup employee record</div></li>
+                <li><span class="icon">🔧</span> <div><code>get_leave_balance()</code> &ndash; Check remaining leave days</div></li>
+                <li><span class="icon">🔧</span> <div><code>search_department()</code> &ndash; Lookup department manager &amp; size</div></li>
+                <li><span class="icon">📄</span> <div><strong>Resources:</strong> Company leave policy content</div></li>
+                <li><span class="icon">📝</span> <div><strong>Prompts:</strong> Reusable HR summary templates</div></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">🧠</span> Key Conceptual Clarification</div>
+              <div class="alert-box alert-warning" style="margin-top: 6px;">
+                <span class="icon">⚠️</span>
+                <span><strong>Important:</strong> An MCP server does <strong>NOT</strong> have to contain an AI model or LLM! Its job is simply to expose safe, structured access to tools, data, and templates.</span>
+              </div>
+              <p class="card-desc" style="margin-top: 8px;">
+                Think of the MCP server as the <strong>capability provider</strong>. When an MCP client connects, it automatically discovers every tool name, description, and Zod input schema exposed by the server.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-6">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Primitive 1</span>
+            <h2 class="slide-title">MCP Tools</h2>
+            <p class="slide-subtitle">Executable Functions Discovered and Invoked Through an MCP Server</p>
+          </div>
+          <span class="slide-tag">TOOLS &bull; SLIDE 6/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="card">
+              <div class="card-title"><span class="icon">🔧</span> What Are MCP Tools?</div>
+              <p class="card-desc">Tools are functions that an AI application can discover and request the MCP server to execute.</p>
+              <table class="data-table" style="margin-top: 4px;">
+                <thead><tr><th>Tool Name</th><th>Purpose</th></tr></thead>
+                <tbody>
+                  <tr><td><code>search_policy</code></td><td>Search company policies by keyword</td></tr>
+                  <tr><td><code>get_employee</code></td><td>Get employee details by ID</td></tr>
+                  <tr><td><code>get_leave_balance</code></td><td>Check remaining leave days</td></tr>
+                  <tr><td><code>search_department</code></td><td>Look up department manager &amp; count</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">⚡</span> Example Tool Execution</div>
+              <div class="chat-mockup">
+                <div class="chat-msg user">"How many leave days does employee EMP101 have?"</div>
+              </div>
+              <p class="card-desc">The AI host sees the available tools and selects:</p>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Tool Call Arguments</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>Tool Name: get_leave_balance
+Arguments: { &quot;employeeId&quot;: &quot;EMP101&quot; }</code></pre>
+            </div>
+              <p class="card-desc">The <strong>MCP Server</strong> executes the registered handler safely and returns the result back to the client.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-7">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Primitive 2</span>
+            <h2 class="slide-title">MCP Resources</h2>
+            <p class="slide-subtitle">Exposing Read-Only Information &amp; Context Through Unique URIs</p>
+          </div>
+          <span class="slide-tag">RESOURCES &bull; SLIDE 7/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📄</span> What Are MCP Resources?</div>
+              <p class="card-desc">Resources are <strong>data</strong> that an MCP server makes available for an MCP client to read as context.</p>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">&bull;</span> <div>Company leave policy text</div></li>
+                <li><span class="icon">&bull;</span> <div>Employee handbook documents</div></li>
+                <li><span class="icon">&bull;</span> <div>Department directories</div></li>
+                <li><span class="icon">&bull;</span> <div>HR guidelines</div></li>
+              </ul>
+              <div style="margin-top: 6px;"><div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Example Resource URI</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>company://policies/leave</code></pre>
+            </div></div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">⚖️</span> Key Difference: Tool vs Resource</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num">T</span><div class="step-content"><strong>Tool:</strong> Performs an <em>operation</em> or computation (takes arguments, runs logic).</div></div>
+                <div class="step-item"><span class="step-num" style="background: var(--accent-purple);">R</span><div class="step-content"><strong>Resource:</strong> Provides <em>readable data</em> identified by a URI (generally read-only from the client's perspective).</div></div>
+              </div>
+              <div class="alert-box alert-info" style="margin-top: auto;">
+                <span class="icon">💡</span>
+                <span>A client reads <code>company://policies/leave</code> just like fetching a clean internal document URI.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-8">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Primitive 3</span>
+            <h2 class="slide-title">MCP Prompts</h2>
+            <p class="slide-subtitle">Reusable Prompt Templates Exposed by an MCP Server</p>
+          </div>
+          <span class="slide-tag">PROMPTS &bull; SLIDE 8/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📝</span> What Are MCP Prompts?</div>
+              <p class="card-desc">Prompts are <strong>reusable prompt templates</strong> stored on the MCP server to help AI applications perform standardized tasks.</p>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✓</span> <div>Summarize company policies consistently.</div></li>
+                <li><span class="icon">✓</span> <div>Explain employee leave rules clearly.</div></li>
+                <li><span class="icon">✓</span> <div>Prepare a formatted employee summary.</div></li>
+                <li><span class="icon">✓</span> <div>Generate standard HR reports.</div></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">🚀</span> Example Reusable HR Prompt</div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Prompt Invocation Example</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>Prompt Name: employee_summary
+Input: { &quot;employeeId&quot;: &quot;EMP101&quot; }</code></pre>
+            </div>
+              <div class="step-list" style="margin-top: 6px;">
+                <div class="step-item"><span class="step-num">T</span><div class="step-content"><strong>Tool:</strong> Executes a function</div></div>
+                <div class="step-item"><span class="step-num" style="background: var(--accent-purple);">R</span><div class="step-content"><strong>Resource:</strong> Provides data</div></div>
+                <div class="step-item"><span class="step-num" style="background: var(--accent-green);">P</span><div class="step-content"><strong>Prompt:</strong> Provides reusable instructions</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-9">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Comparison</span>
+            <h2 class="slide-title">Tools vs Resources vs Prompts</h2>
+            <p class="slide-subtitle">Side-by-Side Comparison of the Three Core MCP Capabilities</p>
+          </div>
+          <span class="slide-tag">PRIMITIVES &bull; SLIDE 9/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="card card-accent">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Tools</th>
+                  <th>Resources</th>
+                  <th>Prompts</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Main Purpose</strong></td><td>Perform actions</td><td>Provide data</td><td>Provide instructions</td></tr>
+                <tr><td><strong>Example</strong></td><td>Get leave balance</td><td>Leave policy file</td><td>Explain leave policy</td></tr>
+                <tr><td><strong>Controlled By</strong></td><td>Model / Application</td><td>Application / Client</td><td>User / Application</td></tr>
+                <tr><td><strong>Typical Use</strong></td><td>Execute a JS function</td><td>Read static/dynamic text</td><td>Start a predefined workflow</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-3col">
+            <div class="card card-blue"><div class="card-title">🔧 Tools</div><p class="card-desc"><strong>Do something.</strong><br>Execute queries or computations.</p></div>
+            <div class="card card-blue"><div class="card-title">📄 Resources</div><p class="card-desc"><strong>Read something.</strong><br>Expose read-only files &amp; docs.</p></div>
+            <div class="card card-blue"><div class="card-title">📝 Prompts</div><p class="card-desc"><strong>Guide the AI.</strong><br>Standardize instruction templates.</p></div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-10">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Transport Layer</span>
+            <h2 class="slide-title">MCP Communication and Transport</h2>
+            <p class="slide-subtitle">JSON-RPC Messaging Over STDIO (Local) and Streamable HTTP (Remote)</p>
+          </div>
+          <span class="slide-tag">TRANSPORT &bull; SLIDE 10/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="card card-blue">
+            <div class="card-title"><span class="icon">📡</span> JSON-RPC Protocol</div>
+            <p class="card-desc">MCP clients and servers exchange structured JSON-RPC requests and responses over a transport layer.</p>
+          </div>
+
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-agent">1. STDIO</span> Local Transport (Used Today)</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✓</span> <div>Communicates via standard input (<code>stdin</code>) &amp; standard output (<code>stdout</code>).</div></li>
+                <li><span class="icon">✓</span> <div>The host launches the local Node.js server process directly.</div></li>
+                <li><span class="icon">✓</span> <div>Simple to develop, inspect, and test locally.</div></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="badge badge-concept">2. Streamable HTTP</span> Remote Transport</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✓</span> <div>Uses HTTP-based communication over the network.</div></li>
+                <li><span class="icon">✓</span> <div>Ideal for remote MCP servers hosted on cloud infrastructure.</div></li>
+                <li><span class="icon">✓</span> <div>Supports connections from remote clients.</div></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="alert-box alert-danger">
+            <span class="icon">🚨</span>
+            <span><strong>CRITICAL STDIO RULE:</strong> STDIO is not a web console! <strong>NEVER use <code>console.log()</code></strong> inside a STDIO MCP server because standard output (<code>stdout</code>) carries MCP JSON-RPC protocol messages! Always use <code>console.error()</code> for server logs.</span>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-11">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Comparisons</span>
+            <h2 class="slide-title">MCP vs APIs</h2>
+            <p class="slide-subtitle">How MCP Standardizes AI Discovery Without Replacing REST APIs</p>
+          </div>
+          <span class="slide-tag">MCP vs API &bull; SLIDE 11/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-40-60">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="card card-accent">
+                <div class="card-title"><span class="icon">🌐</span> Traditional APIs</div>
+                <p class="card-desc">Allow two applications to talk over custom URLs &amp; contracts:</p>
+                <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Traditional REST API Endpoints</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>GET /employees/EMP101
+GET /employees/EMP101/leave
+GET /policies</code></pre>
+            </div>
+              </div>
+              <div class="alert-box alert-info">
+                <span class="icon">💡</span>
+                <span><strong>Important:</strong> MCP does <strong>not replace</strong> REST APIs. Inside a tool handler, an MCP server often calls your existing Express/REST APIs or database!</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">📊</span> Traditional API vs MCP</div>
+              <table class="data-table" style="margin-top: 4px;">
+                <thead><tr><th>Traditional API</th><th>MCP</th></tr></thead>
+                <tbody>
+                  <tr><td>Uses custom endpoints &amp; contracts</td><td>Uses standardized MCP primitives</td></tr>
+                  <tr><td>Called manually by hardcoded app logic</td><td>Discovered dynamically by MCP clients</td></tr>
+                  <tr><td>Developer writes custom wrapper per LLM</td><td>Provides one standard AI interface</td></tr>
+                  <tr><td>Designed for general software</td><td>Purpose-built for AI context &amp; actions</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-12">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Comparisons</span>
+            <h2 class="slide-title">MCP vs Function Calling</h2>
+            <p class="slide-subtitle">Complementary Concepts: Model Decision vs Interoperability Protocol</p>
+          </div>
+          <span class="slide-tag">FUNCTION CALLING &bull; SLIDE 12/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="card card-accent">
+            <table class="data-table">
+              <thead><tr><th style="width: 50%;">Function Calling (LLM Capability)</th><th style="width: 50%;">MCP (Integration Protocol)</th></tr></thead>
+              <tbody>
+                <tr><td>Model interaction capability</td><td>Standardized client-server protocol</td></tr>
+                <tr><td>Defines JSON function schemas for an LLM</td><td>Exposes Tools, Resources &amp; Prompts from a server</td></tr>
+                <tr><td>Application runs local functions when asked</td><td>MCP Client sends standardized calls to MCP Server</td></tr>
+                <tr><td>Often coupled to one app codebase</td><td>Built for cross-app interoperability</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-2col">
+            <div class="card card-blue">
+              <div class="card-title"><span class="icon">🤝</span> How They Work Together</div>
+              <p class="card-desc">MCP and Function Calling are partners, not competitors! An AI host connects to an MCP Server to discover tools, passes those schemas to the LLM via <strong>Function Calling</strong>, and forwards the LLM's requested call over <strong>MCP</strong>.</p>
+            </div>
+            <div class="alert-box alert-success" style="align-self: stretch;">
+              <span class="icon">📌</span>
+              <span><strong>Remember:</strong> Function calling helps a model <em>request actions</em>. MCP standardizes how apps <em>connect to external capabilities</em>.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-13">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Comparisons</span>
+            <h2 class="slide-title">MCP vs RAG</h2>
+            <p class="slide-subtitle">Knowledge Retrieval Pipeline vs Standardized Action &amp; Context Protocol</p>
+          </div>
+          <span class="slide-tag">MCP vs RAG &bull; SLIDE 13/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="card card-accent">
+            <table class="data-table">
+              <thead><tr><th style="width: 50%;">RAG (Retrieval-Augmented Generation)</th><th style="width: 50%;">MCP (Model Context Protocol)</th></tr></thead>
+              <tbody>
+                <tr><td>Retrieves relevant document knowledge</td><td>Connects AI apps to external tools &amp; systems</td></tr>
+                <tr><td>Uses chunking, embeddings &amp; vector search</td><td>Uses Tools, Resources &amp; Prompts</td></tr>
+                <tr><td>Answers questions like <em>"What is our leave policy?"</em></td><td>Executes actions like <em>"Check EMP101's leave balance"</em></td></tr>
+                <tr><td>A retrieval architecture pattern</td><td>A standard client-server communication protocol</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="alert-box alert-info">
+            <span class="icon">💡</span>
+            <span><strong>Not Competitors!</strong> You can expose a ChromaDB RAG document search function <em>as an MCP Tool</em> inside an MCP Server (just like <code>search_policy</code>)!</span>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-14">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Practical Development</span>
+            <h2 class="slide-title">Project Introduction</h2>
+            <p class="slide-subtitle">Building the Company MCP Server for HR Operations</p>
+          </div>
+          <span class="slide-tag">SECTION 2 &bull; SLIDE 14/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🏢</span> Project: Company MCP Server</div>
+              <p class="card-desc">We will build a real working MCP server for an HR department so AI agents can access employee &amp; policy tools without direct DB access.</p>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✓</span> <div>Search company policies (<code>search_policy</code>).</div></li>
+                <li><span class="icon">✓</span> <div>Get employee details (<code>get_employee</code>).</div></li>
+                <li><span class="icon">✓</span> <div>Check employee leave balance (<code>get_leave_balance</code>).</div></li>
+                <li><span class="icon">✓</span> <div>Search department info (<code>search_department</code>).</div></li>
+                <li><span class="icon">✓</span> <div>Read leave policy resource (<code>company://policies/leave</code>).</div></li>
+                <li><span class="icon">✓</span> <div>Provide HR prompt templates (<code>employee_summary</code>).</div></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">🛠️</span> Implementation Choices</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">&bull;</span> <div><strong>Node.js 20+</strong> with JavaScript ES Modules (<code>"type": "module"</code>).</div></li>
+                <li><span class="icon">&bull;</span> <div><strong>Official MCP TypeScript SDK v2</strong> (<code>@modelcontextprotocol/server</code>).</div></li>
+                <li><span class="icon">&bull;</span> <div><strong>Zod (<code>zod/v4</code>)</strong> for strict input validation.</div></li>
+                <li><span class="icon">&bull;</span> <div><strong>In-Memory Sample HR Data</strong> (keeps focus on MCP rather than DB setup).</div></li>
+              </ul>
+              <div class="alert-box alert-warning" style="margin-top: auto;">
+                <span class="icon">🔒</span>
+                <span><strong>Real-World Security Note:</strong> Production HR MCP servers must enforce authentication, role authorization, and argument validation before returning employee records!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-15">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> SDK Setup</span>
+            <h2 class="slide-title">MCP SDK Installation</h2>
+            <p class="slide-subtitle">Using the Current Official MCP TypeScript SDK v2 Packages</p>
+          </div>
+          <span class="slide-tag">SDK v2 &bull; SLIDE 15/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Terminal – Current v2 Packages</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>npm install @modelcontextprotocol/server zod</code></pre>
+            </div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Current v2 ES Module Imports</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>import { McpServer } from &quot;@modelcontextprotocol/server&quot;;
+import { serveStdio } from &quot;@modelcontextprotocol/server/stdio&quot;;
+import * as z from &quot;zod/v4&quot;;</code></pre>
+            </div>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">⚠️</span> Important SDK Version Notice (v2 vs v1)</div>
+              <p class="card-desc">The official MCP TypeScript SDK moved to <strong>v2</strong> with separate packages for server and client:</p>
+              <ul class="bullet-list">
+                <li><span class="icon">✓</span> <div><strong>Current v2 Server:</strong> <code>@modelcontextprotocol/server</code></div></li>
+                <li><span class="icon">✓</span> <div><strong>Current v2 Client:</strong> <code>@modelcontextprotocol/client</code></div></li>
+                <li><span class="icon">✗</span> <div><strong>Legacy v1 Package:</strong> <code>@modelcontextprotocol/sdk</code> (maintenance mode; different API!).</div></li>
+              </ul>
+              <div class="alert-box alert-danger" style="margin-top: auto;">
+                <span class="icon">🚫</span>
+                <span><strong>Do NOT mix v1 and v2 imports!</strong> Today's code uses strictly the current <strong>v2</strong> API &amp; <code>zod/v4</code>.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-16">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Project Setup</span>
+            <h2 class="slide-title">Create the MCP Project</h2>
+            <p class="slide-subtitle">Initializing <code>company-mcp-server/</code> with Node.js 20+ and ES Modules</p>
+          </div>
+          <span class="slide-tag">SETUP &bull; SLIDE 16/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">1. Initialize & Install Dependencies</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>mkdir company-mcp-server
+cd company-mcp-server
+npm init -y
+npm install @modelcontextprotocol/server zod</code></pre>
+            </div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">2. package.json (Enable ES Modules)</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>{
+  &quot;type&quot;: &quot;module&quot;,
+  &quot;scripts&quot;: {
+    &quot;start&quot;: &quot;node src/server.js&quot;
+  }
+}</code></pre>
+            </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="tree-panel" style="font-size: 0.78rem;">company-mcp-server/
+├── src/
+│   ├── data/
+│   │   └── companyData.js   <span class="tree-tag tag-cfg">Sample HR Data</span>
+│   └── server.js            <span class="tree-tag tag-be">MCP Server</span>
+└── package.json             <span class="tree-tag tag-rte">ES Modules</span></div>
+              <div class="card">
+                <div class="card-title"><span class="icon">📁</span> File Responsibilities</div>
+                <ul class="bullet-list">
+                  <li><span class="icon">&bull;</span> <div><code>companyData.js</code>: Holds employees, policies &amp; departments arrays.</div></li>
+                  <li><span class="icon">&bull;</span> <div><code>server.js</code>: Initializes <code>McpServer</code>, registers tools, resources &amp; prompts, and runs STDIO.</div></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-17">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Data Layer</span>
+            <h2 class="slide-title">Create Sample Company Data</h2>
+            <p class="slide-subtitle">In-Memory HR Records in <code>src/data/companyData.js</code></p>
+          </div>
+          <span class="slide-tag">companyData.js &bull; SLIDE 17/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">src/data/companyData.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>export const employees = [
+  { id: &quot;EMP101&quot;, name: &quot;Arun&quot;, department: &quot;Engineering&quot;, leaveBalance: 12 },
+  { id: &quot;EMP102&quot;, name: &quot;Meera&quot;, department: &quot;HR&quot;, leaveBalance: 8 }
+];
+
+export const policies = [
+  { title: &quot;Annual Leave Policy&quot;, content: &quot;Employees receive 20 annual leave days.&quot; },
+  { title: &quot;Work From Home Policy&quot;, content: &quot;Employees can work from home with manager approval.&quot; }
+];
+
+export const departments = [
+  { name: &quot;Engineering&quot;, manager: &quot;Rahul&quot;, employees: 25 },
+  { name: &quot;HR&quot;, manager: &quot;Anjali&quot;, employees: 8 }
+];</code></pre>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🗂️</span> Explanation</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">&bull;</span> <div><code>employees</code>: Sample employee records with IDs and remaining leave balances.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>policies</code>: Company rule titles and full policy descriptions.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>departments</code>: Department heads and team sizes.</div></li>
+              </ul>
+              <div class="alert-box alert-info" style="margin-top: auto;">
+                <span class="icon">💡</span>
+                <span>In a production company server, tool handlers swap these arrays for PostgreSQL, MongoDB, or internal HR API queries!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-18">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Server Initialization</span>
+            <h2 class="slide-title">Create the MCP Server</h2>
+            <p class="slide-subtitle">Instantiating <code>McpServer</code> in <code>src/server.js</code></p>
+          </div>
+          <span class="slide-tag">src/server.js &bull; SLIDE 18/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">src/server.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>import { McpServer } from &quot;@modelcontextprotocol/server&quot;;
+import { serveStdio } from &quot;@modelcontextprotocol/server/stdio&quot;;
+import * as z from &quot;zod/v4&quot;;
+import { employees, policies, departments } from &quot;./data/companyData.js&quot;;
+
+const server = new McpServer({
+  name: &quot;company-mcp-server&quot;,
+  version: &quot;1.0.0&quot;
+});</code></pre>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📝</span> Line-by-Line Explanation</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">1.</span> <div><code>McpServer</code>: Creates our protocol-compliant MCP server instance with name &amp; version.</div></li>
+                <li><span class="icon">2.</span> <div><code>serveStdio</code>: Transport helper imported from <code>@modelcontextprotocol/server/stdio</code>.</div></li>
+                <li><span class="icon">3.</span> <div><code>z</code> (<code>zod/v4</code>): Defines strictly typed input schemas for tools and prompts.</div></li>
+                <li><span class="icon">4.</span> <div><code>companyData.js</code>: Imports our sample HR data arrays.</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-19">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Tool Registration</span>
+            <h2 class="slide-title">Tool 1: search_policy()</h2>
+            <p class="slide-subtitle">Registering a Keyword Policy Search Tool Using Zod Input Validation</p>
+          </div>
+          <span class="slide-tag">TOOL 1 &bull; SLIDE 19/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">src/server.js – search_policy</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>server.registerTool(
+  &quot;search_policy&quot;,
+  {
+    description: &quot;Search company policies by keyword&quot;,
+    inputSchema: z.object({ keyword: z.string() })
+  },
+  async ({ keyword }) =&gt; {
+    const results = policies.filter(policy =&gt;
+      policy.title.toLowerCase().includes(keyword.toLowerCase())
+    );
+
+    return {
+      content: [
+        { type: &quot;text&quot;, text: JSON.stringify(results) }
+      ]
+    };
+  }
+);</code></pre>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="card">
+                <div class="card-title"><span class="icon">📝</span> How It Works</div>
+                <ul class="bullet-list">
+                  <li><span class="icon">&bull;</span> <div><code>server.registerTool()</code> exposes <code>search_policy</code> to clients.</div></li>
+                  <li><span class="icon">&bull;</span> <div><code>inputSchema</code> enforces a string <code>keyword</code> via Zod.</div></li>
+                  <li><span class="icon">&bull;</span> <div>Returns MCP-compatible <code>content: [{ type: "text", text }]</code>.</div></li>
+                </ul>
+              </div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Example Input</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>{ &quot;keyword&quot;: &quot;leave&quot; }</code></pre>
+            </div>
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Expected Result</div>
+              <div class="output-content">[{&quot;title&quot;:&quot;Annual Leave Policy&quot;,&quot;content&quot;:&quot;Employees receive 20 annual leave days.&quot;}]</div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-20">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Tool Registration</span>
+            <h2 class="slide-title">Tool 2: get_employee()</h2>
+            <p class="slide-subtitle">Looking Up an Employee Record Safely by <code>employeeId</code></p>
+          </div>
+          <span class="slide-tag">TOOL 2 &bull; SLIDE 20/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">src/server.js – get_employee</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>server.registerTool(
+  &quot;get_employee&quot;,
+  {
+    description: &quot;Get employee details using employee ID&quot;,
+    inputSchema: z.object({ employeeId: z.string() })
+  },
+  async ({ employeeId }) =&gt; {
+    const employee = employees.find(item =&gt; item.id === employeeId);
+
+    return {
+      content: [
+        {
+          type: &quot;text&quot;,
+          text: employee ? JSON.stringify(employee) : &quot;Employee not found&quot;
+        }
+      ]
+    };
+  }
+);</code></pre>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="card">
+                <div class="card-title"><span class="icon">📝</span> Purpose &amp; Behavior</div>
+                <ul class="bullet-list">
+                  <li><span class="icon">&bull;</span> <div>Finds an exact employee match in <code>employees</code>.</div></li>
+                  <li><span class="icon">&bull;</span> <div>Gracefully returns <code>"Employee not found"</code> if ID doesn't exist.</div></li>
+                </ul>
+              </div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Example Input</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>{ &quot;employeeId&quot;: &quot;EMP101&quot; }</code></pre>
+            </div>
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Expected Output</div>
+              <div class="output-content">{ &quot;id&quot;: &quot;EMP101&quot;, &quot;name&quot;: &quot;Arun&quot;, &quot;department&quot;: &quot;Engineering&quot;, &quot;leaveBalance&quot;: 12 }</div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-21">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Tool Registration</span>
+            <h2 class="slide-title">Tool 3: get_leave_balance()</h2>
+            <p class="slide-subtitle">Returning Human-Friendly Leave Balances from HR Data</p>
+          </div>
+          <span class="slide-tag">TOOL 3 &bull; SLIDE 21/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">src/server.js – get_leave_balance</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>server.registerTool(
+  &quot;get_leave_balance&quot;,
+  {
+    description: &quot;Get an employee&#x27;s available leave balance&quot;,
+    inputSchema: z.object({ employeeId: z.string() })
+  },
+  async ({ employeeId }) =&gt; {
+    const employee = employees.find(item =&gt; item.id === employeeId);
+    const result = employee
+      ? `${employee.name} has ${employee.leaveBalance} leave days remaining.`
+      : &quot;Employee not found&quot;;
+
+    return {
+      content: [{ type: &quot;text&quot;, text: result }]
+    };
+  }
+);</code></pre>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="card">
+                <div class="card-title"><span class="icon">📝</span> Purpose &amp; Behavior</div>
+                <ul class="bullet-list">
+                  <li><span class="icon">&bull;</span> <div>Fetches only the employee's remaining leave count rather than exposing all fields.</div></li>
+                  <li><span class="icon">&bull;</span> <div>Formats a direct, readable sentence ready for the AI agent to relay.</div></li>
+                </ul>
+              </div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Example Input</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>{ &quot;employeeId&quot;: &quot;EMP101&quot; }</code></pre>
+            </div>
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Expected Output</div>
+              <div class="output-content">Arun has 12 leave days remaining.</div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-22">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Tool Registration</span>
+            <h2 class="slide-title">Tool 4: search_department()</h2>
+            <p class="slide-subtitle">Case-Insensitive Lookup for Department Manager &amp; Headcount</p>
+          </div>
+          <span class="slide-tag">TOOL 4 &bull; SLIDE 22/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">src/server.js – search_department</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>server.registerTool(
+  &quot;search_department&quot;,
+  {
+    description: &quot;Search department information by name&quot;,
+    inputSchema: z.object({ departmentName: z.string() })
+  },
+  async ({ departmentName }) =&gt; {
+    const department = departments.find(
+      item =&gt; item.name.toLowerCase() === departmentName.toLowerCase()
+    );
+
+    return {
+      content: [
+        {
+          type: &quot;text&quot;,
+          text: department ? JSON.stringify(department) : &quot;Department not found&quot;
+        }
+      ]
+    };
+  }
+);</code></pre>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="card">
+                <div class="card-title"><span class="icon">📝</span> Purpose &amp; Behavior</div>
+                <ul class="bullet-list">
+                  <li><span class="icon">&bull;</span> <div>Matches department names case-insensitively using <code>.toLowerCase()</code>.</div></li>
+                  <li><span class="icon">&bull;</span> <div>Returns manager name and employee headcount.</div></li>
+                </ul>
+              </div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Example Input</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>{ &quot;departmentName&quot;: &quot;Engineering&quot; }</code></pre>
+            </div>
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Expected Output</div>
+              <div class="output-content">{ &quot;name&quot;: &quot;Engineering&quot;, &quot;manager&quot;: &quot;Rahul&quot;, &quot;employees&quot;: 25 }</div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-23">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Resource Registration</span>
+            <h2 class="slide-title">Expose a Company Policy Resource</h2>
+            <p class="slide-subtitle">Serving Read-Only Policy Text via URI <code>company://policies/leave</code></p>
+          </div>
+          <span class="slide-tag">RESOURCE &bull; SLIDE 23/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">src/server.js – registerResource</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>server.registerResource(
+  &quot;leave-policy&quot;,
+  &quot;company://policies/leave&quot;,
+  {
+    title: &quot;Company Leave Policy&quot;,
+    description: &quot;Official company annual leave policy&quot;,
+    mimeType: &quot;text/plain&quot;
+  },
+  async uri =&gt; ({
+    contents: [
+      {
+        uri: uri.href,
+        text: &quot;Employees receive 20 annual leave days.&quot;
+      }
+    ]
+  })
+);</code></pre>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📄</span> What Happens Here?</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">1.</span> <div><code>server.registerResource()</code> registers <code>leave-policy</code>.</div></li>
+                <li><span class="icon">2.</span> <div>Assigns unique custom URI: <code>company://policies/leave</code>.</div></li>
+                <li><span class="icon">3.</span> <div>Clients discover the resource metadata and read its <code>contents</code> array cleanly.</div></li>
+              </ul>
+              <div class="alert-box alert-info" style="margin-top: auto;">
+                <span class="icon">📌</span>
+                <span><strong>Remember:</strong> Tools <em>execute operations</em>; Resources <em>provide read-only context</em>.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-24">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Prompt Registration</span>
+            <h2 class="slide-title">Expose an HR Prompt</h2>
+            <p class="slide-subtitle">Providing Reusable Prompt Templates via <code>server.registerPrompt()</code></p>
+          </div>
+          <span class="slide-tag">PROMPT &bull; SLIDE 24/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">src/server.js – registerPrompt</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>server.registerPrompt(
+  &quot;employee_summary&quot;,
+  {
+    description: &quot;Create a summary of employee information&quot;,
+    argsSchema: z.object({ employeeId: z.string() })
+  },
+  ({ employeeId }) =&gt; ({
+    messages: [
+      {
+        role: &quot;user&quot;,
+        content: {
+          type: &quot;text&quot;,
+          text: `Prepare a simple HR summary for employee ${employeeId}.`
+        }
+      }
+    ]
+  })
+);</code></pre>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📝</span> What Happens Here?</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">1.</span> <div>Registers reusable prompt template named <code>employee_summary</code>.</div></li>
+                <li><span class="icon">2.</span> <div><code>argsSchema</code> validates required arguments (<code>employeeId</code>) with Zod.</div></li>
+                <li><span class="icon">3.</span> <div>Returns structured prompt <code>messages</code> ready to insert into any AI chat host!</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-25">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Server Launch</span>
+            <h2 class="slide-title">Start the MCP Server</h2>
+            <p class="slide-subtitle">Launching STDIO Transport with <code>serveStdio()</code></p>
+          </div>
+          <span class="slide-tag">STDIO RUN &bull; SLIDE 25/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">src/server.js – Start STDIO Transport</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>void serveStdio(() =&gt; server);
+console.error(&quot;Company MCP Server is running&quot;);</code></pre>
+            </div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Terminal</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>npm start</code></pre>
+            </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="card">
+                <div class="card-title"><span class="icon">🚀</span> How STDIO Launch Works</div>
+                <p class="card-desc">Calling <code>serveStdio(() => server)</code> starts listening for JSON-RPC messages from an MCP client over standard input/output.</p>
+              </div>
+              <div class="alert-box alert-danger">
+                <span class="icon">🚨</span>
+                <span><strong>CRITICAL LOGGING RULE:</strong> Never use <code>console.log()</code> inside a STDIO MCP server! Standard output carries protocol traffic and <code>console.log()</code> will corrupt messages. Always log with <code>console.error()</code> (stderr)!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-26">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Testing &amp; Debugging</span>
+            <h2 class="slide-title">Test Using MCP Inspector</h2>
+            <p class="slide-subtitle">Interactive Developer UI for Listing &amp; Calling MCP Capabilities</p>
+          </div>
+          <span class="slide-tag">INSPECTOR &bull; SLIDE 26/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Terminal – Launch Inspector</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>npx @modelcontextprotocol/inspector node src/server.js</code></pre>
+            </div>
+              <div class="simulator-box">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <strong style="font-size: 0.76rem; color: var(--primary-deep);">⚡ Live Classroom MCP Tool Simulator</strong>
+                  <button class="sim-btn" id="btnRunMcpTool">Call Tool</button>
+                </div>
+                <div class="sim-input-row">
+                  <select id="mcpToolSelect" class="sim-input" style="max-width: 190px; font-family: var(--font-mono);">
+                    <option value="get_leave_balance">get_leave_balance</option>
+                    <option value="get_employee">get_employee</option>
+                    <option value="search_policy">search_policy</option>
+                    <option value="search_department">search_department</option>
+                  </select>
+                  <input type="text" id="mcpToolArg" class="sim-input" value="EMP101" placeholder="Argument (e.g. EMP101)">
+                </div>
+                <div class="sim-output-box" id="mcpToolOutput">Click "Call Tool" to test Company MCP Server output!</div>
+              </div>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🧪</span> What You Can Test in Inspector</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✓</span> <div><strong>Tools:</strong> List and run <code>search_policy</code>, <code>get_employee</code>, <code>get_leave_balance</code>, <code>search_department</code>.</div></li>
+                <li><span class="icon">✓</span> <div><strong>Resources:</strong> Read <code>company://policies/leave</code>.</div></li>
+                <li><span class="icon">✓</span> <div><strong>Prompts:</strong> Test <code>employee_summary</code> with <code>EMP101</code>.</div></li>
+              </ul>
+              <div class="alert-box alert-success" style="margin-top: auto;">
+                <span class="icon">▶</span>
+                <span><strong>Example Test:</strong> <code>get_leave_balance</code> with <code>{ "employeeId": "EMP101" }</code> returns <em>"Arun has 12 leave days remaining."</em></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-27">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Runtime Workflow</span>
+            <h2 class="slide-title">How the AI Agent Uses MCP</h2>
+            <p class="slide-subtitle">Tracing a Question from User Prompt to Tool Execution and Final Answer</p>
+          </div>
+          <span class="slide-tag">TOOL FLOW &bull; SLIDE 27/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-40-60">
+            <div class="arch-vertical">
+              <div class="arch-node"><strong>1. User Question</strong><span>"How many leave days does Arun have?"</span></div>
+              <div class="arch-v-arrow">&darr;</div>
+              <div class="arch-node"><strong>2. AI Agent / Host</strong><span>Understands intent &amp; picks tool</span></div>
+              <div class="arch-v-arrow">&darr;</div>
+              <div class="arch-node"><strong>3. MCP Client</strong><span>Sends call via JSON-RPC</span></div>
+              <div class="arch-v-arrow">&darr;</div>
+              <div class="arch-node" style="border-left-color: var(--accent-purple);"><strong>4. Company MCP Server</strong><span>Runs <code>get_leave_balance()</code></span></div>
+              <div class="arch-v-arrow">&darr;</div>
+              <div class="arch-node"><strong>5. HR Data / Database</strong><span>Finds EMP101 &rarr; 12 days</span></div>
+              <div class="arch-v-arrow">&darr;</div>
+              <div class="arch-node" style="border-left-color: var(--accent-green);"><strong>6. Tool Result &rarr; AI Agent</strong><span>Composes final answer!</span></div>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🔄</span> Step-by-Step Execution</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num">1</span><div class="step-content">User asks: <em>"How many leave days does Arun have?"</em></div></div>
+                <div class="step-item"><span class="step-num">2</span><div class="step-content">MCP Client discovers tools on the server; AI Agent selects <code>get_leave_balance</code>.</div></div>
+                <div class="step-item"><span class="step-num">3</span><div class="step-content">MCP Server validates Zod schema, executes handler against HR data, and returns text result.</div></div>
+                <div class="step-item"><span class="step-num">4</span><div class="step-content">AI Agent reads the tool result and writes a natural-language reply to the user!</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-28">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> System Architecture</span>
+            <h2 class="slide-title">Complete Company MCP Architecture</h2>
+            <p class="slide-subtitle">Full Component Overview Including React + Express Integration Pattern</p>
+          </div>
+          <span class="slide-tag">ARCHITECTURE &bull; SLIDE 28/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="agent-diagram">
+              <div class="agent-hub">AI Agent &rarr; MCP Client &rarr; Company MCP Server</div>
+              <div class="arch-v-arrow">&darr;</div>
+              <div class="agent-branches">
+                <div class="agent-branch-col">
+                  <span class="badge badge-concept">HR Tools</span>
+                  <div class="branch-step">Employee Data</div>
+                </div>
+                <div class="agent-branch-col">
+                  <span class="badge badge-tool">Resources</span>
+                  <div class="branch-step">Leave Policy Data</div>
+                </div>
+                <div class="agent-branch-col">
+                  <span class="badge badge-agent">Prompts</span>
+                  <div class="branch-step">Department Data</div>
+                </div>
+              </div>
+              <div style="width: 100%; margin-top: 6px; background: #FFFFFF; border: 1px solid #BFDBFE; border-radius: 8px; padding: 8px 10px; font-size: 0.72rem; text-align: center;">
+                <strong>React + Express Deployment Pattern:</strong><br>
+                <code>React Frontend</code> &rarr; <code>Express Backend</code> &rarr; <code>AI Agent</code> &rarr; <code>MCP Client</code> &rarr; <code>Company MCP Server (STDIO)</code>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">🧩</span> Component Responsibilities &amp; Boundary</div>
+              <table class="data-table">
+                <thead><tr><th>Component</th><th>Responsibility</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>AI Agent</strong></td><td>Understands questions &amp; decides what to call</td></tr>
+                  <tr><td><strong>MCP Client</strong></td><td>Communicates with MCP servers (runs in backend!)</td></tr>
+                  <tr><td><strong>MCP Server</strong></td><td>Exposes HR Tools, Resources &amp; Prompts</td></tr>
+                  <tr><td><strong>HR Data / DB</strong></td><td>Stores employee, policy &amp; department info</td></tr>
+                </tbody>
+              </table>
+              <div class="alert-box alert-danger" style="margin-top: auto;">
+                <span class="icon">🔒</span>
+                <span><strong>Browser Boundary:</strong> React <strong>never</strong> connects directly to a local STDIO MCP server! The MCP Client lives securely inside your Express/Node AI backend.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-29">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Full Synthesis</span>
+            <h2 class="slide-title">MCP vs API vs RAG vs Function Calling</h2>
+            <p class="slide-subtitle">How All Four AI Engineering Technologies Work Together in Harmony</p>
+          </div>
+          <span class="slide-tag">SYNTHESIS &bull; SLIDE 29/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="card card-accent">
+            <table class="data-table">
+              <thead><tr><th style="width: 26%;">Technology</th><th>Main Purpose in Modern AI Apps</th></tr></thead>
+              <tbody>
+                <tr><td><span class="badge badge-concept">API</span></td><td>Allows two software applications/services to communicate</td></tr>
+                <tr><td><span class="badge badge-tool">Function Calling</span></td><td>Allows an LLM to request execution of a structured function</td></tr>
+                <tr><td><span class="badge badge-warning">RAG</span></td><td>Retrieves relevant document chunks as context for an LLM</td></tr>
+                <tr><td><span class="badge badge-agent">MCP</span></td><td>Standardizes discovery &amp; communication between AI apps and external capabilities</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card card-blue">
+            <div class="card-title"><span class="icon">🤝</span> Example Company Assistant Combining All 4</div>
+            <div class="grid-2col" style="gap: 8px; margin-top: 4px;">
+              <div class="step-item" style="background: #FFFFFF;"><span class="step-num">1</span><div class="step-content"><strong>RAG:</strong> Searches company handbook documents for annual leave rules.</div></div>
+              <div class="step-item" style="background: #FFFFFF;"><span class="step-num">2</span><div class="step-content"><strong>Function Calling:</strong> LLM requests calling <code>get_leave_balance</code>.</div></div>
+              <div class="step-item" style="background: #FFFFFF;"><span class="step-num">3</span><div class="step-content"><strong>MCP:</strong> Standardizes connecting &amp; invoking the Company MCP Server.</div></div>
+              <div class="step-item" style="background: #FFFFFF;"><span class="step-num">4</span><div class="step-content"><strong>API:</strong> MCP Server internally calls an HR REST API or database!</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-30">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Review</span> Capstone &amp; Discussion</span>
+            <h2 class="slide-title">Final Project and Discussion</h2>
+            <p class="slide-subtitle">Company MCP Server Checklist &amp; Classroom Review Questions</p>
+          </div>
+          <span class="slide-tag">FINAL &bull; SLIDE 30/30</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-40-60">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🛠️</span> Student Build Checklist</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✓</span> <div><strong>4 Tools:</strong> <code>search_policy()</code>, <code>get_employee()</code>, <code>get_leave_balance()</code>, <code>search_department()</code>.</div></li>
+                <li><span class="icon">✓</span> <div><strong>Resources:</strong> Leave policy (<code>company://policies/leave</code>) &amp; handbook.</div></li>
+                <li><span class="icon">✓</span> <div><strong>Prompts:</strong> <code>employee_summary</code> &amp; policy explanation.</div></li>
+              </ul>
+              <div class="alert-box alert-success" style="margin-top: auto;">
+                <span class="icon">🎓</span>
+                <span><strong>Final Takeaway:</strong> MCP gives AI apps a standard bridge to external tools, resources, and prompts without repeating custom glue code!</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">💬</span> 12 Discussion Questions</div>
+              <div class="grid-2col" style="gap: 6px; margin-top: 4px;">
+                <ul class="bullet-list">
+                  <li><span class="icon">1.</span> <div>What is MCP?</div></li>
+                  <li><span class="icon">2.</span> <div>Why do we need MCP?</div></li>
+                  <li><span class="icon">3.</span> <div>What is an MCP Client?</div></li>
+                  <li><span class="icon">4.</span> <div>What is an MCP Server?</div></li>
+                  <li><span class="icon">5.</span> <div>What are MCP Tools?</div></li>
+                  <li><span class="icon">6.</span> <div>What are MCP Resources?</div></li>
+                </ul>
+                <ul class="bullet-list">
+                  <li><span class="icon">7.</span> <div>What are MCP Prompts?</div></li>
+                  <li><span class="icon">8.</span> <div>Difference between MCP and APIs?</div></li>
+                  <li><span class="icon">9.</span> <div>Difference between MCP &amp; Function Calling?</div></li>
+                  <li><span class="icon">10.</span> <div>Can MCP and RAG work together?</div></li>
+                  <li><span class="icon">11.</span> <div>Who executes an MCP tool?</div></li>
+                  <li><span class="icon">12.</span> <div>Why validate tool inputs with Zod?</div></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+    </main>
+
+    <!-- Bottom Navigation Footer -->
+    <footer class="pres-footer">
+      <div class="footer-nav">
+        <button class="btn-nav" id="prevBtn" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Previous
+        </button>
+        <select class="slide-select" id="slideSelect" aria-label="Jump to Slide"></select>
+        <button class="btn-nav" id="nextBtn">
+          Next
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+      <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">
+        Use <span style="font-family: var(--font-mono); color: var(--primary-blue);">&larr; / &rarr;</span> keys &bull; Press <span style="font-family: var(--font-mono); color: var(--primary-blue);">T</span> for Index
+      </div>
+    </footer>
+
+    <!-- Table of Contents Drawer Overlay -->
+    <div class="toc-overlay" id="tocOverlay"></div>
+    <div class="toc-drawer" id="tocDrawer">
+      <div class="toc-header">
+        <h3 class="toc-title">Table of Contents (30 Slides)</h3>
+        <button class="toc-close" id="tocClose">&times;</button>
+      </div>
+      <ul class="toc-list" id="tocList"></ul>
+    </div>
+
+    <!-- Keyboard Shortcuts Help Modal -->
+    <div class="modal-overlay" id="helpModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 class="modal-title">Keyboard Shortcuts</h3>
+          <button class="toc-close" id="helpClose">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="shortcut-row"><span>Next Slide</span><span class="shortcut-key">&rarr; or Space</span></div>
+          <div class="shortcut-row"><span>Previous Slide</span><span class="shortcut-key">&larr;</span></div>
+          <div class="shortcut-row"><span>First Slide</span><span class="shortcut-key">Home</span></div>
+          <div class="shortcut-row"><span>Last Slide</span><span class="shortcut-key">End</span></div>
+          <div class="shortcut-row"><span>Toggle Fullscreen</span><span class="shortcut-key">F</span></div>
+          <div class="shortcut-row"><span>Table of Contents</span><span class="shortcut-key">T</span></div>
+          <div class="shortcut-row"><span>Help Shortcuts</span><span class="shortcut-key">?</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notice -->
+    <div class="toast-notice" id="toastNotice">Code copied to clipboard!</div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
