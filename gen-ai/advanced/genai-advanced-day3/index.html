@@ -1,0 +1,2412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced AI/LLM – Day 3: LangChain.js &amp; LangGraph.js Fundamentals</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Top Presentation Header -->
+    <header class="pres-header">
+      <div class="brand-section">
+        <span class="brand-badge">Advanced AI/LLM &bull; Day 3</span>
+        <div class="pres-title">
+          LangChain.js &amp; LangGraph.js Fundamentals <span>&bull; PDF RAG &amp; Router Graph</span>
+        </div>
+      </div>
+      <div class="header-center">
+        <div class="slide-counter-badge" id="slideCounter">1 / 48</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-header" id="fullscreenBtn" title="Toggle Fullscreen (F)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+          Full
+        </button>
+        <button class="btn-header" id="tocBtn" title="Table of Contents (T)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          Index
+        </button>
+        <button class="btn-header" id="helpBtn" title="Keyboard Shortcuts (?)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          Help
+        </button>
+      </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="pres-progress-container">
+      <div class="pres-progress-bar" id="progressBar" style="width: 2.08%;"></div>
+    </div>
+
+    <!-- Main Slide Viewport -->
+    <main class="slide-viewport">
+
+      <section class="slide active" id="slide-1">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> LangChain.js Fundamentals</span>
+            <h2 class="slide-title">Learning Objectives</h2>
+            <p class="slide-subtitle">Advanced AI/LLM &ndash; Day 3: LangChain.js &amp; LangGraph.js Fundamentals</p>
+          </div>
+          <span class="slide-tag">DAY 3 &bull; SLIDE 1/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🎯</span> By the End of This Session, You Will Understand:</div>
+              <div class="grid-2col" style="gap: 8px; margin-top: 4px;">
+                <ul class="bullet-list">
+                  <li><span class="icon">1.</span> <div>What <strong>LangChain.js</strong> is &amp; why we use it.</div></li>
+                  <li><span class="icon">2.</span> <div><strong>Document loaders</strong> (<code>PDFLoader</code>).</div></li>
+                  <li><span class="icon">3.</span> <div><strong>Text splitters</strong> (<code>RecursiveCharacterTextSplitter</code>).</div></li>
+                  <li><span class="icon">4.</span> <div><strong>Embeddings</strong> &amp; <strong>Vector stores</strong> (ChromaDB).</div></li>
+                  <li><span class="icon">5.</span> <div><strong>Retrievers</strong> &amp; connecting an LLM (Groq).</div></li>
+                  <li><span class="icon">6.</span> <div>Building a complete <strong>PDF RAG Application</strong>.</div></li>
+                </ul>
+                <ul class="bullet-list">
+                  <li><span class="icon">7.</span> <div>What <strong>LangGraph.js</strong> is &amp; graph architecture.</div></li>
+                  <li><span class="icon">8.</span> <div><strong>Shared State</strong>, <strong>Nodes</strong> &amp; <strong>Edges</strong>.</div></li>
+                  <li><span class="icon">9.</span> <div><strong>Conditional edges</strong>, <code>START</code> &amp; <code>END</code>.</div></li>
+                  <li><span class="icon">10.</span> <div><strong>State transitions</strong> &amp; <strong>Checkpointing</strong>.</div></li>
+                  <li><span class="icon">11.</span> <div>Building an <strong>AI Router Graph</strong> workflow.</div></li>
+                </ul>
+              </div>
+              <div class="alert-box alert-success" style="margin-top: 6px;">
+                <span class="icon">🚀</span>
+                <span><strong>Two Hands-On Projects:</strong> Project 1 = LangChain.js PDF RAG App &bull; Project 2 = LangGraph.js AI Router Workflow!</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">🛠️</span> Day 3 Technology Stack</div>
+              <table class="data-table" style="margin-top: 4px;">
+                <thead><tr><th>Layer</th><th>Technology</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Runtime</strong></td><td>Node.js (JavaScript ES Modules)</td></tr>
+                  <tr><td><strong>RAG Framework</strong></td><td>LangChain.js</td></tr>
+                  <tr><td><strong>Workflow Graph</strong></td><td>LangGraph.js</td></tr>
+                  <tr><td><strong>Vector Store</strong></td><td>ChromaDB (localhost:8000)</td></tr>
+                  <tr><td><strong>Embeddings</strong></td><td>OpenAI Embeddings (<code>text-embedding-3-small</code>)</td></tr>
+                  <tr><td><strong>Chat LLM</strong></td><td>Groq LLM (<code>llama-3.3-70b-versatile</code>)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-2">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> LangChain.js</span>
+            <h2 class="slide-title">What Is LangChain.js?</h2>
+            <p class="slide-subtitle">A JavaScript Framework for Connecting LLMs, Documents, Vectors and Retrievers</p>
+          </div>
+          <span class="slide-tag">CONCEPT &bull; SLIDE 2/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="card card-blue">
+            <div class="card-title"><span class="icon">🔗</span> Reusable Building Blocks for LLM Applications</div>
+            <p class="card-desc"><strong>LangChain.js</strong> provides standardized JavaScript interfaces for connecting Document Loaders, Text Splitters, Embedding Models, Vector Databases, Retrievers, LLMs, and Tools.</p>
+          </div>
+
+          <div class="grid-2col">
+            <div class="card">
+              <div class="card-title"><span class="badge badge-danger">Without LangChain</span> Manual Glue Code</div>
+              <p class="card-desc">You have to manually parse PDFs, write custom chunk loops, manage vector store adapters, format embeddings, and wire each provider SDK separately.</p>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-agent">With LangChain</span> Unified Interfaces</div>
+              <p class="card-desc">Swap components cleanly using standard methods like <code>.load()</code>, <code>.splitDocuments()</code>, <code>.addDocuments()</code>, and <code>.invoke()</code>!</p>
+              <div class="alert-box alert-info" style="margin-top: auto;">
+                <span class="icon">📄</span>
+                <span><strong>Example:</strong> Load a company PDF, split it into chunks, embed them, and save into ChromaDB in just a few readable lines.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-3">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Motivation</span>
+            <h2 class="slide-title">Why Do We Need LangChain.js?</h2>
+            <p class="slide-subtitle">Reducing Repetitive Boilerplate When Building Real-World AI Pipelines</p>
+          </div>
+          <span class="slide-tag">WHY LANGCHAIN &bull; SLIDE 3/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📋</span> The 8 Steps Needed to Build a PDF Chatbot</div>
+              <div class="grid-2col" style="gap: 6px; margin-top: 4px;">
+                <div class="step-item"><span class="step-num">1</span><div class="step-content">Read a PDF file</div></div>
+                <div class="step-item"><span class="step-num">2</span><div class="step-content">Extract raw text</div></div>
+                <div class="step-item"><span class="step-num">3</span><div class="step-content">Split text into chunks</div></div>
+                <div class="step-item"><span class="step-num">4</span><div class="step-content">Generate embeddings</div></div>
+                <div class="step-item"><span class="step-num">5</span><div class="step-content">Store vectors in ChromaDB</div></div>
+                <div class="step-item"><span class="step-num">6</span><div class="step-content">Search relevant content</div></div>
+                <div class="step-item"><span class="step-num">7</span><div class="step-content">Pass context to LLM</div></div>
+                <div class="step-item"><span class="step-num">8</span><div class="step-content">Generate grounded answer</div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">💡</span> How LangChain Helps</div>
+              <p class="card-desc">Writing and connecting all 8 steps completely from scratch takes significant boilerplate code.</p>
+              <div class="alert-box alert-warning" style="margin-top: auto;">
+                <span class="icon">📌</span>
+                <span><strong>Important Distinction:</strong> LangChain does <strong>not</strong> replace Node.js, ChromaDB, or the LLM provider &mdash; it provides clean abstractions to connect them together!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-4">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Architecture</span>
+            <h2 class="slide-title">Main LangChain Components</h2>
+            <p class="slide-subtitle">Core Abstractions and End-to-End PDF RAG Workflow</p>
+          </div>
+          <span class="slide-tag">COMPONENTS &bull; SLIDE 4/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="card">
+            <table class="data-table">
+              <thead><tr><th>Component</th><th>Responsibility</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Document Loader</strong></td><td>Reads external files (PDF, TXT, CSV, Web) into <code>Document</code> objects</td></tr>
+                <tr><td><strong>Text Splitter</strong></td><td>Divides large text into smaller overlapping chunks</td></tr>
+                <tr><td><strong>Embeddings</strong></td><td>Converts text chunks &amp; queries into numerical vectors</td></tr>
+                <tr><td><strong>Vector Store</strong></td><td>Stores and searches vectors (ChromaDB)</td></tr>
+                <tr><td><strong>Retriever</strong></td><td>Standard interface to fetch top-K relevant documents</td></tr>
+                <tr><td><strong>LLM</strong></td><td>Generates natural-language answers from retrieved context</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card card-blue">
+            <div class="card-title"><span class="icon">🔄</span> Overall LangChain RAG Workflow</div>
+            <div class="wf-pipeline" style="background: #FFFFFF; margin-top: 4px;">
+              <div class="wf-step"><span class="wf-step-title">PDF</span></div><div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-title">Loader</span></div><div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-title">Splitter</span></div><div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-title">Embeddings</span></div><div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-title">ChromaDB</span></div><div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-title">Retriever</span></div><div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-title">LLM</span></div><div class="wf-arrow">&rarr;</div>
+              <div class="wf-step" style="border-color: var(--accent-green);"><span class="wf-step-title">Answer</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-5">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Step 1: Load</span>
+            <h2 class="slide-title">What Is a Document Loader?</h2>
+            <p class="slide-subtitle">Converting PDFs, Text, CSVs and Web Pages into LangChain <code>Document</code> Objects</p>
+          </div>
+          <span class="slide-tag">PDFLoader &bull; SLIDE 5/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Example: PDFLoader</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>import { PDFLoader } from &quot;@langchain/community/document_loaders/fs/pdf&quot;;
+
+const loader = new PDFLoader(&quot;./documents/company.pdf&quot;);
+const documents = await loader.load();
+
+console.log(documents);</code></pre>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📄</span> What Does a Loader Produce?</div>
+              <p class="card-desc"><code>loader.load()</code> reads the file (using <code>pdf-parse</code> in Node.js) and returns an array of <code>Document</code> objects.</p>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num">1</span><div class="step-content"><code>pageContent</code>: Extracted plain text from each PDF page.</div></div>
+                <div class="step-item"><span class="step-num">2</span><div class="step-content"><code>metadata</code>: Useful source path and page numbers!</div></div>
+              </div>
+              <div class="alert-box alert-info" style="margin-top: auto;">
+                <span class="icon">💡</span>
+                <span><strong>Other Loaders:</strong> Text files, CSVs, Word docs, and websites all output the exact same <code>Document</code> format!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-6">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Practical</span>
+            <h2 class="slide-title">Practical: Inspect Loaded Documents</h2>
+            <p class="slide-subtitle">Exploring <code>pageContent</code> and Page-Level <code>metadata</code></p>
+          </div>
+          <span class="slide-tag">INSPECT &bull; SLIDE 6/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Inspect Loaded Documents</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>const documents = await loader.load();
+
+console.log(&quot;Total pages:&quot;, documents.length);
+console.log(documents[0].pageContent);
+console.log(documents[0].metadata);</code></pre>
+            </div>
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Possible Output</div>
+              <div class="output-content">Total pages: 10
+Company Leave Policy
+Employees receive 20 annual leave days...
+{
+  source: &quot;./documents/company.pdf&quot;,
+  pdf: { version: &quot;1.7&quot;, info: {} },
+  loc: { pageNumber: 1 }
+}</div>
+            </div>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🏷️</span> Why Is Metadata So Useful?</div>
+              <p class="card-desc">Every loaded page keeps track of where it came from (<code>source</code> and <code>loc.pageNumber</code>).</p>
+              <div class="alert-box alert-success" style="margin-top: auto;">
+                <span class="icon">✓</span>
+                <span><strong>Citations Ready:</strong> Later, when ChromaDB retrieves a chunk, we can tell the user the exact PDF filename and page number!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-7">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Step 2: Split</span>
+            <h2 class="slide-title">What Is a Text Splitter?</h2>
+            <p class="slide-subtitle">Dividing Long PDF Pages into Focused, Searchable Chunks</p>
+          </div>
+          <span class="slide-tag">SPLITTER &bull; SLIDE 7/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card">
+              <div class="card-title"><span class="icon">✂️</span> Why Do We Need Chunking?</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✓</span> <div>Entire PDFs easily exceed LLM context limits.</div></li>
+                <li><span class="icon">✓</span> <div>Smaller focused chunks match semantic queries accurately.</div></li>
+                <li><span class="icon">✓</span> <div>Sends <em>only</em> relevant paragraphs instead of whole documents.</div></li>
+                <li><span class="icon">✓</span> <div>Significantly improves retrieval precision &amp; lowers cost.</div></li>
+              </ul>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📄</span> Splitting Example</div>
+              <p class="card-desc"><strong>Original Document:</strong> "Company leave policy contains several pages of information..."</p>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num">1</span><div class="step-content"><strong>Chunk 1:</strong> Leave eligibility rules.</div></div>
+                <div class="step-item"><span class="step-num">2</span><div class="step-content"><strong>Chunk 2:</strong> Annual leave days count.</div></div>
+                <div class="step-item"><span class="step-num">3</span><div class="step-content"><strong>Chunk 3:</strong> Leave application process.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-8">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Practical</span>
+            <h2 class="slide-title">Practical: RecursiveCharacterTextSplitter</h2>
+            <p class="slide-subtitle">Splitting Documents While Preserving Context Overlap &amp; Page Metadata</p>
+          </div>
+          <span class="slide-tag">TextSplitter &bull; SLIDE 8/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">services/ingestionService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>import { RecursiveCharacterTextSplitter } from &quot;@langchain/textsplitters&quot;;
+
+const splitter = new RecursiveCharacterTextSplitter({
+  chunkSize: 1000,
+  chunkOverlap: 200
+});
+
+const chunks = await splitter.splitDocuments(documents);
+console.log(&quot;Total chunks:&quot;, chunks.length);</code></pre>
+            </div>
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Overlap Range Example</div>
+              <div class="output-content">Chunk 1: Chars 1–1000 | Chunk 2: Chars 801–1800 | Chunk 3: Chars 1601–2600</div>
+            </div>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📝</span> Line Explanations</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">&bull;</span> <div><code>chunkSize: 1000</code>: Target maximum characters per chunk.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>chunkOverlap: 200</code>: Repeated characters between adjacent chunks so sentences aren't sliced awkwardly.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>splitDocuments()</code>: Splits every <code>Document</code> while keeping its original <code>metadata</code> intact!</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-9">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Step 3: Embed</span>
+            <h2 class="slide-title">What Are Embeddings?</h2>
+            <p class="slide-subtitle">Converting Text Chunks &amp; Questions into Semantic Numerical Vectors</p>
+          </div>
+          <span class="slide-tag">EMBEDDINGS &bull; SLIDE 9/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🔢</span> Text &rarr; Embedding Vector</div>
+              <div class="arch-vertical" style="margin-top: 4px;">
+                <div class="arch-node"><strong>Input Text</strong><span>"Company leave policy"</span></div>
+                <div class="arch-v-arrow">&darr; Embedding Model</div>
+                <div class="arch-node"><strong>Vector Array</strong><span>[0.12, 0.87, 0.34, 0.65, ...]</span></div>
+              </div>
+              <div class="alert-box alert-warning" style="margin-top: 6px;">
+                <span class="icon">📌</span>
+                <span><strong>Important:</strong> Embeddings are not final answers &mdash; they are mathematical coordinates used for similarity retrieval!</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">💡</span> Why Useful for RAG?</div>
+              <div class="step-item"><span class="step-num">Q</span><div class="step-content"><strong>Question:</strong> "How many days can employees take off?"</div></div>
+              <div class="step-item"><span class="step-num">D</span><div class="step-content"><strong>Document:</strong> "Employees receive 20 annual leave days."</div></div>
+              <p class="card-desc" style="margin-top: 6px;">Different exact words, closely related meaning &mdash; vector similarity connects them cleanly!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-10">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Practical</span>
+            <h2 class="slide-title">Practical: Create an Embedding Model</h2>
+            <p class="slide-subtitle">Using <code>@langchain/openai</code> with <code>text-embedding-3-small</code></p>
+          </div>
+          <span class="slide-tag">OpenAIEmbeddings &bull; SLIDE 10/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">OpenAI Embeddings Setup</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>import { OpenAIEmbeddings } from &quot;@langchain/openai&quot;;
+
+const embeddings = new OpenAIEmbeddings({
+  model: &quot;text-embedding-3-small&quot;
+});
+
+const vector = await embeddings.embedQuery(&quot;What is the leave policy?&quot;);
+console.log(vector);</code></pre>
+            </div>
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Expected Output</div>
+              <div class="output-content">[ -0.0124, 0.0451, -0.0298, ... ] (1536 numerical values)</div>
+            </div>
+            </div>
+            <div class="card">
+              <div class="card-title"><span class="icon">🔑</span> Important Provider Separation</div>
+              <p class="card-desc"><code>embedQuery()</code> turns a user's question string into an embedding vector array.</p>
+              <div class="alert-box alert-danger" style="margin-top: auto;">
+                <span class="icon">⚠️</span>
+                <span><strong>Two API Keys Required:</strong> Groq chat models and embedding models are separate services here! We use <strong>OpenAI</strong> (<code>OPENAI_API_KEY</code>) for embeddings and <strong>Groq</strong> (<code>GROQ_API_KEY</code>) for chat generation.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-11">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Step 4: Store</span>
+            <h2 class="slide-title">What Is a Vector Store?</h2>
+            <p class="slide-subtitle">Persisting Embeddings, Original Chunks, and Metadata for Similarity Search</p>
+          </div>
+          <span class="slide-tag">CHROMADB &bull; SLIDE 11/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🗄️</span> What ChromaDB Does for Us</div>
+              <p class="card-desc">Popular vector stores include ChromaDB, Pinecone, FAISS, and Weaviate. Today we use <strong>ChromaDB</strong>:</p>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✓</span> <div>Stores document chunks &amp; metadata.</div></li>
+                <li><span class="icon">✓</span> <div>Stores corresponding embedding vectors.</div></li>
+                <li><span class="icon">✓</span> <div>Runs fast similarity searches across thousands of vectors.</div></li>
+                <li><span class="icon">✓</span> <div>Returns matching <code>Document</code> chunks cleanly.</div></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">🔄</span> Vector Storage &amp; Search Flow</div>
+              <div class="arch-vertical" style="margin-top: 4px;">
+                <div class="arch-node"><strong>Document Chunks</strong><span>Text + Metadata</span></div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="arch-node"><strong>Embedding Model</strong><span>OpenAI text-embedding-3-small</span></div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="arch-node" style="border-left-color: var(--accent-purple);"><strong>ChromaDB</strong><span>Stores &amp; indexes vectors</span></div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="arch-node" style="border-left-color: var(--accent-green);"><strong>Similarity Search</strong><span>Finds nearest matches</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-12">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Practical</span>
+            <h2 class="slide-title">Practical: Connect LangChain with ChromaDB</h2>
+            <p class="slide-subtitle">Connecting <code>@langchain/community/vectorstores/chroma</code> to Local Server</p>
+          </div>
+          <span class="slide-tag">Chroma &bull; SLIDE 12/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Terminal – Install Integration</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>npm install @langchain/community chromadb</code></pre>
+            </div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">config/vectorStore.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>import { Chroma } from &quot;@langchain/community/vectorstores/chroma&quot;;
+
+const vectorStore = new Chroma(
+  embeddings,
+  {
+    collectionName: &quot;company_documents&quot;,
+    host: &quot;localhost&quot;,
+    port: 8000
+  }
+);</code></pre>
+            </div>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📝</span> Configuration Explained</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">&bull;</span> <div><code>embeddings</code>: The <code>OpenAIEmbeddings</code> instance used automatically when storing or searching.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>collectionName: "company_documents"</code>: Collection in ChromaDB.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>host: "localhost", port: 8000</code>: Connects to running Chroma server.</div></li>
+              </ul>
+              <div class="alert-box alert-warning" style="margin-top: auto;">
+                <span class="icon">⚠️</span>
+                <span>ChromaDB must be started separately first:<br><code>chroma run --host localhost --port 8000 --path ./chroma_data</code></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-13">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Indexing</span>
+            <h2 class="slide-title">Store Document Chunks</h2>
+            <p class="slide-subtitle">Automatic Embedding Generation &amp; Insertion via <code>addDocuments()</code></p>
+          </div>
+          <span class="slide-tag">addDocuments() &bull; SLIDE 13/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Add Chunks to ChromaDB</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>await vectorStore.addDocuments(chunks);
+console.log(&quot;Documents stored successfully&quot;);</code></pre>
+            </div>
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Expected Output</div>
+              <div class="output-content">Documents stored successfully</div>
+            </div>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">⚙️</span> What Happens Internally?</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num">1</span><div class="step-content">LangChain receives your <code>chunks</code> array.</div></div>
+                <div class="step-item"><span class="step-num">2</span><div class="step-content">Calls configured <code>OpenAIEmbeddings</code> to embed every chunk automatically.</div></div>
+                <div class="step-item"><span class="step-num">3</span><div class="step-content">Sends text, page metadata &amp; vectors over HTTP to ChromaDB!</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-14">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Step 5: Retrieve</span>
+            <h2 class="slide-title">What Is a Retriever?</h2>
+            <p class="slide-subtitle">Providing a Clean Standard Interface for Fetching Relevant Context</p>
+          </div>
+          <span class="slide-tag">RETRIEVER &bull; SLIDE 14/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🔍</span> Retriever in Action</div>
+              <p class="card-desc">A <strong>Retriever</strong> accepts a question string and uses the vector store to return the top relevant documents.</p>
+              <div class="step-item" style="margin-top: 4px;">
+                <span class="step-num">Q</span>
+                <div class="step-content">"What is the annual leave policy?"</div>
+              </div>
+              <p class="card-desc" style="margin-top: 6px;"><strong>Retriever Returns:</strong> Leave eligibility, annual leave days, leave application process.</p>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">⚖️</span> Vector Store vs Retriever</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num">V</span><div class="step-content"><strong>Vector Store:</strong> Responsible for storing embeddings and executing database math.</div></div>
+                <div class="step-item"><span class="step-num" style="background: var(--accent-purple);">R</span><div class="step-content"><strong>Retriever:</strong> High-level LangChain interface exposing <code>.invoke(question)</code> cleanly to chains and graphs!</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-15">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Practical</span>
+            <h2 class="slide-title">Practical: Create a Retriever</h2>
+            <p class="slide-subtitle">Querying Top-K Documents with <code>vectorStore.asRetriever({ k: 3 })</code></p>
+          </div>
+          <span class="slide-tag">asRetriever() &bull; SLIDE 15/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">services/retrievalService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>const retriever = vectorStore.asRetriever({
+  k: 3
+});
+
+const results = await retriever.invoke(&quot;What is the annual leave policy?&quot;);
+console.log(results);</code></pre>
+            </div>
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Expected Result</div>
+              <div class="output-content">[ Document { pageContent: &#x27;Employees receive 20 annual leave days...&#x27;, metadata: { loc: { pageNumber: 1 } } }, ... ]</div>
+            </div>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📝</span> Explanation</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">&bull;</span> <div><code>asRetriever({ k: 3 })</code> wraps ChromaDB and limits search results to the top 3 matches.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>retriever.invoke(question)</code> embeds the question and fetches matching <code>Document</code> objects + metadata.</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-16">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Step 6: Generate</span>
+            <h2 class="slide-title">What Is an LLM Integration?</h2>
+            <p class="slide-subtitle">Connecting Groq's Fast Llama Chat Model via <code>@langchain/groq</code></p>
+          </div>
+          <span class="slide-tag">ChatGroq &bull; SLIDE 16/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Groq Chat Model via LangChain</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>import { ChatGroq } from &quot;@langchain/groq&quot;;
+
+const model = new ChatGroq({
+  model: &quot;llama-3.3-70b-versatile&quot;,
+  temperature: 0.2
+});</code></pre>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🤖</span> Configuration Explained</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">&bull;</span> <div><code>ChatGroq</code>: LangChain wrapper reading <code>GROQ_API_KEY</code> automatically from <code>.env</code>.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>model: "llama-3.3-70b-versatile"</code>: Fast, capable Groq-hosted model.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>temperature: 0.2</code>: Keeps responses grounded and deterministic rather than creative.</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-17">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Practical</span>
+            <h2 class="slide-title">Practical: Generate a RAG Answer</h2>
+            <p class="slide-subtitle">Combining <code>retriever.invoke()</code> and <code>model.invoke()</code></p>
+          </div>
+          <span class="slide-tag">RAG ANSWER &bull; SLIDE 17/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">End-to-End LangChain RAG Call</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>const question = &quot;How many annual leave days are available?&quot;;
+const documents = await retriever.invoke(question);
+
+const context = documents
+  .map(doc =&gt; doc.pageContent)
+  .join(&quot;\n\n&quot;);
+
+const response = await model.invoke(`
+Answer using only the context below.
+
+Context:
+${context}
+
+Question:
+${question}
+`);
+
+console.log(response.content);</code></pre>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="card">
+                <div class="card-title"><span class="icon">⚙️</span> What Happens?</div>
+                <ul class="bullet-list">
+                  <li><span class="icon">1.</span> <div>Retriever queries ChromaDB for relevant chunks.</div></li>
+                  <li><span class="icon">2.</span> <div><code>.map(doc => doc.pageContent).join(...)</code> builds a clean text context.</div></li>
+                  <li><span class="icon">3.</span> <div><code>model.invoke()</code> sends context + question to Groq and returns <code>response.content</code>.</div></li>
+                </ul>
+              </div>
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Possible Output</div>
+              <div class="output-content">Employees receive 20 annual leave days.</div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-18">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 1</span> Architecture</span>
+            <h2 class="slide-title">Complete LangChain RAG Architecture</h2>
+            <p class="slide-subtitle">Connecting Ingestion and Retrieval Flows Inside LangChain.js</p>
+          </div>
+          <span class="slide-tag">ARCHITECTURE &bull; SLIDE 18/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-concept">Offline / Upload</span> Ingestion Pipeline</div>
+              <div class="arch-vertical" style="margin-top: 4px;">
+                <div class="arch-node"><strong>PDF Document</strong><span>company-policy.pdf</span></div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="arch-node"><strong>PDFLoader</strong><span>Extracts text &amp; page metadata</span></div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="arch-node"><strong>RecursiveCharacterTextSplitter</strong><span>chunkSize: 1000, overlap: 200</span></div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="arch-node"><strong>OpenAI Embeddings</strong><span>text-embedding-3-small</span></div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="arch-node" style="border-left-color: var(--accent-green);"><strong>ChromaDB Vector Store</strong><span>Stored on localhost:8000</span></div>
+              </div>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-agent">Live Request</span> Query &amp; Generation Pipeline</div>
+              <div class="arch-vertical" style="margin-top: 4px;">
+                <div class="arch-node"><strong>User Question</strong><span>Sent to Express API</span></div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="arch-node"><strong>Retriever (k: 3)</strong><span>Queries ChromaDB</span></div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="arch-node"><strong>Relevant Context</strong><span>Merged pageContent + metadata</span></div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="arch-node"><strong>ChatGroq LLM</strong><span>llama-3.3-70b-versatile</span></div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="arch-node" style="border-left-color: var(--accent-green);"><strong>Final Answer + Citations</strong><span>Returned to user</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-19">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Project 1: PDF RAG Application</span>
+            <h2 class="slide-title">Project Introduction</h2>
+            <p class="slide-subtitle">Company PDF Assistant Powered by LangChain.js, ChromaDB &amp; Groq</p>
+          </div>
+          <span class="slide-tag">PROJECT 1 &bull; SLIDE 19/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📄</span> What Our App Does</div>
+              <p class="card-desc">Users ask natural-language questions about an internal company manual (<code>documents/company-policy.pdf</code>):</p>
+              <div class="chat-mockup" style="margin-top: 4px;">
+                <div class="chat-msg user">What is the leave policy?</div>
+                <div class="chat-msg user">How many annual leave days are available?</div>
+                <div class="chat-msg user">What is the work-from-home policy?</div>
+                <div class="chat-msg user">Who can approve leave?</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">⚙️</span> Core Responsibilities</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num">1</span><div class="step-content">Load PDF documents using <code>PDFLoader</code>.</div></div>
+                <div class="step-item"><span class="step-num">2</span><div class="step-content">Split text into overlapping chunks.</div></div>
+                <div class="step-item"><span class="step-num">3</span><div class="step-content">Generate embeddings via OpenAI &amp; store in ChromaDB.</div></div>
+                <div class="step-item"><span class="step-num">4</span><div class="step-content">Retrieve relevant chunks via Express <code>/api/chat</code>.</div></div>
+                <div class="step-item"><span class="step-num">5</span><div class="step-content">Generate grounded answers + citations via Groq!</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-20">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Project Architecture</span>
+            <h2 class="slide-title">Project Folder Structure</h2>
+            <p class="slide-subtitle">Clean Separation of Configuration, Services, and Express Routes</p>
+          </div>
+          <span class="slide-tag">STRUCTURE &bull; SLIDE 20/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-40-60">
+            <div class="tree-panel" style="font-size: 0.72rem;">langchain-rag-app/
+├── documents/
+│   └── company-policy.pdf    <span class="tree-tag tag-cfg">PDF Data</span>
+├── src/
+│   ├── config/
+│   │   └── vectorStore.js    <span class="tree-tag tag-cfg">Config</span>
+│   ├── services/ <span class="tree-tag tag-svc">Services</span>
+│   │   ├── ingestionService.js
+│   │   ├── retrievalService.js
+│   │   └── llmService.js
+│   ├── routes/
+│   │   └── chatRoutes.js     <span class="tree-tag tag-rte">API</span>
+│   ├── app.js
+│   └── server.js
+├── .env
+└── package.json</div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📁</span> File Responsibilities</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">&bull;</span> <div><code>vectorStore.js</code>: Initializes OpenAI embeddings + ChromaDB connection once.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>ingestionService.js</code>: Loads PDF, splits chunks, stores in Chroma.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>retrievalService.js</code>: Fetches top-3 documents for a question.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>llmService.js</code>: Builds prompt context and queries Groq LLM.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>chatRoutes.js</code>: Handles HTTP POST requests &amp; returns JSON answers.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>app.js</code> &amp; <code>server.js</code>: Express middleware &amp; server startup.</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-21">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Setup</span>
+            <h2 class="slide-title">Install Project Dependencies</h2>
+            <p class="slide-subtitle">Required LangChain Packages, ES Modules, and Environment Keys</p>
+          </div>
+          <span class="slide-tag">DEPENDENCIES &bull; SLIDE 21/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Terminal – Install Dependencies</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>npm init -y
+npm install express cors dotenv
+npm install @langchain/core @langchain/community @langchain/textsplitters
+npm install @langchain/openai @langchain/groq
+npm install chromadb pdf-parse</code></pre>
+            </div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">.env & package.json</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>// package.json
+{ &quot;type&quot;: &quot;module&quot;, &quot;scripts&quot;: { &quot;start&quot;: &quot;node src/server.js&quot; } }
+
+// .env (NEVER expose in frontend!)
+OPENAI_API_KEY=your_openai_key
+GROQ_API_KEY=your_groq_key</code></pre>
+            </div>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🔐</span> Important Setup Reminders</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✓</span> <div>Keep <code>.env</code> in <code>.gitignore</code> &amp; never send API keys to React.</div></li>
+                <li><span class="icon">✓</span> <div><code>pdf-parse</code> is required by Node.js <code>PDFLoader</code>.</div></li>
+                <li><span class="icon">✓</span> <div>Ensure ChromaDB is running separately on port 8000!</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-22">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Practical Code</span>
+            <h2 class="slide-title">Practical: Document Ingestion Service</h2>
+            <p class="slide-subtitle">Loading, Splitting, and Indexing PDFs in <code>services/ingestionService.js</code></p>
+          </div>
+          <span class="slide-tag">ingestionService.js &bull; SLIDE 22/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">src/services/ingestionService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>import { PDFLoader } from &quot;@langchain/community/document_loaders/fs/pdf&quot;;
+import { RecursiveCharacterTextSplitter } from &quot;@langchain/textsplitters&quot;;
+import { vectorStore } from &quot;../config/vectorStore.js&quot;;
+
+export async function ingestPDF(filePath) {
+  const loader = new PDFLoader(filePath);
+  const documents = await loader.load();
+
+  const splitter = new RecursiveCharacterTextSplitter({
+    chunkSize: 1000,
+    chunkOverlap: 200
+  });
+
+  const chunks = await splitter.splitDocuments(documents);
+  await vectorStore.addDocuments(chunks);
+
+  return chunks.length;
+}</code></pre>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">⚙️</span> Step-by-Step</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num">1</span><div class="step-content">Load PDF pages into <code>Document</code> objects.</div></div>
+                <div class="step-item"><span class="step-num">2</span><div class="step-content">Split pages into 1000-char overlapping chunks.</div></div>
+                <div class="step-item"><span class="step-num">3</span><div class="step-content">Embed &amp; store chunks inside ChromaDB.</div></div>
+                <div class="step-item"><span class="step-num">4</span><div class="step-content">Return total indexed chunk count.</div></div>
+              </div>
+              <div class="alert-box alert-warning" style="margin-top: auto;">
+                <span class="icon">📌</span>
+                <span><strong>Best Practice:</strong> Index each PDF once on upload/startup &mdash; avoid re-indexing on every user question!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-23">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Practical Code</span>
+            <h2 class="slide-title">Practical: Vector Store Configuration</h2>
+            <p class="slide-subtitle">Centralizing Embeddings &amp; ChromaDB Connection in <code>config/vectorStore.js</code></p>
+          </div>
+          <span class="slide-tag">vectorStore.js &bull; SLIDE 23/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">src/config/vectorStore.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>import { OpenAIEmbeddings } from &quot;@langchain/openai&quot;;
+import { Chroma } from &quot;@langchain/community/vectorstores/chroma&quot;;
+
+const embeddings = new OpenAIEmbeddings({
+  model: &quot;text-embedding-3-small&quot;
+});
+
+export const vectorStore = new Chroma(
+  embeddings,
+  {
+    collectionName: &quot;company_documents&quot;,
+    host: &quot;localhost&quot;,
+    port: 8000
+  }
+);</code></pre>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🔌</span> Why Separate This File?</div>
+              <p class="card-desc">By creating the embedding model and ChromaDB client once in <code>config/vectorStore.js</code>, both <code>ingestionService.js</code> and <code>retrievalService.js</code> cleanly import the exact same shared <code>vectorStore</code> instance!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-24">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Practical Code</span>
+            <h2 class="slide-title">Practical: Retrieval Service</h2>
+            <p class="slide-subtitle">Encapsulating Vector Similarity Search in <code>services/retrievalService.js</code></p>
+          </div>
+          <span class="slide-tag">retrievalService.js &bull; SLIDE 24/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">src/services/retrievalService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>import { vectorStore } from &quot;../config/vectorStore.js&quot;;
+
+const retriever = vectorStore.asRetriever({ k: 3 });
+
+export async function retrieveDocuments(question) {
+  return await retriever.invoke(question);
+}</code></pre>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🔍</span> What This Function Does</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">1.</span> <div>Receives the employee's <code>question</code>.</div></li>
+                <li><span class="icon">2.</span> <div>Embeds it &amp; queries ChromaDB via <code>retriever.invoke()</code>.</div></li>
+                <li><span class="icon">3.</span> <div>Returns the top <strong>3 most relevant</strong> Document objects + page metadata.</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-25">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Practical Code</span>
+            <h2 class="slide-title">Practical: LLM Answer Service</h2>
+            <p class="slide-subtitle">Prompting Groq Safely with Retrieved Context in <code>services/llmService.js</code></p>
+          </div>
+          <span class="slide-tag">llmService.js &bull; SLIDE 25/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">src/services/llmService.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>import { ChatGroq } from &quot;@langchain/groq&quot;;
+
+const model = new ChatGroq({
+  model: &quot;llama-3.3-70b-versatile&quot;,
+  temperature: 0.2
+});
+
+export async function generateAnswer(question, documents) {
+  const context = documents
+    .map(doc =&gt; doc.pageContent)
+    .join(&quot;\n\n&quot;);
+
+  const response = await model.invoke(`
+    Answer using only the provided context.
+    If the answer is not available, say you could not find it.
+
+    Context:
+    ${context}
+
+    Question:
+    ${question}
+  `);
+
+  return response.content;
+}</code></pre>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🧠</span> What This Function Does</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">1.</span> <div>Joins retrieved <code>pageContent</code> strings into one context block.</div></li>
+                <li><span class="icon">2.</span> <div>Instructs Groq to rely strictly on provided context.</div></li>
+                <li><span class="icon">3.</span> <div>Returns <code>response.content</code> cleanly back to the Express route.</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-26">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Express Endpoint</span>
+            <h2 class="slide-title">Practical: Connect the Services</h2>
+            <p class="slide-subtitle">Wiring Retrieval, LLM Generation, and Citations in <code>routes/chatRoutes.js</code></p>
+          </div>
+          <span class="slide-tag">chatRoutes.js &bull; SLIDE 26/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">src/routes/chatRoutes.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>import express from &quot;express&quot;;
+import { retrieveDocuments } from &quot;../services/retrievalService.js&quot;;
+import { generateAnswer } from &quot;../services/llmService.js&quot;;
+
+const router = express.Router();
+
+router.post(&quot;/&quot;, async (req, res, next) =&gt; {
+  try {
+    const { question } = req.body;
+    if (typeof question !== &quot;string&quot; || !question.trim()) {
+      return res.status(400).json({ message: &quot;Question is required&quot; });
+    }
+
+    const documents = await retrieveDocuments(question);
+    if (documents.length === 0) {
+      return res.json({ answer: &quot;No relevant information found.&quot;, sources: [] });
+    }
+
+    const answer = await generateAnswer(question, documents);
+    res.json({ answer, sources: documents.map(doc =&gt; doc.metadata) });
+  } catch (error) {
+    next(error);
+  }
+});
+
+export default router;</code></pre>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="card card-accent">
+                <div class="card-title"><span class="icon">🌐</span> API Handler Responsibilities</div>
+                <ul class="bullet-list">
+                  <li><span class="icon">&bull;</span> <div>Validates non-empty string input.</div></li>
+                  <li><span class="icon">&bull;</span> <div>Handles empty retrieval safely.</div></li>
+                  <li><span class="icon">&bull;</span> <div>Returns <code>answer</code> + real page-number <code>sources</code>.</div></li>
+                </ul>
+              </div>
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Example Request & Response JSON</div>
+              <div class="output-content">POST Request: { &quot;question&quot;: &quot;How many annual leave days are available?&quot; }
+Response:     { &quot;answer&quot;: &quot;Employees receive 20 annual leave days.&quot;, &quot;sources&quot;: [{ &quot;loc&quot;: { &quot;pageNumber&quot;: 1 } }] }</div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-27">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 2</span> Project 1 Summary</span>
+            <h2 class="slide-title">Complete Project Flow</h2>
+            <p class="slide-subtitle">Separating Document Ingestion from Real-Time Question Answering</p>
+          </div>
+          <span class="slide-tag">SUMMARY &bull; SLIDE 27/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="card card-accent">
+            <div class="card-title"><span class="badge badge-concept">Phase 1 (Once on Upload / Init)</span> Document Ingestion</div>
+            <div class="wf-pipeline" style="margin-top: 4px;">
+              <div class="wf-step"><span class="wf-step-title">PDF</span></div><div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-title">PDFLoader</span></div><div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-title">Splitter</span></div><div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-title">Embeddings</span></div><div class="wf-arrow">&rarr;</div>
+              <div class="wf-step" style="border-color: var(--accent-green);"><span class="wf-step-title">ChromaDB</span></div>
+            </div>
+          </div>
+
+          <div class="card card-accent">
+            <div class="card-title"><span class="badge badge-agent">Phase 2 (Every User Chat)</span> Question Answering</div>
+            <div class="wf-pipeline" style="margin-top: 4px;">
+              <div class="wf-step"><span class="wf-step-title">User Question</span></div><div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-title">Retriever</span></div><div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-title">ChromaDB</span></div><div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-title">Relevant Docs</span></div><div class="wf-arrow">&rarr;</div>
+              <div class="wf-step"><span class="wf-step-title">Groq LLM</span></div><div class="wf-arrow">&rarr;</div>
+              <div class="wf-step" style="border-color: var(--accent-green);"><span class="wf-step-title">Answer</span></div>
+            </div>
+          </div>
+
+          <div class="alert-box alert-warning">
+            <span class="icon">📌</span>
+            <span><strong>Performance Rule:</strong> Never reload and re-embed the same PDF for every chat request! Index once during upload or startup, then reuse ChromaDB on every query.</span>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-28">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> LangGraph.js Fundamentals</span>
+            <h2 class="slide-title">What Is LangGraph.js?</h2>
+            <p class="slide-subtitle">A JavaScript Framework for Stateful AI Workflows and Agent Routing</p>
+          </div>
+          <span class="slide-tag">SECTION 3 &bull; SLIDE 28/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🕸️</span> Workflow Building Blocks</div>
+              <p class="card-desc"><strong>LangGraph.js</strong> lets developers structure complex AI execution flows cleanly using:</p>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✓</span> <div><strong>State:</strong> Shared memory object flowing between steps.</div></li>
+                <li><span class="icon">✓</span> <div><strong>Nodes:</strong> Individual async step functions.</div></li>
+                <li><span class="icon">✓</span> <div><strong>Edges &amp; Conditional Edges:</strong> Next-step transitions.</div></li>
+                <li><span class="icon">✓</span> <div><strong>Checkpoints:</strong> Saved snapshots of workflow state.</div></li>
+              </ul>
+            </div>
+
+            <div class="card card-blue">
+              <div class="card-title"><span class="icon">🔀</span> Simple Routing Example</div>
+              <p class="card-desc">Instead of putting everything into one giant messy function, divide execution into focused steps. An AI app receives a question and decides whether to:</p>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item" style="background: #fff;"><span class="step-num">1</span><div class="step-content">Search company documents (RAG)</div></div>
+                <div class="step-item" style="background: #fff;"><span class="step-num">2</span><div class="step-content">Call an external/calculator tool</div></div>
+                <div class="step-item" style="background: #fff;"><span class="step-num">3</span><div class="step-content">Generate a direct general LLM answer</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-29">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Motivation</span>
+            <h2 class="slide-title">Why Do We Need LangGraph.js?</h2>
+            <p class="slide-subtitle">Organizing Branching Logic, State Updates, and Tool Orchestration Cleanly</p>
+          </div>
+          <span class="slide-tag">WHY LANGGRAPH &bull; SLIDE 29/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card">
+              <div class="card-title"><span class="badge badge-danger">Problem</span> Monolithic Functions</div>
+              <p class="card-desc">When an assistant needs to understand a question, pick an action, search docs if required, call tools, and maintain shared state across steps, a single giant function full of nested <code>if/else</code> blocks quickly becomes unreadable and fragile.</p>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-agent">Solution</span> Clear Nodes &amp; Connections</div>
+              <p class="card-desc">LangGraph structures each responsibility as an isolated <strong>node</strong> connected by explicit <strong>edges</strong>.</p>
+              <div class="alert-box alert-warning" style="margin-top: auto;">
+                <span class="icon">📌</span>
+                <span><strong>Important:</strong> LangGraph is <strong>not</strong> an LLM! It is an orchestration framework controlling how and when application steps execute.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-30">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Graph Core</span>
+            <h2 class="slide-title">What Is Graph Architecture?</h2>
+            <p class="slide-subtitle">Nodes (Tasks) Connected by Edges (Transitions) Passing Shared State</p>
+          </div>
+          <span class="slide-tag">GRAPH &bull; SLIDE 30/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-40-60">
+            <div class="arch-vertical">
+              <div class="arch-node" style="border-left-color: var(--primary-deep);"><strong>START</strong><span>Entry marker</span></div>
+              <div class="arch-v-arrow">&darr;</div>
+              <div class="arch-node"><strong>Router Node</strong><span>Classifies question</span></div>
+              <div class="arch-v-arrow">&darr;</div>
+              <div class="arch-node" style="border-left-color: var(--accent-purple);"><strong>RAG / Action Node</strong><span>Performs work</span></div>
+              <div class="arch-v-arrow">&darr;</div>
+              <div class="arch-node"><strong>Answer Update</strong><span>Writes state.answer</span></div>
+              <div class="arch-v-arrow">&darr;</div>
+              <div class="arch-node" style="border-left-color: var(--accent-green);"><strong>END</strong><span>Exit marker</span></div>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🧩</span> Graph Anatomy</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✓</span> <div><strong>Nodes:</strong> JavaScript functions performing tasks (Router, RAG, Calculator, General Answer).</div></li>
+                <li><span class="icon">✓</span> <div><strong>Edges:</strong> Connections defining where execution moves next.</div></li>
+                <li><span class="icon">✓</span> <div><strong>Shared State:</strong> Each node receives the current state object and returns partial updates to it!</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-31">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Graph Core</span>
+            <h2 class="slide-title">What Is State?</h2>
+            <p class="slide-subtitle">The Shared Memory Object Passed and Updated Between Graph Nodes</p>
+          </div>
+          <span class="slide-tag">STATE &bull; SLIDE 31/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Example Shared Graph State Object</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>{
+  question: &quot;What is the leave policy?&quot;,
+  route: &quot;rag&quot;,
+  answer: &quot;&quot;
+}</code></pre>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📦</span> Why Do We Need State?</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✓</span> <div>Nodes need to share information across steps.</div></li>
+                <li><span class="icon">✓</span> <div>Each step reads inputs and updates specific fields (e.g., Router sets <code>route</code>; RAG sets <code>answer</code>).</div></li>
+                <li><span class="icon">✓</span> <div>At <code>END</code>, the final state object holds the complete answer ready to return!</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-32">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Graph Core</span>
+            <h2 class="slide-title">What Are Nodes?</h2>
+            <p class="slide-subtitle">Single-Purpose Functions Performing One Workflow Step</p>
+          </div>
+          <span class="slide-tag">NODES &bull; SLIDE 32/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Example Node Function</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>async function generalNode(state) {
+  return {
+    answer: `You asked: ${state.question}`
+  };
+}</code></pre>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">⚙️</span> How a Node Works</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">1.</span> <div>Receives the current shared <code>state</code>.</div></li>
+                <li><span class="icon">2.</span> <div>Executes its task (routing, retrieval, calculation, or LLM call).</div></li>
+                <li><span class="icon">3.</span> <div>Returns an object containing <em>only</em> the state fields to update.</div></li>
+              </ul>
+              <p class="card-desc" style="margin-top: 4px;">Examples: <code>routerNode</code>, <code>ragNode</code>, <code>toolNode</code>, <code>generalNode</code>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-33">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Graph Core</span>
+            <h2 class="slide-title">What Are Edges?</h2>
+            <p class="slide-subtitle">Defining Fixed Execution Order Between Nodes Using <code>.addEdge()</code></p>
+          </div>
+          <span class="slide-tag">EDGES &bull; SLIDE 33/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Fixed Edges in LangGraph.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>.addEdge(START, &quot;router&quot;)
+.addEdge(&quot;router&quot;, &quot;rag&quot;)
+.addEdge(&quot;rag&quot;, END)</code></pre>
+            </div>
+              <div class="wf-pipeline">
+                <div class="wf-step"><span class="wf-step-title">START</span></div><div class="wf-arrow">&rarr;</div>
+                <div class="wf-step"><span class="wf-step-title">Router</span></div><div class="wf-arrow">&rarr;</div>
+                <div class="wf-step"><span class="wf-step-title">RAG</span></div><div class="wf-arrow">&rarr;</div>
+                <div class="wf-step" style="border-color: var(--accent-green);"><span class="wf-step-title">END</span></div>
+              </div>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">➡️</span> Normal Edge Behavior</div>
+              <p class="card-desc">A standard edge created via <code>.addEdge(from, to)</code> unconditionally sends execution from one node directly to its fixed destination node.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-34">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Graph Core</span>
+            <h2 class="slide-title">What Are Conditional Edges?</h2>
+            <p class="slide-subtitle">Dynamic Branching Based on Current Graph State</p>
+          </div>
+          <span class="slide-tag">CONDITIONAL &bull; SLIDE 34/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-40-60">
+            <div class="agent-diagram">
+              <div class="agent-router-box">Router Node</div>
+              <div class="arch-v-arrow">&darr; Conditional Edge</div>
+              <div class="agent-branches">
+                <div class="agent-branch-col"><span class="badge badge-concept">rag</span><div class="branch-step">RAG</div></div>
+                <div class="agent-branch-col"><span class="badge badge-tool">tool</span><div class="branch-step">Tool</div></div>
+                <div class="agent-branch-col"><span class="badge badge-agent">general</span><div class="branch-step">General</div></div>
+              </div>
+              <div class="arch-v-arrow">&darr;</div>
+              <div class="agent-hub" style="background: var(--accent-green);">END</div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Routing Decision Function</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>function routeQuestion(state) {
+  return state.route; // &quot;rag&quot;, &quot;tool&quot;, or &quot;general&quot;
+}</code></pre>
+            </div>
+              <div class="card card-accent">
+                <div class="card-title"><span class="icon">🔀</span> How Branching Works</div>
+                <p class="card-desc">A conditional edge calls a routing function (<code>routeQuestion(state)</code>) right after the Router node finishes, and jumps to whichever node key matches the returned string!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-35">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Graph Boundaries</span>
+            <h2 class="slide-title">What Are START and END?</h2>
+            <p class="slide-subtitle">Special LangGraph Boundary Symbols Marking Entry and Exit</p>
+          </div>
+          <span class="slide-tag">START &amp; END &bull; SLIDE 35/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Using START and END Markers</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>.addEdge(START, &quot;router&quot;)
+.addEdge(&quot;general&quot;, END)</code></pre>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🚩</span> Special Markers, Not Normal Functions</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">▶</span> <div><code>START</code>: Virtual entry point sending initial input into the first graph node.</div></li>
+                <li><span class="icon">⏹</span> <div><code>END</code>: Virtual finish marker terminating execution and returning final state.</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-36">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Execution Lifecycle</span>
+            <h2 class="slide-title">State Transitions</h2>
+            <p class="slide-subtitle">How Shared State Evolves Step-by-Step as Each Node Completes</p>
+          </div>
+          <span class="slide-tag">TRANSITIONS &bull; SLIDE 36/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3col">
+            <div class="card">
+              <div class="card-title"><span class="badge badge-concept">Step 1</span> Initial State</div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Input</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>{
+  question: &quot;What is our leave policy?&quot;,
+  route: &quot;&quot;,
+  answer: &quot;&quot;
+}</code></pre>
+            </div>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-tool">Step 2</span> After Router</div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Router Output</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>{
+  question: &quot;What is our leave policy?&quot;,
+  route: &quot;rag&quot;,
+  answer: &quot;&quot;
+}</code></pre>
+            </div>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-agent">Step 3</span> After RAG</div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Final State</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>{
+  question: &quot;What is our leave policy?&quot;,
+  route: &quot;rag&quot;,
+  answer: &quot;Employees receive 20 annual leave days.&quot;
+}</code></pre>
+            </div>
+            </div>
+          </div>
+          <div class="alert-box alert-info">
+            <span class="icon">💡</span>
+            <span>Each node only returns the fields it changes; LangGraph automatically merges updates into the shared state!</span>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-37">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Persistence</span>
+            <h2 class="slide-title">What Is Checkpointing?</h2>
+            <p class="slide-subtitle">Saving Graph State Snapshots Across Steps and Conversation Threads</p>
+          </div>
+          <span class="slide-tag">CHECKPOINT &bull; SLIDE 37/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">💾</span> Why Checkpointing Matters</div>
+              <p class="card-desc">Checkpointing records snapshots of graph state at step boundaries so workflows can:</p>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">✓</span> <div>Resume interrupted multi-step workflows.</div></li>
+                <li><span class="icon">✓</span> <div>Maintain state across sequential requests using <code>thread_id</code>.</div></li>
+                <li><span class="icon">✓</span> <div>Support conversation threads &amp; step debugging.</div></li>
+                <li><span class="icon">✓</span> <div>Enable human-in-the-loop approval pauses.</div></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="icon">⚠️</span> Important Persistence Note</div>
+              <div class="alert-box alert-danger" style="margin-top: 6px;">
+                <span class="icon">📌</span>
+                <span><strong>Explicit Checkpointer Required:</strong> A compiled LangGraph without a checkpointer does <strong>not</strong> save state across runs! Furthermore, classroom <code>MemorySaver</code> stores checkpoints only in RAM (erased when the Node process restarts).</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-38">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Practical Setup</span>
+            <h2 class="slide-title">Practical: Install LangGraph.js</h2>
+            <p class="slide-subtitle">Installing <code>@langchain/langgraph</code> and Importing Core Graph APIs</p>
+          </div>
+          <span class="slide-tag">INSTALL &bull; SLIDE 38/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Terminal</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>npm install @langchain/langgraph</code></pre>
+            </div>
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">ES Module Imports</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>import { StateGraph, Annotation, START, END } from &quot;@langchain/langgraph&quot;;</code></pre>
+            </div>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📦</span> Imported Symbols</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">&bull;</span> <div><code>StateGraph</code>: Graph builder class.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>Annotation</code>: Defines typed state schema fields.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>START</code> &amp; <code>END</code>: Special boundary markers.</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-39">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Practical Code</span>
+            <h2 class="slide-title">Practical: Define Graph State</h2>
+            <p class="slide-subtitle">Using <code>Annotation.Root()</code> to Declare Shared Workflow Fields</p>
+          </div>
+          <span class="slide-tag">GraphState &bull; SLIDE 39/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">src/graph/routerGraph.js</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>import { StateGraph, Annotation, START, END } from &quot;@langchain/langgraph&quot;;
+
+const GraphState = Annotation.Root({
+  question: Annotation(),
+  route: Annotation(),
+  answer: Annotation()
+});</code></pre>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">📝</span> Field Breakdown</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">&bull;</span> <div><code>question</code>: Holds the incoming user query.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>route</code>: Holds the selected path (<code>"rag"</code>, <code>"tool"</code>, or <code>"general"</code>).</div></li>
+                <li><span class="icon">&bull;</span> <div><code>answer</code>: Holds the generated response before returning.</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-40">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Practical Code</span>
+            <h2 class="slide-title">Practical: Create Graph Nodes</h2>
+            <p class="slide-subtitle">Implementing <code>routerNode</code>, <code>ragNode</code>, <code>toolNode</code>, and <code>generalNode</code></p>
+          </div>
+          <span class="slide-tag">NODES &bull; SLIDE 40/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Graph Node Functions</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>async function routerNode(state) {
+  const question = state.question.toLowerCase();
+  if (question.includes(&quot;policy&quot;)) return { route: &quot;rag&quot; };
+  if (question.includes(&quot;calculate&quot;)) return { route: &quot;tool&quot; };
+  return { route: &quot;general&quot; };
+}
+
+async function ragNode(state) {
+  return { answer: &quot;This question should be answered using company documents.&quot; };
+}
+
+async function toolNode(state) {
+  return { answer: &quot;Calculator tool selected.&quot; };
+}
+
+async function generalNode(state) {
+  return { answer: &quot;This is a general question.&quot; };
+}</code></pre>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">⚙️</span> Node Responsibilities</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">&bull;</span> <div><code>routerNode</code> inspects <code>state.question</code> and updates <code>{ route }</code>.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>ragNode</code>, <code>toolNode</code> &amp; <code>generalNode</code> each update <code>{ answer }</code>.</div></li>
+              </ul>
+              <div class="alert-box alert-info" style="margin-top: auto;">
+                <span class="icon">💡</span>
+                <span><strong>Classroom Demo:</strong> These nodes return clear text messages first; inside Project 2, <code>ragNode</code> calls our real LangChain PDF retrieval service!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-41">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Practical Code</span>
+            <h2 class="slide-title">Practical: Create Conditional Routing</h2>
+            <p class="slide-subtitle">Reading <code>state.route</code> to Direct Graph Flow</p>
+          </div>
+          <span class="slide-tag">routeDecision() &bull; SLIDE 41/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Conditional Routing Function</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content"><code>function routeDecision(state) {
+  return state.route;
+}</code></pre>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🔀</span> Possible Return Values</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num">1</span><div class="step-content"><code>"rag"</code> &rarr; executes <code>ragNode</code></div></div>
+                <div class="step-item"><span class="step-num">2</span><div class="step-content"><code>"tool"</code> &rarr; executes <code>toolNode</code></div></div>
+                <div class="step-item"><span class="step-num">3</span><div class="step-content"><code>"general"</code> &rarr; executes <code>generalNode</code></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-42">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Practical Code</span>
+            <h2 class="slide-title">Practical: Build the Router Graph</h2>
+            <p class="slide-subtitle">Registering Nodes, Edges, and Conditional Routing with <code>.compile()</code></p>
+          </div>
+          <span class="slide-tag">StateGraph &bull; SLIDE 42/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Wiring & Compiling the StateGraph</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>const workflow = new StateGraph(GraphState)
+  .addNode(&quot;router&quot;, routerNode)
+  .addNode(&quot;rag&quot;, ragNode)
+  .addNode(&quot;tool&quot;, toolNode)
+  .addNode(&quot;general&quot;, generalNode)
+  .addEdge(START, &quot;router&quot;)
+  .addConditionalEdges(&quot;router&quot;, routeDecision, {
+    rag: &quot;rag&quot;,
+    tool: &quot;tool&quot;,
+    general: &quot;general&quot;
+  })
+  .addEdge(&quot;rag&quot;, END)
+  .addEdge(&quot;tool&quot;, END)
+  .addEdge(&quot;general&quot;, END);
+
+const graph = workflow.compile();</code></pre>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🔧</span> What Happens Here?</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num">1</span><div class="step-content">Workflow starts at <code>START</code> &rarr; <code>"router"</code>.</div></div>
+                <div class="step-item"><span class="step-num">2</span><div class="step-content"><code>.addConditionalEdges()</code> maps returned route strings to target node names.</div></div>
+                <div class="step-item"><span class="step-num">3</span><div class="step-content">Every branch finishes by flowing cleanly to <code>END</code>.</div></div>
+                <div class="step-item"><span class="step-num">4</span><div class="step-content"><code>workflow.compile()</code> creates a runnable graph object.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-43">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Practical Execution</span>
+            <h2 class="slide-title">Practical: Execute the Graph</h2>
+            <p class="slide-subtitle">Running <code>graph.invoke()</code> and Testing Live Route Transitions</p>
+          </div>
+          <span class="slide-tag">graph.invoke() &bull; SLIDE 43/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Invoke the Compiled Graph</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>const result = await graph.invoke({
+  question: &quot;What is our company leave policy?&quot;,
+  route: &quot;&quot;,
+  answer: &quot;&quot;
+});
+console.log(result);</code></pre>
+            </div>
+              <div class="output-box">
+              <div class="output-header">&#x25B6; Possible Output</div>
+              <div class="output-content">{ question: &quot;What is our company leave policy?&quot;, route: &quot;rag&quot;, answer: &quot;This question should be answered using company documents.&quot; }</div>
+            </div>
+            </div>
+            <div class="simulator-box">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 0.76rem; color: var(--primary-deep);">⚡ Live LangGraph Router Simulator</strong>
+                <button class="sim-btn" id="btnRunGraph">Invoke Graph</button>
+              </div>
+              <div class="sim-input-row">
+                <input type="text" id="graphInput" class="sim-input" value="What is our company leave policy?">
+              </div>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button type="button" class="btn-header" style="padding:3px 8px;font-size:0.68rem;" onclick="setGraphPreset('What is our company leave policy?')">Policy Query</button>
+                <button type="button" class="btn-header" style="padding:3px 8px;font-size:0.68rem;" onclick="setGraphPreset('Calculate 100 multiplied by 5')">Calc Query</button>
+                <button type="button" class="btn-header" style="padding:3px 8px;font-size:0.68rem;" onclick="setGraphPreset('What is JavaScript?')">General Query</button>
+              </div>
+              <div class="sim-output-box" id="graphOutput" style="max-height: 150px;">Click "Invoke Graph" to inspect state transitions!</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-44">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 3</span> Checkpointing</span>
+            <h2 class="slide-title">Persistence with MemorySaver</h2>
+            <p class="slide-subtitle">Tracking Workflow Threads with <code>configurable.thread_id</code></p>
+          </div>
+          <span class="slide-tag">MemorySaver &bull; SLIDE 44/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-lang-group">
+                  <div class="code-dots">
+                    <span class="code-dot dot-red"></span>
+                    <span class="code-dot dot-yellow"></span>
+                    <span class="code-dot dot-green"></span>
+                  </div>
+                  <span class="code-filename">Checkpointing with MemorySaver</span>
+                </div>
+                <button class="btn-copy" onclick="copyCode(this)" title="Copy Code">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy
+                </button>
+              </div>
+              <pre class="code-content compact"><code>import { MemorySaver } from &quot;@langchain/langgraph&quot;;
+
+const checkpointer = new MemorySaver();
+const graph = workflow.compile({ checkpointer });
+
+const result = await graph.invoke(
+  { question: &quot;What is our leave policy?&quot;, route: &quot;&quot;, answer: &quot;&quot; },
+  { configurable: { thread_id: &quot;student-101&quot; } }
+);</code></pre>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">💾</span> How Checkpointing Works Here</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">&bull;</span> <div><code>MemorySaver</code> saves state checkpoints in Node.js memory.</div></li>
+                <li><span class="icon">&bull;</span> <div><code>thread_id: "student-101"</code> isolates one conversation thread's saved snapshots from another.</div></li>
+              </ul>
+              <div class="alert-box alert-danger" style="margin-top: auto;">
+                <span class="icon">⚠️</span>
+                <span><strong>Important:</strong> <code>MemorySaver</code> is temporary! Checkpoints disappear as soon as the Node process stops. Production deployments use persistent database checkpointers.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-45">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 4</span> Project 2: LangGraph Router</span>
+            <h2 class="slide-title">Project Introduction</h2>
+            <p class="slide-subtitle">AI Router Workflow Selecting Between RAG, Tool Execution, and Direct Answers</p>
+          </div>
+          <span class="slide-tag">PROJECT 2 &bull; SLIDE 45/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-concept">Route 1</span> RAG</div>
+              <p class="card-desc"><strong>Example:</strong><br><em>"What is our company leave policy?"</em></p>
+              <p class="card-desc" style="margin-top: auto; color: var(--primary-blue); font-weight: 700;">&rarr; Searches Company PDFs via LangChain</p>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-tool">Route 2</span> Tool</div>
+              <p class="card-desc"><strong>Example:</strong><br><em>"Calculate 100 multiplied by 5."</em></p>
+              <p class="card-desc" style="margin-top: auto; color: var(--accent-purple); font-weight: 700;">&rarr; Calls Calculator Tool Node</p>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-agent">Route 3</span> General Answer</div>
+              <p class="card-desc"><strong>Example:</strong><br><em>"What is JavaScript?"</em></p>
+              <p class="card-desc" style="margin-top: auto; color: var(--accent-green); font-weight: 700;">&rarr; Direct Groq LLM Response</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-46">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 4</span> Architecture</span>
+            <h2 class="slide-title">Complete Router Graph Architecture</h2>
+            <p class="slide-subtitle">Visualizing START, Router, Conditional Edges, Action Nodes, and END</p>
+          </div>
+          <span class="slide-tag">ROUTER GRAPH &bull; SLIDE 46/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-60-40">
+            <div class="agent-diagram">
+              <div class="agent-hub">START</div>
+              <div class="arch-v-arrow">&darr;</div>
+              <div class="agent-router-box">Router Node</div>
+              <div class="arch-v-arrow">&darr; Conditional Edge (<code>routeDecision</code>)</div>
+              <div class="agent-branches">
+                <div class="agent-branch-col" style="border-color: var(--primary-blue);">
+                  <span class="badge badge-concept">rag</span>
+                  <div class="branch-step">RAG Node</div>
+                </div>
+                <div class="agent-branch-col">
+                  <span class="badge badge-tool">tool</span>
+                  <div class="branch-step">Tool Node</div>
+                </div>
+                <div class="agent-branch-col">
+                  <span class="badge badge-agent">general</span>
+                  <div class="branch-step">General Node</div>
+                </div>
+              </div>
+              <div class="arch-v-arrow">&darr;</div>
+              <div class="agent-hub" style="background: var(--accent-green);">END</div>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="icon">🧩</span> Node Responsibilities</div>
+              <div class="step-list" style="margin-top: 4px;">
+                <div class="step-item"><span class="step-num">R</span><div class="step-content"><strong>Router:</strong> Inspects question &amp; selects path.</div></div>
+                <div class="step-item"><span class="step-num">D</span><div class="step-content"><strong>RAG:</strong> Searches company documents.</div></div>
+                <div class="step-item"><span class="step-num">T</span><div class="step-content"><strong>Tool:</strong> Runs approved backend computation.</div></div>
+                <div class="step-item"><span class="step-num">G</span><div class="step-content"><strong>General:</strong> Answers directly without ChromaDB.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-47">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Section 4</span> Integration</span>
+            <h2 class="slide-title">Connect LangGraph with LangChain RAG</h2>
+            <p class="slide-subtitle">Complementary Frameworks: Workflow Control Meets RAG Execution</p>
+          </div>
+          <span class="slide-tag">COMBINED &bull; SLIDE 47/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="agent-diagram">
+            <div class="agent-hub">User Question &rarr; LangGraph Router</div>
+            <div class="arch-v-arrow">&darr; Selects Execution Branch &darr;</div>
+            <div class="agent-branches">
+              <div class="agent-branch-col" style="border-color: var(--primary-blue);">
+                <span class="badge badge-concept">RAG Route</span>
+                <div class="branch-step">LangChain RAG</div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="branch-step">PDF Answer + Sources</div>
+              </div>
+              <div class="agent-branch-col">
+                <span class="badge badge-tool">Tool Route</span>
+                <div class="branch-step">Backend Tool</div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="branch-step">Tool Result</div>
+              </div>
+              <div class="agent-branch-col">
+                <span class="badge badge-agent">General Route</span>
+                <div class="branch-step">General Groq LLM</div>
+                <div class="arch-v-arrow">&darr;</div>
+                <div class="branch-step">Direct Answer</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert-box alert-success">
+            <span class="icon">🤝</span>
+            <span><strong>Complementary Roles:</strong> LangGraph does <strong>not replace</strong> LangChain! <strong>LangChain</strong> handles PDF loading, splitting, embeddings, ChromaDB &amp; LLM calls; <strong>LangGraph</strong> orchestrates which path executes and manages shared state.</span>
+          </div>
+        </div>
+      </section>
+    
+      <section class="slide" id="slide-48">
+        <div class="slide-header">
+          <div class="slide-title-group">
+            <span class="slide-category"><span class="badge-section">Review</span> Recap &amp; Discussion</span>
+            <h2 class="slide-title">Final Recap and Discussion</h2>
+            <p class="slide-subtitle">Reviewing LangChain.js and LangGraph.js Concepts</p>
+          </div>
+          <span class="slide-tag">FINAL &bull; SLIDE 48/48</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-concept">Part 1</span> LangChain Questions</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">1.</span> <div>What is LangChain.js?</div></li>
+                <li><span class="icon">2.</span> <div>What is a document loader?</div></li>
+                <li><span class="icon">3.</span> <div>Why do we split documents?</div></li>
+                <li><span class="icon">4.</span> <div>What are embeddings?</div></li>
+                <li><span class="icon">5.</span> <div>What is a vector store?</div></li>
+                <li><span class="icon">6.</span> <div>What is a retriever?</div></li>
+                <li><span class="icon">7.</span> <div>What is the role of an LLM in RAG?</div></li>
+              </ul>
+            </div>
+
+            <div class="card card-accent">
+              <div class="card-title"><span class="badge badge-tool">Part 2</span> LangGraph Questions</div>
+              <ul class="bullet-list" style="margin-top: 4px;">
+                <li><span class="icon">1.</span> <div>What is LangGraph.js?</div></li>
+                <li><span class="icon">2.</span> <div>What is graph state?</div></li>
+                <li><span class="icon">3.</span> <div>What is a node &amp; an edge?</div></li>
+                <li><span class="icon">4.</span> <div>What is a conditional edge?</div></li>
+                <li><span class="icon">5.</span> <div>What are <code>START</code> and <code>END</code>?</div></li>
+                <li><span class="icon">6.</span> <div>What is checkpointing?</div></li>
+                <li><span class="icon">7.</span> <div>Difference between LangChain &amp; LangGraph?</div></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="alert-box alert-success">
+            <span class="icon">🎓</span>
+            <span><strong>Final Takeaway:</strong> LangChain connects the components to build LLM apps; LangGraph controls how operations execute and branch. Together, they build structured, flexible production AI systems!</span>
+          </div>
+        </div>
+      </section>
+    
+    </main>
+
+    <!-- Bottom Navigation Footer -->
+    <footer class="pres-footer">
+      <div class="footer-nav">
+        <button class="btn-nav" id="prevBtn" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Previous
+        </button>
+        <select class="slide-select" id="slideSelect" aria-label="Jump to Slide"></select>
+        <button class="btn-nav" id="nextBtn">
+          Next
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+      <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">
+        Use <span style="font-family: var(--font-mono); color: var(--primary-blue);">&larr; / &rarr;</span> keys &bull; Press <span style="font-family: var(--font-mono); color: var(--primary-blue);">T</span> for Index
+      </div>
+    </footer>
+
+    <!-- Table of Contents Drawer Overlay -->
+    <div class="toc-overlay" id="tocOverlay"></div>
+    <div class="toc-drawer" id="tocDrawer">
+      <div class="toc-header">
+        <h3 class="toc-title">Table of Contents (48 Slides)</h3>
+        <button class="toc-close" id="tocClose">&times;</button>
+      </div>
+      <ul class="toc-list" id="tocList"></ul>
+    </div>
+
+    <!-- Keyboard Shortcuts Help Modal -->
+    <div class="modal-overlay" id="helpModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 class="modal-title">Keyboard Shortcuts</h3>
+          <button class="toc-close" id="helpClose">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="shortcut-row"><span>Next Slide</span><span class="shortcut-key">&rarr; or Space</span></div>
+          <div class="shortcut-row"><span>Previous Slide</span><span class="shortcut-key">&larr;</span></div>
+          <div class="shortcut-row"><span>First Slide</span><span class="shortcut-key">Home</span></div>
+          <div class="shortcut-row"><span>Last Slide</span><span class="shortcut-key">End</span></div>
+          <div class="shortcut-row"><span>Toggle Fullscreen</span><span class="shortcut-key">F</span></div>
+          <div class="shortcut-row"><span>Table of Contents</span><span class="shortcut-key">T</span></div>
+          <div class="shortcut-row"><span>Help Shortcuts</span><span class="shortcut-key">?</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notice -->
+    <div class="toast-notice" id="toastNotice">Code copied to clipboard!</div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
